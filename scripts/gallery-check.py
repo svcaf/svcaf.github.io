@@ -9,8 +9,14 @@ Verifies built Hugo output in public/ against Issue #9 acceptance criteria:
   3. Lightbox & gallery-item DOM/a11y hygiene: zero empty `src` on `<img>`,
      `role="dialog"` + `aria-modal="true"` + `aria-label` on `#lightbox`,
      `tabindex="0"` + `role="button"` on `.gallery-item`, and `hideMeta: true`.
-  4. Curated 2024–2026 event photos: >= 4 verified local photos under
-     `/wp-content/uploads/202[456]/` that all exist on disk in `static/`.
+  4. Real Event Photos Only Policy (content + format detection):
+     - Every gallery image must exist in `static/` and `public/` and be a real
+       photographic JPEG/WebP (rejects PNG screenshots, slides, flyers, covers).
+     - Content-level pixel heuristic (when Pillow is available) rejects images
+       with >=30% flat near-white background (slides/screenshots/flyers even if
+       re-encoded as JPEG).
+     - Rejects non-photo asset patterns (screenshot, flyer, promotion, diagram,
+       title, cover, qr, og-default).
 
 Usage: python3 scripts/gallery-check.py [--dir public/]
 """
@@ -85,6 +91,37 @@ def load_built_css(pub: Path) -> str:
 
 def normalize_css(css: str) -> str:
     return re.sub(r"\s+", " ", css).strip()
+
+
+NON_PHOTO_PATTERN = re.compile(
+    r"(screenshot|promotion|flyer|diagram|title|cover|og-default|qr[-_]?code|seminar-\d+|we-the-people)",
+    re.IGNORECASE,
+)
+
+
+def is_jpeg_or_webp(path: Path) -> tuple[bool, str]:
+    """Inspect magic bytes (not file extension) to verify JPEG or WebP photo."""
+    head = path.read_bytes()[:12]
+    if head[:3] == b"\xff\xd8\xff":
+        return True, "JPEG"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return True, "WEBP"
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return False, "PNG"
+    return False, "UNKNOWN"
+
+
+def flat_white_background_ratio(path: Path) -> float | None:
+    """Return fraction of near-white pixels (>=240 RGB) to detect slides/screenshots/flyers."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    with Image.open(path) as im:
+        rgb = im.convert("RGB").resize((200, 150))
+        pixels = list(rgb.get_flattened_data() if hasattr(rgb, "get_flattened_data") else rgb.getdata())
+    white = sum(1 for r, g, b in pixels if r >= 240 and g >= 240 and b >= 240)
+    return white / len(pixels)
 
 
 def run_checks(pub: Path) -> list[str]:
@@ -242,33 +279,43 @@ def run_checks(pub: Path) -> list[str]:
                 f"{len(missing_a11y)} `.gallery-item` element(s) missing `tabindex=\"0\"` or `role=\"button\"`"
             )
 
-    # 4. Curated 2024–2026 event photos & local file verification
-    if not any("2024" in h and "2026" in h for h in parser.h2_texts):
+    # 4. Real Event Photos Only Policy (format, pixel content, & existence checks)
+    if len(set(gallery_photo_srcs)) < 20:
         failures.append(
-            "Gallery page missing 2024–2026 recent events section heading"
+            f"Expected at least 20 real event photos in gallery, found {len(set(gallery_photo_srcs))}"
         )
 
-    recent_photos: list[str] = []
     for src in gallery_photo_srcs:
         rel = src.lstrip("/")
         static_file = STATIC_DIR / rel
         pub_file = pub / rel
         if not static_file.exists() or static_file.stat().st_size <= 100:
             failures.append(f"Gallery image missing from static/: {src}")
-        elif not pub_file.exists():
+            continue
+        if not pub_file.exists():
             failures.append(f"Gallery image missing from built public/: {src}")
 
-        if re.match(r"^/wp-content/uploads/202[456]/", src):
-            recent_photos.append(src)
-            if static_file.exists() and static_file.stat().st_size > MAX_CURATED_BYTES:
-                failures.append(
-                    f"Curated 2024–2026 image exceeds 2 MiB ({static_file.stat().st_size} bytes): {src}"
-                )
+        if static_file.stat().st_size > MAX_CURATED_BYTES:
+            failures.append(
+                f"Gallery image exceeds 2 MiB ({static_file.stat().st_size} bytes): {src}"
+            )
 
-    if len(set(recent_photos)) < 4:
-        failures.append(
-            f"Expected at least 4 unique verified 2024–2026 photos in gallery, found {len(set(recent_photos))}"
-        )
+        ok_fmt, fmt_name = is_jpeg_or_webp(static_file)
+        if not ok_fmt:
+            failures.append(
+                f"Gallery image is {fmt_name} (screenshots/flyers/slides/covers not allowed; use real JPEG/WebP event photos): {src}"
+            )
+
+        if NON_PHOTO_PATTERN.search(src):
+            failures.append(
+                f"Gallery image matches forbidden non-photo asset pattern (screenshot/flyer/slide/cover): {src}"
+            )
+
+        white_ratio = flat_white_background_ratio(static_file)
+        if white_ratio is not None and white_ratio >= 0.30:
+            failures.append(
+                f"Gallery image has {white_ratio:.0%} flat near-white background (looks like slide/screenshot/flyer, not a real event photo): {src}"
+            )
 
     return failures
 

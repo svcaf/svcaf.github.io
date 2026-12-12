@@ -4,44 +4,14 @@ description: "A visual journey through SVCAF's community events, advocacy progra
 hideMeta: true
 ---
 
+<!--
+PHOTO GALLERY POLICY (enforced by scripts/gallery-check.py):
+- ONLY real community event photographs (camera photos of people, rallies, galas, forums, award ceremonies, community service) belong in /gallery/.
+- NEVER add screenshots, Zoom captures, presentation slides, promotional flyers, QR codes, diagrams, or article cover graphics.
+- Store curated real event photos under static/images/ as optimized JPEG/WebP (< 2 MiB) and visually inspect every image before adding.
+-->
+
 <p class="gallery-intro">Explore highlights from SVCAF's community events, advocacy work, annual galas, and youth programs across the years.</p>
-
-<div class="gallery-section">
-<h2>🤖 AI4Legislation &amp; Recent Community Events (2024–2026)</h2>
-<div class="gallery-grid">
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="SVCAF OpenClaw Community Seminar: 'AI Workflows for Civic Engagement' featuring Tony Guan (Vice Chair of ERFAPAC &amp; SVCA Board Member) sharing end-to-end AI automation pipelines for legislative advocacy, April 4, 2026.">
-<img src="/wp-content/uploads/2026/03/svcaf-openclaw-seminar-tony-guan-april2026.png" loading="lazy" alt="SVCAF OpenClaw Seminar: AI Workflows for Civic Engagement with Tony Guan, April 2026">
-<div class="gallery-caption-overlay">OpenClaw Seminar: AI Workflows for Civic Engagement, Apr 2026</div>
-</div>
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="SVCAF's first OpenClaw Seminar — 'AI Agents, Automation &amp; What's Possible' — led by Chunhua Liao, Sam Li, and Rich Liu with live demos of multi-agent workflows and nonprofit automation, March 7, 2026.">
-<img src="/wp-content/uploads/2026/03/svcaf-seminar-01_title.png" loading="lazy" alt="SVCAF OpenClaw Seminar title slide: AI Agents, Automation and What's Possible, March 2026">
-<div class="gallery-caption-overlay">SVCAF OpenClaw Seminar — AI Agents &amp; Automation, Mar 2026</div>
-</div>
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="AI4Legislation 2025 Award Ceremony First Place Winner ($3,000): Oliver Fan (James E. Taylor High School) honored for Predictive Bill Tracker, an AI-powered Congressional bill analysis dashboard, September 2025.">
-<img src="/wp-content/uploads/2025/09/Screenshot-2025-09-28-at-8.39.59-PM-1024x486.png" loading="lazy" alt="AI4Legislation 2025 First Place Winner Oliver Fan — Predictive Bill Tracker">
-<div class="gallery-caption-overlay">AI4Legislation 2025 1st Place — Oliver Fan, Sep 2025</div>
-</div>
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="AI4Legislation 2025 Award Ceremony Second Place Winner ($2,000): Emerald High School's DebateSim Team (Alex Liao, Mrinal Agarwal, Arnav Kakani, Shely Jain, and Sanjana Gowda) built an AI-powered legislative debate simulator, September 2025.">
-<img src="/wp-content/uploads/2025/09/Screenshot-2025-09-28-at-8.40.25-PM-1024x546.png" loading="lazy" alt="AI4Legislation 2025 Second Place Winner DebateSim Team — Emerald High School">
-<div class="gallery-caption-overlay">AI4Legislation 2025 2nd Place — DebateSim Team, Sep 2025</div>
-</div>
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="SVCAF AI4Legislation Seminar Series featuring William Tsui (Founder of Legalese Decoder) and SVCAF President Chunhua Liao discussing practical applications of AI in legislative analysis, April 2025.">
-<img src="/wp-content/uploads/2025/03/promotion1-1.png" loading="lazy" alt="SVCAF AI4Legislation Seminar featuring William Tsui and Chunhua Liao, April 2025">
-<div class="gallery-caption-overlay">AI4Legislation Seminar — Legalese Decoder, Apr 2025</div>
-</div>
-
-<div class="gallery-item" tabindex="0" role="button" data-caption="SVCAF's 2024 'NO on ACA-7 — We The People' grassroots petition and community mobilization campaign defending Proposition 209 equal-treatment protections in the California Constitution, January 2024.">
-<img src="/wp-content/uploads/2024/01/NO-on-ACA-7-We-The-People-x10-1024x576.png" loading="lazy" alt="NO on ACA-7 We The People grassroots campaign banner, January 2024">
-<div class="gallery-caption-overlay">NO on ACA-7 "We The People" Campaign, Jan 2024</div>
-</div>
-
-</div>
-</div>
 
 <div class="gallery-section">
 <h2>⚖️ SFFA &amp; Fight for Fair Admissions</h2>

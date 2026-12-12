@@ -1,0 +1,59 @@
+{{- /*
+  langjump shortcode: Renders an accessible bilingual/section quick-jump bar
+  with >=44px tap targets.
+
+  Usage examples:
+    1) Named bilingual params:
+       {{< langjump zh="#chinese" en="#english" templates="#templates" >}}
+       Optional custom labels: zhLabel, enLabel, templatesLabel, extra, extraLabel, label
+
+    2) Custom pipe-delimited pairs (Label|#anchor|Label2|#anchor2):
+       {{< langjump items="中文版 ↓|#chinese|English Version ↓|#english|Ready-to-Copy Templates ↓|#templates" >}}
+*/ -}}
+{{- $links := slice -}}
+{{- $itemsParam := .Get "items" -}}
+{{- if $itemsParam -}}
+  {{- $parts := split $itemsParam "|" -}}
+  {{- range $i, $part := $parts -}}
+    {{- if eq (mod $i 2) 0 -}}
+      {{- $nextIdx := add $i 1 -}}
+      {{- if lt $nextIdx (len $parts) -}}
+        {{- $text := strings.TrimSpace $part -}}
+        {{- $rawHref := strings.TrimSpace (index $parts $nextIdx) -}}
+        {{- $href := cond (or (hasPrefix $rawHref "#") (hasPrefix $rawHref "/") (hasPrefix $rawHref "http")) $rawHref (printf "#%s" $rawHref) -}}
+        {{- $links = $links | append (dict "text" $text "href" $href) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with .Get "zh" -}}
+    {{- $href := cond (hasPrefix . "#") . (printf "#%s" .) -}}
+    {{- $text := $.Get "zhLabel" | default "中文版 ↓" -}}
+    {{- $links = $links | append (dict "text" $text "href" $href) -}}
+  {{- end -}}
+  {{- with .Get "en" -}}
+    {{- $href := cond (hasPrefix . "#") . (printf "#%s" .) -}}
+    {{- $text := $.Get "enLabel" | default "English Version ↓" -}}
+    {{- $links = $links | append (dict "text" $text "href" $href) -}}
+  {{- end -}}
+  {{- with .Get "templates" -}}
+    {{- $href := cond (hasPrefix . "#") . (printf "#%s" .) -}}
+    {{- $text := $.Get "templatesLabel" | default "Ready-to-Copy Templates ↓" -}}
+    {{- $links = $links | append (dict "text" $text "href" $href) -}}
+  {{- end -}}
+  {{- with .Get "extra" -}}
+    {{- $href := cond (hasPrefix . "#") . (printf "#%s" .) -}}
+    {{- $text := $.Get "extraLabel" | default "More ↓" -}}
+    {{- $links = $links | append (dict "text" $text "href" $href) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $links) 0 -}}
+{{- $label := .Get "label" -}}
+{{- $ariaLabel := .Get "ariaLabel" | default "Quick section jump navigation" -}}
+<nav class="lang-jump-bar" aria-label="{{ $ariaLabel }}">
+  {{- if $label }}<span class="lang-jump-label">{{ $label }}</span>{{ end -}}
+  {{- range $links }}
+  <a class="lang-jump-btn" href="{{ .href }}">{{ .text }}</a>
+  {{- end }}
+</nav>
+{{- end -}}

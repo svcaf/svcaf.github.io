@@ -1,0 +1,487 @@
+/* ── Long-Form Bilingual Reading Experience (Issue #18) ── */
+
+/* Mixed CJK + English typography */
+.post-single {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+        "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.post-single .post-title {
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.post-content {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.post-content > p,
+.post-content > ul,
+.post-content > ol,
+.post-content > blockquote {
+    max-width: 72ch;
+}
+
+.post-content p {
+    margin-bottom: 1.25em;
+    line-height: 1.8;
+}
+
+.post-content ul,
+.post-content ol {
+    margin-bottom: 1.25em;
+    padding-inline-start: 1.5rem;
+    line-height: 1.8;
+}
+
+.post-content li {
+    margin-top: 0.45em;
+}
+
+.post-content li + li {
+    margin-top: 0.45em;
+}
+
+/* Crisp heading hierarchy & anchor jump offset */
+.post-content h2 {
+    font-size: 1.55rem;
+    line-height: 1.35;
+    margin: 2.25rem 0 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 80px;
+}
+
+.post-content h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 1.75rem 0 0.75rem;
+    scroll-margin-top: 80px;
+}
+
+.post-content h4 {
+    font-size: 1.05rem;
+    line-height: 1.45;
+    margin: 1.35rem 0 0.5rem;
+    scroll-margin-top: 80px;
+}
+
+/* Clean blockquote styling */
+.post-content blockquote {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.25rem;
+    border-inline-start: 4px solid var(--primary);
+    background: var(--code-bg);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--content);
+}
+
+.post-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive tables inside long-form guides */
+.post-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+}
+
+/* ── Collapsible Table of Contents (.toc) ── */
+.toc {
+    margin: 1.5rem 0 2rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+[data-theme="dark"] .toc {
+    background: var(--entry);
+    box-shadow: none;
+}
+
+.toc details summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    margin: 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    list-style: none;
+    user-select: none;
+    transition: background 0.15s ease;
+}
+
+.toc details summary::-webkit-details-marker {
+    display: none;
+}
+
+.toc details summary::before {
+    content: "▸";
+    display: inline-block;
+    font-size: 0.85em;
+    color: var(--secondary);
+    transition: transform 0.2s ease;
+}
+
+.toc details[open] summary {
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+}
+
+.toc details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.toc details summary:hover {
+    background: var(--border);
+}
+
+.toc details summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.toc .details {
+    font-weight: 600;
+}
+
+.toc .inner {
+    margin: 0;
+    padding: 0.75rem 1.25rem 1rem;
+    max-height: 60vh;
+    overflow-y: auto;
+    opacity: 1;
+}
+
+.toc .inner ul {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0;
+}
+
+.toc .inner li {
+    margin: 0.15rem 0;
+}
+
+.toc .inner li ul {
+    margin-inline-start: 0;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 1px solid var(--border);
+}
+
+.toc .inner a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.25rem 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--content);
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.toc .inner a:hover,
+.toc .inner a:focus-visible {
+    color: var(--primary);
+    text-decoration: underline;
+    box-shadow: none;
+}
+
+/* ── Bilingual / Quick-Jump Bar (.lang-jump-bar) ── */
+.lang-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.25rem 0 1.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+[data-theme="dark"] .lang-jump-bar {
+    background: var(--entry);
+}
+
+.lang-jump-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-inline-end: 0.25rem;
+}
+
+.post-content .lang-jump-btn,
+.lang-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--entry);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    box-shadow: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-content .lang-jump-btn:hover,
+.post-content .lang-jump-btn:focus-visible,
+.lang-jump-btn:hover,
+.lang-jump-btn:focus-visible {
+    background: var(--primary);
+    color: var(--theme);
+    border-color: var(--primary);
+    box-shadow: none;
+}
+
+/* ── PDF Download Cards & Badges (.pdf-download-card / .pdf-badge) ── */
+.post-content .pdf-download-card,
+.pdf-download-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-height: 48px;
+    margin: 0.9rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    color: var(--primary);
+    text-decoration: none;
+    box-shadow: none;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.post-content .pdf-download-card:hover,
+.post-content .pdf-download-card:focus-visible,
+.pdf-download-card:hover,
+.pdf-download-card:focus-visible {
+    border-color: var(--primary);
+    background: var(--code-bg);
+    box-shadow: none;
+}
+
+.pdf-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.22rem 0.52rem;
+    border-radius: 4px;
+    background: #b91c1c;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.pdf-download-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--primary);
+    flex: 1 1 220px;
+}
+
+.pdf-download-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.pdf-file-size {
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+
+.pdf-size-large {
+    color: #b45309;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .pdf-size-large {
+    color: #fbbf24;
+}
+
+/* ── Mobile Typography Adjustments ── */
+@media (max-width: 640px) {
+    .post-single .post-title {
+        font-size: 1.75rem;
+        line-height: 1.3;
+    }
+
+    .post-content {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .post-content h2 {
+        font-size: 1.35rem;
+        margin-top: 1.85rem;
+    }
+
+    .post-content h3 {
+        font-size: 1.15rem;
+        margin-top: 1.45rem;
+    }
+
+    .toc .inner {
+        padding: 0.65rem 1rem 0.85rem;
+    }
+
+    .toc .inner a {
+        min-height: 44px;
+    }
+
+    .lang-jump-bar {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .post-content .lang-jump-btn,
+    .lang-jump-btn {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+/* ── Clean Print Stylesheet (@media print) ── */
+@media print {
+    @page {
+        margin: 1.8cm;
+    }
+
+    .header,
+    .footer,
+    .footer-social,
+    .top-link,
+    .paginav,
+    .post-share-bar,
+    .lang-jump-bar,
+    .breadcrumbs,
+    .share-buttons,
+    .post-tags,
+    .copy-code,
+    #theme-toggle {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.65 !important;
+    }
+
+    .main,
+    .post-single,
+    .post-content,
+    .post-content > p,
+    .post-content > ul,
+    .post-content > ol,
+    .post-content > blockquote {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+    }
+
+    .post-title {
+        font-size: 18pt !important;
+        color: #000000 !important;
+    }
+
+    .post-meta,
+    .post-description {
+        color: #333333 !important;
+    }
+
+    .post-content h1,
+    .post-content h2,
+    .post-content h3,
+    .post-content h4 {
+        color: #000000 !important;
+        border-color: #cccccc !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .post-content p,
+    .post-content blockquote,
+    .post-content tr,
+    .post-content img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .post-content blockquote {
+        background: #ffffff !important;
+        border-inline-start: 3px solid #000000 !important;
+        padding: 0.4rem 0.8rem !important;
+    }
+
+    .toc {
+        border: 1px solid #cccccc !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+    }
+
+    .pdf-download-card {
+        border: 1px solid #999999 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0.4rem 0.6rem !important;
+    }
+
+    .pdf-badge {
+        border: 1px solid #000000 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    a,
+    a:visited {
+        color: #000000 !important;
+        text-decoration: underline !important;
+        box-shadow: none !important;
+    }
+
+    .anchor {
+        display: none !important;
+    }
+}

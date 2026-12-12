@@ -6,6 +6,11 @@ hideMeta: true
 aliases:
   - "/volunteer/"
   - "/join-us/"
+  - "/pages/join-us/"
+  - "/pages/membership-join/"
+  - "/pages/membership-registration/"
+  - "/pages/register/"
+  - "/pages/2015-membership/"
 description: "Volunteer with Silicon Valley Chinese Association Foundation (SVCAF) across AI4Legislation, public safety policy research, community events, and bilingual writing — or connect on Discord."
 ---
 

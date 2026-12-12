@@ -1,6 +1,8 @@
 ---
 title: "Educate"
 description: "Providing education to Chinese communities on the legal and political systems in California and the nation."
+aliases:
+  - "/education/"
 ---
 
 > *Providing education to Chinese communities on the legal and political systems in California and the nation.*
@@ -48,11 +50,11 @@ Practical seminars teaching community members how to use AI tools for civic and 
 - [Blum Forum Audio Series — Ed Blum, Consovoy, Prof. Hu, Dr. Zhao (2015)](/posts/2015-530-blum教育论坛语音整理-1-ed-blum/)
 - [SVCA & ERFA: "Harvard Lawsuit & the Reality in CA" Forum (2022)](/posts/svca-erfa-cohosting-forum-harvard-lawsuite-n-ca-reality-6-2/)
 - [Forum: What Should You Do If UC Turned You Down? (April 2026)](/posts/forum-what-should-you-do-if-uc-turned-you-down-april-5-2026/)
-- [《知道你的权利》— Know Your Rights When Dealing with Law Enforcement (2016)](/posts/《知道你的权利-当遭遇执法人员时》中英文对照版本/)
+- [《知道你的权利》— Know Your Rights When Dealing with Law Enforcement (2016)](/posts/知道你的权力-当遭遇执法人员时中英文对照/)
 - [AI4Legislation Seminar Perspectives & Q&A (2025)](/posts/ai4legislation-seminar-perspectives-and-qa/)
 - [AI4Legislation Seminar #5 — Recording & Summary (2025)](/posts/ai4legislation-seminar-5-recording-slides-and-summary/)
 
 ### ✍️ Essay & Writing Competitions
-- [2019 Youth Legislative Essay Contest](/posts/2019加州青少年立法论文大赛颁奖典礼/)
+- [2019 Youth Legislative Essay Contest](/pages/2019年度加州立法论文大赛/)
 - [2021 Legislative Essay Contest](/posts/2021essaycontest/)
 - [*An Inconvenient Minority* Book Review Essay Contest (2021)](/posts/an-inconvenient-minority-review-of-book-competition/)

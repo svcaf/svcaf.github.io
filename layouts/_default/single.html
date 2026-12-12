@@ -46,6 +46,9 @@
     {{- if and (eq .Section "posts") (ne .Params.disableShare true) }}
     {{- partial "post_share_bar.html" . -}}
     {{- end }}
+    {{- if and (eq .Section "posts") (ne .Params.disableSubscribe true) }}
+    {{- partial "community_subscribe.html" . -}}
+    {{- end }}
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
     <ul class="post-tags">
       {{- range ($.GetTerms $tags) }}

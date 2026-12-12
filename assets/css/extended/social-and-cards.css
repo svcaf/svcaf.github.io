@@ -384,8 +384,8 @@
 
 .copybox-btn:hover,
 .copybox-btn:focus-visible {
-  background: #132847;
-  outline: 2px solid #B22234;
+  background: var(--svcaf-navy-hover, #152C4A);
+  outline: 2px solid var(--svcaf-teal, #0F766E);
   outline-offset: 2px;
 }
 
@@ -450,34 +450,64 @@
 
 .post-content .svcaf-cta--primary,
 .svcaf-cta--primary {
-  background: #B22234;
-  color: #ffffff;
-  border: 2px solid #B22234;
+  background: var(--svcaf-teal, #0F766E);
+  color: var(--svcaf-teal-btn-text, #ffffff);
+  border: 2px solid var(--svcaf-teal, #0F766E);
 }
 
 .post-content .svcaf-cta--primary:hover,
 .svcaf-cta--primary:hover,
 .svcaf-cta--primary:focus-visible {
-  background: #8f1b29;
-  border-color: #8f1b29;
-  color: #ffffff;
+  background: var(--svcaf-teal-hover, #115E59);
+  border-color: var(--svcaf-teal-hover, #115E59);
+  color: var(--svcaf-teal-btn-text, #ffffff);
   outline: none;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--primary,
+[data-theme="dark"] .svcaf-cta--primary {
+  background: var(--svcaf-teal, #2DD4BF);
+  border-color: var(--svcaf-teal, #2DD4BF);
+  color: var(--svcaf-teal-btn-text, #082F2A);
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--primary:hover,
+[data-theme="dark"] .svcaf-cta--primary:hover,
+[data-theme="dark"] .svcaf-cta--primary:focus-visible {
+  background: var(--svcaf-teal-hover, #5EEAD4);
+  border-color: var(--svcaf-teal-hover, #5EEAD4);
+  color: var(--svcaf-teal-btn-text, #082F2A);
 }
 
 .post-content .svcaf-cta--navy,
 .svcaf-cta--navy {
-  background: #1B365D;
+  background: var(--svcaf-navy, #1E3A5F);
   color: #ffffff;
-  border: 2px solid #1B365D;
+  border: 2px solid var(--svcaf-navy, #1E3A5F);
 }
 
 .post-content .svcaf-cta--navy:hover,
 .svcaf-cta--navy:hover,
 .svcaf-cta--navy:focus-visible {
-  background: #132847;
-  border-color: #132847;
+  background: var(--svcaf-navy-hover, #152C4A);
+  border-color: var(--svcaf-navy-hover, #152C4A);
   color: #ffffff;
   outline: none;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--navy,
+[data-theme="dark"] .svcaf-cta--navy {
+  background: var(--svcaf-navy-btn, #254E7A);
+  border-color: var(--svcaf-navy-btn, #254E7A);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--navy:hover,
+[data-theme="dark"] .svcaf-cta--navy:hover,
+[data-theme="dark"] .svcaf-cta--navy:focus-visible {
+  background: var(--svcaf-navy-btn-hover, #1E4066);
+  border-color: var(--svcaf-navy-btn-hover, #1E4066);
+  color: #ffffff;
 }
 
 .post-content .svcaf-cta--outline,

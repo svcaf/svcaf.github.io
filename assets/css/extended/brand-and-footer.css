@@ -1,54 +1,101 @@
 /* ==========================================================================
-   SVCAF Brand Design System & Institutional 501(c)(3) Footer (Issue #7)
+   SVCAF Brand Design System & Institutional 501(c)(3) Footer (Issues #7, #35)
+   Palette: Option A — Civic Navy & Deep Teal
    Light & Dark mode aware (WCAG AA >= 4.5:1), mobile-first (390px+),
    >= 44px touch targets, zero horizontal overflow.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. SVCAF Brand Tokens (Light & Dark Mode)
+   1. SVCAF Semantic Brand Tokens (Light & Dark Mode)
    -------------------------------------------------------------------------- */
 :root {
-    --svcaf-navy: #1B365D;
-    --svcaf-navy-deep: #132847;
-    --svcaf-navy-soft: rgba(27, 54, 93, 0.07);
-    --svcaf-crimson: #B22234;
-    --svcaf-crimson-hover: #961B2A;
-    --svcaf-crimson-soft: rgba(178, 34, 52, 0.08);
-    --svcaf-link: #1B365D;
-    --svcaf-link-hover: #B22234;
-    --svcaf-focus: #1B365D;
-    --svcaf-heading-accent: #B22234;
-    --svcaf-footer-bg: #f4f6f9;
-    --svcaf-footer-border: #d8e0ea;
-    --svcaf-footer-accent: #1B365D;
-    --svcaf-footer-heading: #1B365D;
+    /* Primary: Civic Navy (brand, main buttons, nav, footer) */
+    --svcaf-navy: #1E3A5F;
+    --svcaf-navy-hover: #152C4A;
+    --svcaf-navy-deep: #152C4A;
+    --svcaf-navy-soft: rgba(30, 58, 95, 0.08);
+
+    /* Accent: Deep Teal (Donate button, featured CTAs, active highlights, subtle accent bars, badges) */
+    --svcaf-teal: #0F766E;
+    --svcaf-teal-hover: #115E59;
+    --svcaf-teal-text: #0F5E58;
+    --svcaf-teal-btn-text: #FFFFFF;
+    --svcaf-teal-soft: rgba(15, 118, 110, 0.09);
+    --svcaf-teal-tint: #E6F4F1;
+    --svcaf-teal-border: rgba(15, 118, 110, 0.26);
+
+    /* Interactive Links & Secondary Accents: Slate Blue + Deep Teal */
+    --svcaf-slate: #2B5B84;
+    --svcaf-slate-hover: #1E3A5F;
+    --svcaf-link-color: #0F766E;
+    --svcaf-link-hover: #1E3A5F;
+    --svcaf-link: var(--svcaf-link-color);
+    --svcaf-focus: var(--svcaf-navy);
+
+    /* Titles & Headings (NEVER red or harsh gold) */
+    --svcaf-heading-color: #10233D;
+    --svcaf-heading-accent: #0F766E;
+
+    /* Soft Surfaces */
+    --svcaf-surface-cool: #F4F7FA;
+    --svcaf-border-subtle: #DCE4EE;
+
+    /* Institutional Footer */
+    --svcaf-footer-bg: var(--svcaf-surface-cool);
+    --svcaf-footer-border: var(--svcaf-border-subtle);
+    --svcaf-footer-accent: var(--svcaf-navy);
+    --svcaf-footer-heading: var(--svcaf-navy);
     --svcaf-footer-text: #2c3440;
     --svcaf-footer-muted: #4b5563;
-    --svcaf-footer-badge-bg: #1B365D;
+    --svcaf-footer-badge-bg: var(--svcaf-navy);
     --svcaf-footer-badge-fg: #ffffff;
     --svcaf-footer-icon-bg: #ffffff;
     --svcaf-footer-icon-border: #cbd5e1;
-    --svcaf-footer-icon-fg: #1B365D;
+    --svcaf-footer-icon-fg: var(--svcaf-navy);
 }
 
 [data-theme="dark"] {
-    --svcaf-navy: #7cb3f5;
+    /* Primary: Sky-Blue Accents & Filled Navy Buttons */
+    --svcaf-navy: #7DD3FC;
+    --svcaf-navy-hover: #BAE6FD;
+    --svcaf-navy-btn: #254E7A;
+    --svcaf-navy-btn-hover: #1E4066;
     --svcaf-navy-deep: #15253d;
-    --svcaf-navy-soft: rgba(124, 179, 245, 0.16);
-    --svcaf-crimson: #f27482;
-    --svcaf-crimson-hover: #e05a69;
-    --svcaf-crimson-soft: rgba(242, 116, 130, 0.16);
-    --svcaf-link: #7cb3f5;
-    --svcaf-link-hover: #f27482;
-    --svcaf-focus: #7cb3f5;
-    --svcaf-heading-accent: #f27482;
+    --svcaf-navy-soft: rgba(125, 211, 252, 0.14);
+
+    /* Calm Luminous Teal */
+    --svcaf-teal: #2DD4BF;
+    --svcaf-teal-hover: #5EEAD4;
+    --svcaf-teal-btn-text: #082F2A;
+    --svcaf-teal-text: #5EEAD4;
+    --svcaf-teal-soft: rgba(45, 212, 191, 0.15);
+    --svcaf-teal-tint: rgba(45, 212, 191, 0.16);
+    --svcaf-teal-border: rgba(45, 212, 191, 0.34);
+
+    /* Interactive Links */
+    --svcaf-slate: #7DD3FC;
+    --svcaf-slate-hover: #BAE6FD;
+    --svcaf-link-color: #5EEAD4;
+    --svcaf-link-hover: #7DD3FC;
+    --svcaf-link: var(--svcaf-link-color);
+    --svcaf-focus: #7DD3FC;
+
+    /* Titles & Headings */
+    --svcaf-heading-color: #F1F5F9;
+    --svcaf-heading-accent: #2DD4BF;
+
+    /* Soft Surfaces */
+    --svcaf-surface-cool: #1e2430;
+    --svcaf-border-subtle: #323741;
+
+    /* Institutional Footer */
     --svcaf-footer-bg: #17191d;
     --svcaf-footer-border: #2f333c;
-    --svcaf-footer-accent: #7cb3f5;
-    --svcaf-footer-heading: #7cb3f5;
+    --svcaf-footer-accent: #7DD3FC;
+    --svcaf-footer-heading: #7DD3FC;
     --svcaf-footer-text: #d6dae2;
     --svcaf-footer-muted: #a3acb9;
-    --svcaf-footer-badge-bg: #7cb3f5;
+    --svcaf-footer-badge-bg: #7DD3FC;
     --svcaf-footer-badge-fg: #0f172a;
     --svcaf-footer-icon-bg: #23262d;
     --svcaf-footer-icon-border: #3c414d;
@@ -81,9 +128,9 @@ summary:focus-visible,
 
 /* Refined prose link accents without overriding styled buttons/cards */
 .post-content :where(p, li, blockquote, td) a:not([class]) {
-    color: var(--svcaf-link);
+    color: var(--svcaf-link-color);
     text-decoration: underline;
-    text-decoration-color: rgba(27, 54, 93, 0.35);
+    text-decoration-color: rgba(15, 118, 110, 0.38);
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;
     box-shadow: none;
@@ -91,7 +138,7 @@ summary:focus-visible,
 }
 
 [data-theme="dark"] .post-content :where(p, li, blockquote, td) a:not([class]) {
-    text-decoration-color: rgba(124, 179, 245, 0.45);
+    text-decoration-color: rgba(94, 234, 212, 0.45);
 }
 
 .post-content :where(p, li, blockquote, td) a:not([class]):hover,
@@ -100,10 +147,10 @@ summary:focus-visible,
     text-decoration-color: var(--svcaf-link-hover);
 }
 
-/* Subtle institutional heading accents on articles and section pages */
+/* Subtle institutional heading accents on articles and section pages (never red) */
 .post-single .post-title,
 .page-header h1 {
-    color: var(--primary);
+    color: var(--svcaf-heading-color);
     letter-spacing: -0.015em;
 }
 
@@ -119,9 +166,9 @@ summary:focus-visible,
 }
 
 .post-content > h2 {
-    color: var(--svcaf-link);
+    color: var(--svcaf-heading-color);
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid var(--svcaf-footer-border);
+    border-bottom: 1px solid var(--svcaf-border-subtle);
 }
 
 /* Header navigation subtle active & hover institutional accent (preserves Donate pill) */

@@ -1,0 +1,299 @@
+{{- define "main" }}
+{{- $data := hugo.Data.events -}}
+{{- $upcoming := $data.upcoming | default (slice) -}}
+{{- $past := $data.past | default (slice) -}}
+{{- $ytChannel := $data.youtube_channel | default "https://www.youtube.com/@svca6924" -}}
+{{- $ai4Playlist := $data.ai4legislation_playlist | default "" -}}
+{{- $aiCount := len (where $past "category" "ai-tech") -}}
+{{- $civicCount := len (where $past "category" "civic-education") -}}
+{{- $communityCount := len (where $past "category" "community") -}}
+
+<div class="ev-hub">
+  <header class="ev-hero">
+    <div class="ev-breadcrumbs">
+      {{- partial "breadcrumbs.html" . -}}
+    </div>
+    <p class="ev-eyebrow">Community Calendar &amp; Video Archive · 社区活动与讲座视频库</p>
+    <h1 class="ev-hero-title">{{ .Title }}</h1>
+    <p class="ev-hero-desc">
+      Join SVCAF's upcoming rallies, civic forums, and AI workshops—or catch up anytime with our 2024–2026 seminar recordings, slide decks, and bilingual recaps.
+      <span class="ev-hero-desc-zh">欢迎参加 SVCAF 近期社区活动、公共政策论坛与 AI 实战讲座，并随时回看历届讲座录像、演示文稿与双语总结。</span>
+    </p>
+    <nav class="ev-hero-actions" aria-label="Events hub quick navigation">
+      <a class="ev-btn ev-btn--crimson" href="#upcoming-events">Upcoming Events ({{ len $upcoming }}) ↓</a>
+      <a class="ev-btn ev-btn--navy" href="#past-recordings">Past Seminars &amp; Videos ({{ len $past }}) ↓</a>
+      <a class="ev-btn ev-btn--outline" href="{{ $ytChannel }}" target="_blank" rel="noopener noreferrer">YouTube Channel (@svca6924) ↗</a>
+    </nav>
+  </header>
+
+  {{- /* ===================================================================
+       Section 1 — Upcoming Events
+       =================================================================== */}}
+  <section id="upcoming-events" class="ev-section" aria-labelledby="upcoming-heading">
+    <div class="ev-section-header">
+      <p class="ev-section-kicker">Section 1 · 近期活动预告</p>
+      <h2 id="upcoming-heading" class="ev-section-title">Upcoming Events / 即将举行的活动</h2>
+      <p class="ev-section-lead">All times are shown in Pacific Time (PT). Save events directly to Google Calendar or download an <code>.ics</code> file for Apple Calendar and Outlook.</p>
+    </div>
+
+    {{- if gt (len $upcoming) 0 }}
+    <div class="ev-upcoming-list">
+      {{- range $upcoming }}
+      {{- $detailsUrl := .cta_url | absURL -}}
+      {{- $calDesc := .calendar_description | default (printf "%s %s" .summary_en $detailsUrl) -}}
+      {{- $gcalUrl := printf "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%s&dates=%s/%s&details=%s&location=%s" (.title | urlquery) .start_utc .end_utc ($calDesc | urlquery) (.location | urlquery) -}}
+      <article class="ev-upcoming-card">
+        <div class="ev-date-block" aria-hidden="true">
+          <span class="ev-date-month">{{ .month_short }}</span>
+          <span class="ev-date-day">{{ .day_num }}</span>
+          <span class="ev-date-year">{{ .year }}</span>
+        </div>
+
+        <div class="ev-upcoming-body">
+          <div class="ev-badges">
+            <span class="ev-badge ev-badge--upcoming">Upcoming · 即将开始</span>
+            <span class="ev-badge ev-badge--{{ .location_type | default "online" }}">{{ .format_badge }}</span>
+            {{- with .category_label }}
+            <span class="ev-badge ev-badge--neutral">{{ . }}</span>
+            {{- end }}
+          </div>
+
+          <h3 class="ev-card-title">
+            <a href="{{ .cta_url }}">{{ .title }}</a>
+          </h3>
+          {{- with .title_zh }}
+          <p class="ev-card-title-zh">{{ . }}</p>
+          {{- end }}
+
+          <dl class="ev-meta-list">
+            <div class="ev-meta-row">
+              <dt>Date &amp; Time</dt>
+              <dd>{{ .date_display }} · {{ .time_display }}</dd>
+            </div>
+            <div class="ev-meta-row">
+              <dt>Location</dt>
+              <dd>{{ .location }}</dd>
+            </div>
+            {{- with .speakers }}
+            <div class="ev-meta-row">
+              <dt>Organizer</dt>
+              <dd>{{ . }}</dd>
+            </div>
+            {{- end }}
+          </dl>
+
+          <p class="ev-summary-en">{{ .summary_en }}</p>
+          {{- with .summary_zh }}
+          <p class="ev-summary-zh">{{ . }}</p>
+          {{- end }}
+
+          <div class="ev-upcoming-actions">
+            <a class="ev-btn ev-btn--crimson" href="{{ .cta_url }}">{{ .cta_label | default "Details & RSVP" }} →</a>
+            <a class="ev-btn ev-btn--outline" href="{{ $gcalUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Add {{ .title }} to Google Calendar">+ Google Calendar</a>
+            <button
+              type="button"
+              class="ev-btn ev-btn--outline ev-ics-btn"
+              data-ics-uid="{{ .id }}@svcaf.org"
+              data-ics-title="{{ .title }}"
+              data-ics-start="{{ .start_utc }}"
+              data-ics-end="{{ .end_utc }}"
+              data-ics-location="{{ .location }}"
+              data-ics-description="{{ $calDesc }}"
+              data-ics-url="{{ $detailsUrl }}"
+              data-ics-filename="{{ .id }}.ics"
+              aria-label="Download .ics calendar file for {{ .title }}">
+              + Download .ics
+            </button>
+          </div>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="ev-empty-state" role="status">
+      <div class="ev-empty-icon" aria-hidden="true">📅</div>
+      <div class="ev-empty-content">
+        <h3>No upcoming events scheduled right now / 暂无待举行的活动</h3>
+        <p>We announce new seminars, civic forums, and community gatherings regularly. Reach out via our contact page or subscribe on YouTube to be notified first—and explore our full library of past recordings below.</p>
+        <div class="ev-empty-actions">
+          <a class="ev-btn ev-btn--navy" href="#past-recordings">Browse Past Recordings ↓</a>
+          <a class="ev-btn ev-btn--outline" href="/contact/">Get Event Alerts / 联系订阅</a>
+          <a class="ev-btn ev-btn--outline" href="{{ $ytChannel }}" target="_blank" rel="noopener noreferrer">YouTube (@svca6924) ↗</a>
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </section>
+
+  {{- /* ===================================================================
+       Section 2 — Past Seminars, Forums & Video Library
+       =================================================================== */}}
+  <section id="past-recordings" class="ev-section" aria-labelledby="past-heading">
+    <div class="ev-section-header">
+      <p class="ev-section-kicker">Section 2 · 历届讲座与视频档案</p>
+      <h2 id="past-heading" class="ev-section-title">Past Seminars, Forums &amp; Video Library / 往期讲座与回放库</h2>
+      <p class="ev-section-lead">Verified 2024–2026 SVCAF seminars, civic education forums, and community milestones—pairing YouTube recordings, presentation slides, and written recaps in one place.</p>
+    </div>
+
+    <div class="ev-youtube-banner">
+      <div class="ev-youtube-banner-text">
+        <span class="ev-youtube-pill">YouTube Library · 视频频道</span>
+        <p>Watch full SVCAF seminar recordings, student demo videos, and civic talks directly on our official channel.</p>
+      </div>
+      <div class="ev-youtube-banner-actions">
+        <a class="ev-btn ev-btn--crimson" href="{{ $ytChannel }}" target="_blank" rel="noopener noreferrer">Visit SVCAF YouTube (@svca6924) ▶</a>
+        {{- if $ai4Playlist }}
+        <a class="ev-btn ev-btn--outline" href="{{ $ai4Playlist }}" target="_blank" rel="noopener noreferrer">AI4Legislation Playlist ↗</a>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="ev-filter-bar" role="group" aria-label="Filter past events by category">
+      <button type="button" class="ev-filter-btn is-active" data-ev-filter="all" aria-pressed="true">
+        All <span class="ev-filter-count">{{ len $past }}</span>
+      </button>
+      <button type="button" class="ev-filter-btn" data-ev-filter="ai-tech" aria-pressed="false">
+        AI &amp; Tech Seminars <span class="ev-filter-count">{{ $aiCount }}</span>
+      </button>
+      <button type="button" class="ev-filter-btn" data-ev-filter="civic-education" aria-pressed="false">
+        Civic &amp; Education Forums <span class="ev-filter-count">{{ $civicCount }}</span>
+      </button>
+      <button type="button" class="ev-filter-btn" data-ev-filter="community" aria-pressed="false">
+        Community Events <span class="ev-filter-count">{{ $communityCount }}</span>
+      </button>
+    </div>
+
+    <p id="ev-filter-status" class="ev-filter-status" aria-live="polite">
+      Showing all {{ len $past }} archived events &amp; seminars.
+    </p>
+
+    <div class="ev-past-grid" id="ev-past-grid">
+      {{- range $past }}
+      <article class="ev-past-card" data-ev-category="{{ .category }}">
+        <div class="ev-card-top">
+          <span class="ev-badge ev-badge--cat-{{ .category }}">{{ .category_label }}</span>
+          {{- with .format }}
+          <span class="ev-badge ev-badge--neutral">{{ . }}</span>
+          {{- end }}
+          {{- if .video_url }}
+          <span class="ev-badge ev-badge--video">Video</span>
+          {{- end }}
+        </div>
+
+        <p class="ev-past-date">{{ .date_display }}</p>
+        <h3 class="ev-card-title">
+          <a href="{{ .recap_url }}">{{ .title }}</a>
+        </h3>
+        {{- with .title_zh }}
+        <p class="ev-card-title-zh">{{ . }}</p>
+        {{- end }}
+
+        {{- with .speakers }}
+        <p class="ev-past-speakers"><strong>Speakers:</strong> {{ . }}</p>
+        {{- end }}
+
+        <p class="ev-summary-en">{{ .summary_en }}</p>
+        {{- with .summary_zh }}
+        <p class="ev-summary-zh">{{ . }}</p>
+        {{- end }}
+
+        <div class="ev-past-actions">
+          {{- if .video_url }}
+          {{- $vlabel := .video_label | default "Watch Recording" -}}
+          <a class="ev-action-btn ev-action-btn--video" href="{{ .video_url }}" target="_blank" rel="noopener noreferrer">{{ $vlabel }} ▶</a>
+          {{- end }}
+          {{- with .slides_url }}
+          <a class="ev-action-btn ev-action-btn--slides" href="{{ . }}" target="_blank" rel="noopener noreferrer">View Slides</a>
+          {{- end }}
+          {{- with .recap_url }}
+          <a class="ev-action-btn ev-action-btn--recap" href="{{ . }}">Read Recap →</a>
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  function escapeIcsText(val) {
+    return String(val || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  function buildIcs(ds) {
+    var now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//SVCAF//Events Hub//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + escapeIcsText(ds.icsUid || 'event@svcaf.org'),
+      'DTSTAMP:' + now,
+      'DTSTART:' + (ds.icsStart || ''),
+      'DTEND:' + (ds.icsEnd || ''),
+      'SUMMARY:' + escapeIcsText(ds.icsTitle || 'SVCAF Event'),
+      'LOCATION:' + escapeIcsText(ds.icsLocation || ''),
+      'DESCRIPTION:' + escapeIcsText(ds.icsDescription || ''),
+      'URL:' + (ds.icsUrl || 'https://svcaf.org/events/'),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  document.querySelectorAll('.ev-ics-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var icsContent = buildIcs(btn.dataset);
+      var blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = btn.dataset.icsFilename || 'svcaf-event.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  });
+
+  var filterBtns = document.querySelectorAll('.ev-filter-btn');
+  var cards = document.querySelectorAll('.ev-past-card');
+  var statusEl = document.getElementById('ev-filter-status');
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var selected = btn.getAttribute('data-ev-filter') || 'all';
+      filterBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-ev-category') || '';
+        var show = selected === 'all' || cat === selected;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (statusEl) {
+        var label = btn.childNodes[0] ? btn.childNodes[0].textContent.trim() : selected;
+        if (selected === 'all') {
+          statusEl.textContent = 'Showing all ' + visibleCount + ' archived events & seminars.';
+        } else {
+          statusEl.textContent = 'Showing ' + visibleCount + ' ' + label + ' item' + (visibleCount === 1 ? '' : 's') + '.';
+        }
+      }
+    });
+  });
+})();
+</script>
+{{- end }}

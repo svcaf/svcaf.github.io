@@ -35,7 +35,7 @@ target_officials: "U.S. Congress, NYS Legislature, NYC Mayor, NYCHA"
 在高度极化的纽约政治中，“消除反家庭的税收与福利悬崖”是极少数同时赢得保守派、中间派与进步派选民认同的实证议题：
 
 - 它不要求政府用行政命令干涉私人婚姻选择，只是要求**政府停止在经济上惩罚愿意共同照顾孩子的父母**；
-- 提高 [NY SSL §111-c](https://www.nysenate.gov/legislation/laws/SOS/111-C) 下的抚养费免扣留比例、在州税与福利中推行**分段平缓退出（gradual phase-out）**而非断崖式取消，既鼓励低收入父母稳定工作，也让非同住父/母更有动力通过正规渠道持续支持并陪伴子女；
+- 提高 [NY SSL §111-c](https://www.nysenate.gov/legislation/laws/SOS/111-C) 下的抚养费免扣留比例、在州税与福利中推行 **分段平缓退出（gradual phase-out）** 而非断崖式取消，既鼓励低收入父母稳定工作，也让非同住父/母更有动力通过正规渠道持续支持并陪伴子女；
 - 缩短 NYCHA 共同养育合住审批时限，能够直接减少儿童的居住动荡与频繁搬迁——而这正是 [NBER w33776](https://www.nber.org/papers/w33776) 指出的关键长期犯罪风险因子。
 
 ### 四、 实操行动指引：找谁施压、提什么诉求、怎么验收？

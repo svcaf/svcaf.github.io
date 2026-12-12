@@ -15,7 +15,7 @@ target_officials: "Mayor (MACJ), OCA, NYS Legislature, Judicial Delegates"
 
 ### 一、 民众最常问却最容易找错门的问题：法官放人后出事，到底谁能管？
 
-梁杰财案曝光 17 岁与 12 岁被告均存在既往暴力或持枪被捕记录后，社区最集中的追问是：**此前是谁把反复涉暴的嫌犯放回街头的？如果裁定失当，谁来对法官问责？**
+梁杰财案曝光 17 岁与案发时 12 岁（现年 13 岁）的被告均存在既往暴力或持枪被捕记录后，社区最集中的追问是：**此前是谁把反复涉暴的嫌犯放回街头的？如果裁定失当，谁来对法官问责？**
 
 在采取任何行动之前，必须先厘清纽约现行法律的两个基本边界，才能把压力打在真正起作用的开关上：
 
@@ -68,7 +68,7 @@ target_officials: "Mayor (MACJ), OCA, NYS Legislature, Judicial Delegates"
 
 ### 1. Clarifying the Legal Boundaries Before Demanding Accountability
 
-After learning that both the 17-year-old and 12-year-old defendants in Jacky Liang's case had prior violent or weapon-related arrests, New Yorkers rightly ask: **who released repeat violent suspects back onto the street, and who holds judges accountable?**
+After learning that both the 17-year-old and the then-12-year-old (now 13) defendants in Jacky Liang's case had prior violent or weapon-related arrests, New Yorkers rightly ask: **who released repeat violent suspects back onto the street, and who holds judges accountable?**
 
 Effective advocacy requires distinguishing two critical legal rules in New York:
 

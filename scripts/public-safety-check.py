@@ -115,6 +115,9 @@ REP_LOOKUP_URLS = [
 HUB_PRIMARY_URLS = [
     "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/",
     "https://apnews.com/article/f436c9c9b65d2c1e8428286f1fcf9c81",
+    "https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack",
+    "https://www.cbsnews.com/news/jacky-liang-family-arrives-us-subway-attack-rallies/",
+    "https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating",
     "https://www.osc.ny.gov/files/reports/osdc/pdf/nyc-juvenile-justice-report-november-2026.pdf",
     "https://criminaljustice.cityofnewyork.us/reports/nyc-youth-crime-in-context-arrest-recidivism/",
     "https://www.nyc.gov/site/nypd/news/PR018/nypd-fewest-shooting-incidents-shooting-victims-murders-recorded-history-the",
@@ -230,8 +233,12 @@ def check_render_quality(html, label, errors):
         for emoji in EMOJI_BULLETS:
             if re.search(rf"(^|[.。！？!?\n])\s*{re.escape(emoji)}\s+\S", text):
                 errors.append(f"{label}: emoji bullet {emoji} in <p>: {text[:100]!r}")
-        if "****" in text or re.search(r"\*\*\s*\*\*", text):
-            errors.append(f"{label}: broken bold marker in <p>: {text[:100]!r}")
+        if "**" in text:
+            errors.append(f"{label}: raw unrendered '**' bold marker in <p>: {text[:100]!r}")
+    for li_html in re.findall(r"<li[^>]*>(.*?)</li>", body_html, re.DOTALL):
+        li_text = re.sub(r"<[^>]+>", "", li_html)
+        if "**" in li_text:
+            errors.append(f"{label}: raw unrendered '**' bold marker in <li>: {li_text[:100]!r}")
     if re.search(r"</a>\s*-\s*<a\b", body_html):
         errors.append(f"{label}: collapsed link list in HTML")
 
@@ -332,6 +339,20 @@ def check_built_html(pub_dir, errors):
         for url in HUB_PRIMARY_URLS:
             if url not in hub_html:
                 errors.append(f"public-safety hub missing primary-source URL: {url}")
+
+        # Issue #49: verify updated Dec 12, 2026 case status & timeline (no stale Dec 10 status)
+        for stale in ("截至2026年12月10日", "As of December 10, 2026"):
+            if stale in hub_html:
+                errors.append(f"public-safety hub contains stale case-status date: {stale!r}")
+        for required_marker in (
+            "截至2026年12月12日",
+            "As of December 12, 2026",
+            "December 14, 2026",
+            "18 months",
+            "non-secure group home",
+        ):
+            if required_marker not in hub_html:
+                errors.append(f"public-safety hub missing updated case-status fact: {required_marker!r}")
 
         # Check all 7 cards appear in weight order
         prev_pos = -1

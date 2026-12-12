@@ -4,25 +4,25 @@
    ========================================================================== */
 
 :root {
-  --ps-accent: #1d4ed8;
-  --ps-accent-hover: #1e40af;
-  --ps-accent-soft: rgba(29, 78, 216, 0.09);
-  --ps-accent-border: rgba(29, 78, 216, 0.28);
-  --ps-warm: #b45309;
-  --ps-warm-soft: rgba(180, 83, 9, 0.1);
-  --ps-warm-border: rgba(180, 83, 9, 0.3);
+  --ps-accent: var(--svcaf-navy, #1B365D);
+  --ps-accent-hover: var(--svcaf-navy-hover, #132847);
+  --ps-accent-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.08));
+  --ps-accent-border: rgba(27, 54, 93, 0.28);
+  --ps-warm: var(--svcaf-gold, #B45309);
+  --ps-warm-soft: var(--svcaf-gold-soft, rgba(180, 83, 9, 0.10));
+  --ps-warm-border: var(--svcaf-gold-border, rgba(180, 83, 9, 0.28));
   --ps-success: #15803d;
-  --ps-surface-alt: #f8fafc;
+  --ps-surface-alt: var(--svcaf-surface-cool, #F1F5F9);
 }
 
 :root[data-theme="dark"] {
-  --ps-accent: #60a5fa;
-  --ps-accent-hover: #93c5fd;
-  --ps-accent-soft: rgba(96, 165, 250, 0.14);
+  --ps-accent: var(--svcaf-navy, #60a5fa);
+  --ps-accent-hover: var(--svcaf-navy-hover, #93c5fd);
+  --ps-accent-soft: var(--svcaf-navy-soft, rgba(96, 165, 250, 0.14));
   --ps-accent-border: rgba(96, 165, 250, 0.35);
-  --ps-warm: #fbbf24;
-  --ps-warm-soft: rgba(251, 191, 36, 0.14);
-  --ps-warm-border: rgba(251, 191, 36, 0.35);
+  --ps-warm: var(--svcaf-gold-text, #FCD34D);
+  --ps-warm-soft: var(--svcaf-gold-soft, rgba(245, 158, 11, 0.16));
+  --ps-warm-border: var(--svcaf-gold-border, rgba(245, 158, 11, 0.36));
   --ps-success: #4ade80;
   --ps-surface-alt: #26272b;
 }

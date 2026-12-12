@@ -384,8 +384,8 @@
 
 .copybox-btn:hover,
 .copybox-btn:focus-visible {
-  background: #132847;
-  outline: 2px solid #B22234;
+  background: var(--svcaf-navy-hover, #132847);
+  outline: 2px solid var(--svcaf-gold, #B45309);
   outline-offset: 2px;
 }
 
@@ -450,18 +450,33 @@
 
 .post-content .svcaf-cta--primary,
 .svcaf-cta--primary {
-  background: #B22234;
-  color: #ffffff;
-  border: 2px solid #B22234;
+  background: var(--svcaf-gold, #B45309);
+  color: var(--svcaf-gold-btn-text, #ffffff);
+  border: 2px solid var(--svcaf-gold, #B45309);
 }
 
 .post-content .svcaf-cta--primary:hover,
 .svcaf-cta--primary:hover,
 .svcaf-cta--primary:focus-visible {
-  background: #8f1b29;
-  border-color: #8f1b29;
-  color: #ffffff;
+  background: var(--svcaf-gold-hover, #92400E);
+  border-color: var(--svcaf-gold-hover, #92400E);
+  color: var(--svcaf-gold-btn-text, #ffffff);
   outline: none;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--primary,
+[data-theme="dark"] .svcaf-cta--primary {
+  background: var(--svcaf-gold, #F59E0B);
+  border-color: var(--svcaf-gold, #F59E0B);
+  color: var(--svcaf-gold-btn-text, #111827);
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--primary:hover,
+[data-theme="dark"] .svcaf-cta--primary:hover,
+[data-theme="dark"] .svcaf-cta--primary:focus-visible {
+  background: var(--svcaf-gold-hover, #FBBF24);
+  border-color: var(--svcaf-gold-hover, #FBBF24);
+  color: var(--svcaf-gold-btn-text, #111827);
 }
 
 .post-content .svcaf-cta--navy,
@@ -478,6 +493,21 @@
   border-color: #132847;
   color: #ffffff;
   outline: none;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--navy,
+[data-theme="dark"] .svcaf-cta--navy {
+  background: var(--svcaf-navy-btn, #2B5B84);
+  border-color: var(--svcaf-navy-btn, #2B5B84);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--navy:hover,
+[data-theme="dark"] .svcaf-cta--navy:hover,
+[data-theme="dark"] .svcaf-cta--navy:focus-visible {
+  background: var(--svcaf-navy-btn-hover, #3B6EA5);
+  border-color: var(--svcaf-navy-btn-hover, #3B6EA5);
+  color: #ffffff;
 }
 
 .post-content .svcaf-cta--outline,

@@ -227,11 +227,11 @@ def check_css(pub: Path, failures: list[str]) -> None:
 
     css_lower = css.lower()
 
-    # Brand CSS tokens
+    # Brand CSS tokens (Option B: Heritage Navy & Warm Gold — Issue #35)
     if "--svcaf-navy:#1b365d" not in css_lower and "--svcaf-navy: #1b365d" not in css_lower:
         failures.append("Built CSS missing --svcaf-navy: #1B365D token")
-    if "--svcaf-crimson:#b22234" not in css_lower and "--svcaf-crimson: #b22234" not in css_lower:
-        failures.append("Built CSS missing --svcaf-crimson: #B22234 token")
+    if "--svcaf-gold:#b45309" not in css_lower and "--svcaf-gold: #b45309" not in css_lower:
+        failures.append("Built CSS missing --svcaf-gold: #B45309 token")
 
     # Dark mode brand tokens under [data-theme="dark"] / [data-theme=dark]
     if not re.search(r"\[data-theme=['\"]?dark['\"]?\][^{]*\{[^}]*--svcaf-footer-bg", css_lower):

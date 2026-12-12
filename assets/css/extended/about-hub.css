@@ -5,10 +5,11 @@
 
 :root {
     --about-navy: var(--svcaf-navy, #1B365D);
-    --about-navy-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.07));
+    --about-navy-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.08));
     --about-navy-border: rgba(27, 54, 93, 0.22);
-    --about-crimson: var(--svcaf-crimson, #B22234);
-    --about-crimson-soft: var(--svcaf-crimson-soft, rgba(178, 34, 52, 0.08));
+    --about-gold: var(--svcaf-gold, #B45309);
+    --about-gold-tint: var(--svcaf-gold-tint, #FEF3C7);
+    --about-gold-text: var(--svcaf-gold-text, #92400E);
     --about-card-bg: var(--svcaf-card-bg, var(--entry));
     --about-card-border: var(--svcaf-card-border, var(--border));
     --about-muted: var(--svcaf-muted, var(--secondary));
@@ -16,11 +17,12 @@
 }
 
 [data-theme="dark"] {
-    --about-navy: #60a5fa;
-    --about-navy-soft: rgba(96, 165, 250, 0.14);
+    --about-navy: var(--svcaf-navy, #60a5fa);
+    --about-navy-soft: var(--svcaf-navy-soft, rgba(96, 165, 250, 0.14));
     --about-navy-border: rgba(96, 165, 250, 0.32);
-    --about-crimson: #f87171;
-    --about-crimson-soft: rgba(248, 113, 113, 0.14);
+    --about-gold: var(--svcaf-gold, #F59E0B);
+    --about-gold-tint: var(--svcaf-gold-soft, rgba(245, 158, 11, 0.16));
+    --about-gold-text: var(--svcaf-gold-text, #FCD34D);
     --about-card-bg: var(--entry);
     --about-card-border: #3a3d45;
     --about-muted: #b0b7c3;
@@ -183,7 +185,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--about-crimson);
+    background: var(--about-gold);
     border: 2px solid var(--theme);
     box-shadow: 0 0 0 2px var(--about-navy-border);
 }
@@ -193,8 +195,8 @@
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: var(--about-crimson);
-    background: var(--about-crimson-soft);
+    color: var(--about-gold-text);
+    background: var(--about-gold-tint);
     border-radius: 6px;
     padding: 0.18rem 0.55rem;
     margin-bottom: 0.45rem;

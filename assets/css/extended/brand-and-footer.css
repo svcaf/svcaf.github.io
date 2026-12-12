@@ -1,54 +1,103 @@
 /* ==========================================================================
-   SVCAF Brand Design System & Institutional 501(c)(3) Footer (Issue #7)
+   SVCAF Brand Design System & Institutional 501(c)(3) Footer (Issues #7, #35)
+   Palette: Option B — Heritage Navy & Warm Gold
    Light & Dark mode aware (WCAG AA >= 4.5:1), mobile-first (390px+),
    >= 44px touch targets, zero horizontal overflow.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. SVCAF Brand Tokens (Light & Dark Mode)
+   1. SVCAF Semantic Brand Tokens (Light & Dark Mode)
    -------------------------------------------------------------------------- */
 :root {
+    /* Primary: Royal Navy (main buttons, nav, footer, strong accents) */
     --svcaf-navy: #1B365D;
+    --svcaf-navy-hover: #132847;
     --svcaf-navy-deep: #132847;
-    --svcaf-navy-soft: rgba(27, 54, 93, 0.07);
-    --svcaf-crimson: #B22234;
-    --svcaf-crimson-hover: #961B2A;
-    --svcaf-crimson-soft: rgba(178, 34, 52, 0.08);
-    --svcaf-link: #1B365D;
-    --svcaf-link-hover: #B22234;
-    --svcaf-focus: #1B365D;
-    --svcaf-heading-accent: #B22234;
-    --svcaf-footer-bg: #f4f6f9;
-    --svcaf-footer-border: #d8e0ea;
-    --svcaf-footer-accent: #1B365D;
-    --svcaf-footer-heading: #1B365D;
+    --svcaf-navy-soft: rgba(27, 54, 93, 0.08);
+
+    /* Warm Gold Accent (Donate CTA, featured highlights, subtle accent bars, badges) */
+    --svcaf-gold: #B45309;
+    --svcaf-gold-hover: #92400E;
+    --svcaf-gold-soft: rgba(180, 83, 9, 0.10);
+    --svcaf-gold-tint: #FEF3C7;
+    --svcaf-gold-border: rgba(180, 83, 9, 0.28);
+    --svcaf-gold-btn-text: #FFFFFF;
+    --svcaf-gold-text: #92400E;
+
+    /* Interactive Links & Secondary Accents: Slate Blue */
+    --svcaf-slate: #2B5B84;
+    --svcaf-slate-hover: #1E4466;
+    --svcaf-link-color: var(--svcaf-slate);
+    --svcaf-link-hover: var(--svcaf-navy);
+    --svcaf-link: var(--svcaf-link-color);
+    --svcaf-focus: var(--svcaf-navy);
+
+    /* Titles & Headings (NEVER red) */
+    --svcaf-heading-color: #142642;
+    --svcaf-heading-accent: var(--svcaf-gold);
+
+    /* Soft Surfaces */
+    --svcaf-surface-warm: #FAFAF7;
+    --svcaf-surface-cool: #F1F5F9;
+    --svcaf-border-subtle: #E5E2D8;
+
+    /* Institutional Footer */
+    --svcaf-footer-bg: var(--svcaf-surface-warm);
+    --svcaf-footer-border: var(--svcaf-border-subtle);
+    --svcaf-footer-accent: var(--svcaf-navy);
+    --svcaf-footer-heading: var(--svcaf-navy);
     --svcaf-footer-text: #2c3440;
     --svcaf-footer-muted: #4b5563;
-    --svcaf-footer-badge-bg: #1B365D;
+    --svcaf-footer-badge-bg: var(--svcaf-navy);
     --svcaf-footer-badge-fg: #ffffff;
     --svcaf-footer-icon-bg: #ffffff;
     --svcaf-footer-icon-border: #cbd5e1;
-    --svcaf-footer-icon-fg: #1B365D;
+    --svcaf-footer-icon-fg: var(--svcaf-navy);
 }
 
 [data-theme="dark"] {
-    --svcaf-navy: #7cb3f5;
+    /* Primary: Sky-Blue Accents & Filled Navy Buttons */
+    --svcaf-navy: #60A5FA;
+    --svcaf-navy-hover: #93C5FD;
+    --svcaf-navy-btn: #2B5B84;
+    --svcaf-navy-btn-hover: #3B6EA5;
     --svcaf-navy-deep: #15253d;
-    --svcaf-navy-soft: rgba(124, 179, 245, 0.16);
-    --svcaf-crimson: #f27482;
-    --svcaf-crimson-hover: #e05a69;
-    --svcaf-crimson-soft: rgba(242, 116, 130, 0.16);
-    --svcaf-link: #7cb3f5;
-    --svcaf-link-hover: #f27482;
-    --svcaf-focus: #7cb3f5;
-    --svcaf-heading-accent: #f27482;
+    --svcaf-navy-soft: rgba(96, 165, 250, 0.14);
+
+    /* Warm Luminous Gold */
+    --svcaf-gold: #F59E0B;
+    --svcaf-gold-hover: #FBBF24;
+    --svcaf-gold-btn-text: #111827;
+    --svcaf-gold-text: #FCD34D;
+    --svcaf-gold-soft: rgba(245, 158, 11, 0.16);
+    --svcaf-gold-tint: rgba(245, 158, 11, 0.18);
+    --svcaf-gold-border: rgba(245, 158, 11, 0.36);
+
+    /* Interactive Links */
+    --svcaf-slate: #93C5FD;
+    --svcaf-slate-hover: #BFDBFE;
+    --svcaf-link-color: #93C5FD;
+    --svcaf-link-hover: #FCD34D;
+    --svcaf-link: var(--svcaf-link-color);
+    --svcaf-focus: #60A5FA;
+
+    /* Titles & Headings */
+    --svcaf-heading-color: #F8FAFC;
+    --svcaf-heading-accent: #F59E0B;
+
+    /* Soft Surfaces */
+    --svcaf-surface-warm: #1f2229;
+    --svcaf-surface-cool: #1e2430;
+    --svcaf-border-subtle: #323741;
+
+    /* Institutional Footer */
     --svcaf-footer-bg: #17191d;
     --svcaf-footer-border: #2f333c;
-    --svcaf-footer-accent: #7cb3f5;
-    --svcaf-footer-heading: #7cb3f5;
+    --svcaf-footer-accent: #60A5FA;
+    --svcaf-footer-heading: #93C5FD;
     --svcaf-footer-text: #d6dae2;
     --svcaf-footer-muted: #a3acb9;
-    --svcaf-footer-badge-bg: #7cb3f5;
+    --svcaf-footer-badge-bg: #60A5FA;
     --svcaf-footer-badge-fg: #0f172a;
     --svcaf-footer-icon-bg: #23262d;
     --svcaf-footer-icon-border: #3c414d;
@@ -81,9 +130,9 @@ summary:focus-visible,
 
 /* Refined prose link accents without overriding styled buttons/cards */
 .post-content :where(p, li, blockquote, td) a:not([class]) {
-    color: var(--svcaf-link);
+    color: var(--svcaf-link-color);
     text-decoration: underline;
-    text-decoration-color: rgba(27, 54, 93, 0.35);
+    text-decoration-color: rgba(43, 91, 132, 0.38);
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;
     box-shadow: none;
@@ -91,7 +140,7 @@ summary:focus-visible,
 }
 
 [data-theme="dark"] .post-content :where(p, li, blockquote, td) a:not([class]) {
-    text-decoration-color: rgba(124, 179, 245, 0.45);
+    text-decoration-color: rgba(147, 197, 253, 0.45);
 }
 
 .post-content :where(p, li, blockquote, td) a:not([class]):hover,
@@ -100,10 +149,10 @@ summary:focus-visible,
     text-decoration-color: var(--svcaf-link-hover);
 }
 
-/* Subtle institutional heading accents on articles and section pages */
+/* Subtle institutional heading accents on articles and section pages (never red) */
 .post-single .post-title,
 .page-header h1 {
-    color: var(--primary);
+    color: var(--svcaf-heading-color);
     letter-spacing: -0.015em;
 }
 
@@ -119,9 +168,9 @@ summary:focus-visible,
 }
 
 .post-content > h2 {
-    color: var(--svcaf-link);
+    color: var(--svcaf-heading-color);
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid var(--svcaf-footer-border);
+    border-bottom: 1px solid var(--svcaf-border-subtle);
 }
 
 /* Header navigation subtle active & hover institutional accent (preserves Donate pill) */

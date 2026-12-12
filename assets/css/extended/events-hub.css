@@ -1,24 +1,27 @@
 /* ==========================================================================
-   SVCAF Events Calendar & Seminar Video Recordings Hub Styles (Issue #14)
-   Palette: SVCAF Navy (#1B365D) + Crimson (#B22234)
+   SVCAF Events Calendar & Seminar Video Recordings Hub Styles (Issues #14, #35)
+   Palette: Option B — Heritage Navy (#1B365D) + Warm Gold (#B45309)
    Light & dark mode aware, mobile-first (390px+), >=44px tap targets
    ========================================================================== */
 
 :root {
   --ev-navy: var(--svcaf-navy, #1B365D);
-  --ev-navy-hover: #132847;
-  --ev-navy-soft: rgba(27, 54, 93, 0.08);
+  --ev-navy-hover: var(--svcaf-navy-hover, #132847);
+  --ev-navy-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.08));
   --ev-navy-border: rgba(27, 54, 93, 0.24);
-  --ev-crimson: var(--svcaf-crimson, #B22234);
-  --ev-crimson-hover: #961B2A;
-  --ev-crimson-soft: rgba(178, 34, 52, 0.09);
-  --ev-crimson-border: rgba(178, 34, 52, 0.28);
+  --ev-gold: var(--svcaf-gold, #B45309);
+  --ev-gold-hover: var(--svcaf-gold-hover, #92400E);
+  --ev-gold-soft: var(--svcaf-gold-soft, rgba(180, 83, 9, 0.10));
+  --ev-gold-tint: var(--svcaf-gold-tint, #FEF3C7);
+  --ev-gold-border: var(--svcaf-gold-border, rgba(180, 83, 9, 0.28));
+  --ev-gold-text: var(--svcaf-gold-text, #92400E);
+  --ev-gold-btn-text: var(--svcaf-gold-btn-text, #ffffff);
   --ev-emerald: #15803d;
   --ev-emerald-soft: rgba(21, 128, 61, 0.1);
   --ev-emerald-border: rgba(21, 128, 61, 0.28);
-  --ev-amber: #b45309;
-  --ev-amber-soft: rgba(180, 83, 9, 0.1);
-  --ev-amber-border: rgba(180, 83, 9, 0.28);
+  --ev-amber: var(--svcaf-gold, #b45309);
+  --ev-amber-soft: var(--svcaf-gold-soft, rgba(180, 83, 9, 0.10));
+  --ev-amber-border: var(--svcaf-gold-border, rgba(180, 83, 9, 0.28));
   --ev-surface-alt: #f8fafc;
   --ev-card-bg: var(--svcaf-card-bg, var(--entry));
   --ev-card-border: var(--svcaf-card-border, var(--border));
@@ -28,20 +31,23 @@
 }
 
 [data-theme="dark"] {
-  --ev-navy: #60a5fa;
-  --ev-navy-hover: #93c5fd;
-  --ev-navy-soft: rgba(96, 165, 250, 0.14);
+  --ev-navy: var(--svcaf-navy, #60a5fa);
+  --ev-navy-hover: var(--svcaf-navy-hover, #93c5fd);
+  --ev-navy-soft: var(--svcaf-navy-soft, rgba(96, 165, 250, 0.14));
   --ev-navy-border: rgba(96, 165, 250, 0.34);
-  --ev-crimson: #f87171;
-  --ev-crimson-hover: #fca5a5;
-  --ev-crimson-soft: rgba(248, 113, 113, 0.16);
-  --ev-crimson-border: rgba(248, 113, 113, 0.36);
+  --ev-gold: var(--svcaf-gold, #F59E0B);
+  --ev-gold-hover: var(--svcaf-gold-hover, #FBBF24);
+  --ev-gold-soft: var(--svcaf-gold-soft, rgba(245, 158, 11, 0.16));
+  --ev-gold-tint: var(--svcaf-gold-tint, rgba(245, 158, 11, 0.18));
+  --ev-gold-border: var(--svcaf-gold-border, rgba(245, 158, 11, 0.36));
+  --ev-gold-text: var(--svcaf-gold-text, #FCD34D);
+  --ev-gold-btn-text: var(--svcaf-gold-btn-text, #111827);
   --ev-emerald: #4ade80;
   --ev-emerald-soft: rgba(74, 222, 128, 0.14);
   --ev-emerald-border: rgba(74, 222, 128, 0.34);
-  --ev-amber: #fbbf24;
-  --ev-amber-soft: rgba(251, 191, 36, 0.14);
-  --ev-amber-border: rgba(251, 191, 36, 0.34);
+  --ev-amber: var(--svcaf-gold-text, #FCD34D);
+  --ev-amber-soft: var(--svcaf-gold-soft, rgba(245, 158, 11, 0.16));
+  --ev-amber-border: var(--svcaf-gold-border, rgba(245, 158, 11, 0.36));
   --ev-surface-alt: #26272b;
   --ev-card-bg: var(--entry);
   --ev-card-border: #3a3d45;
@@ -158,29 +164,16 @@ main.main:has(.ev-hub) {
 }
 
 .ev-btn--crimson {
-  background: var(--ev-crimson);
-  border-color: var(--ev-crimson);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .ev-btn--crimson {
-  background: #c23041;
-  border-color: #c23041;
-  color: #ffffff;
+  background: var(--ev-gold);
+  border-color: var(--ev-gold);
+  color: var(--ev-gold-btn-text);
 }
 
 .ev-btn--crimson:hover,
 .ev-btn--crimson:focus-visible {
-  background: var(--ev-crimson-hover);
-  border-color: var(--ev-crimson-hover);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .ev-btn--crimson:hover,
-[data-theme="dark"] .ev-btn--crimson:focus-visible {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #ffffff;
+  background: var(--ev-gold-hover);
+  border-color: var(--ev-gold-hover);
+  color: var(--ev-gold-btn-text);
 }
 
 .ev-btn--navy {
@@ -238,7 +231,7 @@ main.main:has(.ev-hub) {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ev-crimson);
+  color: var(--ev-gold-text);
 }
 
 .ev-section-title {
@@ -276,9 +269,9 @@ main.main:has(.ev-hub) {
 }
 
 .ev-badge--upcoming {
-  background: var(--ev-crimson-soft);
-  color: var(--ev-crimson);
-  border: 1px solid var(--ev-crimson-border);
+  background: var(--ev-gold-tint);
+  color: var(--ev-gold-text);
+  border: 1px solid var(--ev-gold-border);
 }
 
 .ev-badge--in-person {
@@ -312,9 +305,9 @@ main.main:has(.ev-hub) {
 }
 
 .ev-badge--video {
-  background: var(--ev-crimson-soft);
-  color: var(--ev-crimson);
-  border: 1px solid var(--ev-crimson-border);
+  background: var(--ev-navy-soft);
+  color: var(--ev-navy);
+  border: 1px solid var(--ev-navy-border);
 }
 
 .ev-badge--neutral {
@@ -336,8 +329,8 @@ main.main:has(.ev-hub) {
   grid-template-columns: 1fr;
   gap: 16px;
   background: var(--ev-card-bg);
-  border: 1.5px solid var(--ev-crimson-border);
-  border-inline-start: 5px solid var(--ev-crimson);
+  border: 1.5px solid var(--ev-gold-border);
+  border-inline-start: 5px solid var(--ev-gold);
   border-radius: calc(var(--radius) + 4px);
   padding: 18px;
   box-shadow: var(--ev-shadow);
@@ -654,7 +647,7 @@ main.main:has(.ev-hub) {
   margin: 0;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--ev-crimson);
+  color: var(--svcaf-slate, #2B5B84);
   letter-spacing: 0.01em;
 }
 
@@ -681,21 +674,28 @@ main.main:has(.ev-hub) {
 }
 
 .ev-action-btn--video {
-  background: var(--ev-crimson);
-  border-color: var(--ev-crimson);
+  background: var(--svcaf-navy, #1B365D);
+  border-color: var(--svcaf-navy, #1B365D);
   color: #ffffff;
 }
 
 [data-theme="dark"] .ev-action-btn--video {
-  background: #c23041;
-  border-color: #c23041;
+  background: var(--svcaf-navy-btn, #2B5B84);
+  border-color: var(--svcaf-navy-btn, #2B5B84);
   color: #ffffff;
 }
 
 .ev-action-btn--video:hover,
 .ev-action-btn--video:focus-visible {
-  background: var(--ev-crimson-hover);
-  border-color: var(--ev-crimson-hover);
+  background: var(--svcaf-navy-hover, #132847);
+  border-color: var(--svcaf-navy-hover, #132847);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ev-action-btn--video:hover,
+[data-theme="dark"] .ev-action-btn--video:focus-visible {
+  background: var(--svcaf-navy-btn-hover, #3B6EA5);
+  border-color: var(--svcaf-navy-btn-hover, #3B6EA5);
   color: #ffffff;
 }
 

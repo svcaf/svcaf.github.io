@@ -1,29 +1,17 @@
 /* ==========================================================================
-   SVCAF Mission-Driven Homepage Styles (Issue #3)
-   Palette: Navy (#1B365D) + Crimson (#B22234) with Light & Dark mode support
+   SVCAF Mission-Driven Homepage Styles (Issues #3, #35)
+   Palette: Option B — Heritage Navy (#1B365D) + Warm Gold (#B45309)
    ========================================================================== */
 
 :root {
-    --svcaf-navy: #1B365D;
-    --svcaf-navy-deep: #132847;
-    --svcaf-navy-soft: rgba(27, 54, 93, 0.07);
-    --svcaf-crimson: #B22234;
-    --svcaf-crimson-hover: #961B2A;
-    --svcaf-crimson-soft: rgba(178, 34, 52, 0.08);
     --svcaf-card-bg: #ffffff;
-    --svcaf-card-border: #e2e8f0;
+    --svcaf-card-border: var(--svcaf-border-subtle, #E5E2D8);
     --svcaf-muted: #4b5563;
     --svcaf-shadow: 0 4px 20px rgba(27, 54, 93, 0.06);
     --svcaf-shadow-hover: 0 10px 28px rgba(27, 54, 93, 0.12);
 }
 
 [data-theme="dark"] {
-    --svcaf-navy: #3b6fb6;
-    --svcaf-navy-deep: #15253d;
-    --svcaf-navy-soft: rgba(59, 111, 182, 0.16);
-    --svcaf-crimson: #d94152;
-    --svcaf-crimson-hover: #c23041;
-    --svcaf-crimson-soft: rgba(217, 65, 82, 0.16);
     --svcaf-card-bg: var(--entry);
     --svcaf-card-border: #3a3d45;
     --svcaf-muted: #b0b7c3;
@@ -77,37 +65,49 @@ main.main:has(.svcaf-home) {
     outline-offset: 2px;
 }
 
+/* Primary Donate / Featured CTA button (legacy class name kept for compatibility) */
 .svcaf-btn-crimson {
-    background-color: var(--svcaf-crimson);
-    color: #ffffff;
+    background-color: var(--svcaf-gold);
+    color: var(--svcaf-gold-btn-text, #ffffff);
 }
 
 .svcaf-btn-crimson:hover {
-    background-color: var(--svcaf-crimson-hover);
-    color: #ffffff;
+    background-color: var(--svcaf-gold-hover);
+    color: var(--svcaf-gold-btn-text, #ffffff);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(178, 34, 52, 0.28);
+    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
+}
+
+[data-theme="dark"] .svcaf-btn-crimson {
+    background-color: var(--svcaf-gold);
+    color: var(--svcaf-gold-btn-text, #111827);
+}
+
+[data-theme="dark"] .svcaf-btn-crimson:hover {
+    background-color: var(--svcaf-gold-hover);
+    color: var(--svcaf-gold-btn-text, #111827);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
 }
 
 .svcaf-btn-navy {
-    background-color: #1B365D;
+    background-color: var(--svcaf-navy);
     color: #ffffff;
 }
 
 .svcaf-btn-navy:hover {
-    background-color: #132847;
+    background-color: var(--svcaf-navy-hover);
     color: #ffffff;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(27, 54, 93, 0.25);
 }
 
 [data-theme="dark"] .svcaf-btn-navy {
-    background-color: #2b548f;
+    background-color: var(--svcaf-navy-btn, #2B5B84);
     color: #ffffff;
 }
 
 [data-theme="dark"] .svcaf-btn-navy:hover {
-    background-color: #3665a8;
+    background-color: var(--svcaf-navy-btn-hover, #3B6EA5);
     color: #ffffff;
 }
 
@@ -179,17 +179,18 @@ main.main:has(.svcaf-home) {
    1. Urgent Action / Spotlight Banner
    -------------------------------------------------------------------------- */
 .svcaf-spotlight {
-    background: linear-gradient(135deg, rgba(178, 34, 52, 0.08) 0%, rgba(27, 54, 93, 0.06) 100%);
-    border: 1px solid rgba(178, 34, 52, 0.28);
-    border-left: 5px solid var(--svcaf-crimson);
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.05) 0%, rgba(180, 83, 9, 0.06) 100%);
+    border: 1px solid var(--svcaf-gold-border);
+    border-left: 5px solid var(--svcaf-gold);
     border-radius: 12px;
     padding: 20px 24px;
     box-shadow: var(--svcaf-shadow);
 }
 
 [data-theme="dark"] .svcaf-spotlight {
-    background: linear-gradient(135deg, rgba(217, 65, 82, 0.16) 0%, rgba(27, 54, 93, 0.28) 100%);
-    border-color: rgba(217, 65, 82, 0.4);
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.30) 0%, rgba(245, 158, 11, 0.14) 100%);
+    border-color: var(--svcaf-gold-border);
+    border-left-color: var(--svcaf-gold);
 }
 
 .svcaf-spotlight-inner {
@@ -213,23 +214,25 @@ main.main:has(.svcaf-home) {
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--svcaf-crimson);
-    background-color: rgba(178, 34, 52, 0.12);
+    color: var(--svcaf-gold-text, #92400E);
+    background-color: var(--svcaf-gold-tint, #FEF3C7);
+    border: 1px solid var(--svcaf-gold-border);
     padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 8px;
 }
 
 [data-theme="dark"] .svcaf-spotlight-badge {
-    color: #ff9ba6;
-    background-color: rgba(217, 65, 82, 0.24);
+    color: var(--svcaf-gold-text, #FCD34D);
+    background-color: var(--svcaf-gold-soft);
+    border-color: var(--svcaf-gold-border);
 }
 
 .svcaf-spotlight-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: var(--svcaf-crimson);
+    background-color: var(--svcaf-gold);
     display: inline-block;
     flex-shrink: 0;
 }
@@ -239,7 +242,7 @@ main.main:has(.svcaf-home) {
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.35;
-    color: var(--primary);
+    color: var(--svcaf-heading-color);
     overflow-wrap: break-word;
 }
 
@@ -305,27 +308,19 @@ main.main:has(.svcaf-home) {
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.015em;
-    color: #1B365D;
-}
-
-[data-theme="dark"] .svcaf-hero-title {
-    color: #f0f5ff;
+    color: var(--svcaf-heading-color);
 }
 
 .svcaf-hero-title-divider {
     margin: 0 8px;
-    color: var(--svcaf-crimson);
+    color: var(--svcaf-gold);
     font-weight: 400;
 }
 
 .svcaf-hero-title-zh {
-    color: var(--svcaf-crimson);
+    color: var(--svcaf-slate);
     font-weight: 700;
     white-space: nowrap;
-}
-
-[data-theme="dark"] .svcaf-hero-title-zh {
-    color: #ff8c99;
 }
 
 .svcaf-hero-summary {
@@ -429,11 +424,7 @@ main.main:has(.svcaf-home) {
     font-size: 1.55rem;
     font-weight: 800;
     line-height: 1.25;
-    color: #1B365D;
-}
-
-[data-theme="dark"] .svcaf-section-title {
-    color: #f0f5ff;
+    color: var(--svcaf-heading-color);
 }
 
 .svcaf-section-subtitle {
@@ -450,12 +441,13 @@ main.main:has(.svcaf-home) {
     padding: 0 4px;
     font-size: 0.94rem;
     font-weight: 700;
-    color: var(--svcaf-crimson);
+    color: var(--svcaf-link-color);
     text-decoration: none;
     white-space: nowrap;
 }
 
 .svcaf-section-link:hover {
+    color: var(--svcaf-link-hover);
     text-decoration: underline;
 }
 
@@ -482,15 +474,15 @@ main.main:has(.svcaf-home) {
 }
 
 .svcaf-pillar-card:nth-child(2) {
-    border-top-color: var(--svcaf-crimson);
+    border-top-color: var(--svcaf-gold);
 }
 
 [data-theme="dark"] .svcaf-pillar-card {
-    border-top-color: #3b6fb6;
+    border-top-color: var(--svcaf-navy);
 }
 
 [data-theme="dark"] .svcaf-pillar-card:nth-child(2) {
-    border-top-color: var(--svcaf-crimson);
+    border-top-color: var(--svcaf-gold);
 }
 
 .svcaf-pillar-card:hover {
@@ -503,30 +495,31 @@ main.main:has(.svcaf-home) {
     height: 46px;
     border-radius: 10px;
     background-color: var(--svcaf-navy-soft);
-    color: #1B365D;
+    color: var(--svcaf-navy);
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
 .svcaf-pillar-card:nth-child(2) .svcaf-pillar-icon {
-    background-color: var(--svcaf-crimson-soft);
-    color: var(--svcaf-crimson);
+    background-color: var(--svcaf-gold-tint, #FEF3C7);
+    color: var(--svcaf-gold-text, #92400E);
 }
 
 [data-theme="dark"] .svcaf-pillar-icon {
-    color: #a9c8f5;
+    color: var(--svcaf-navy);
 }
 
 [data-theme="dark"] .svcaf-pillar-card:nth-child(2) .svcaf-pillar-icon {
-    color: #ff9ba6;
+    background-color: var(--svcaf-gold-soft);
+    color: var(--svcaf-gold-text, #FCD34D);
 }
 
 .svcaf-pillar-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--svcaf-heading-color);
     display: flex;
     align-items: baseline;
     gap: 8px;
@@ -553,24 +546,13 @@ main.main:has(.svcaf-home) {
     min-height: 44px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #1B365D;
+    color: var(--svcaf-link-color);
     text-decoration: none;
     margin-top: 4px;
 }
 
-.svcaf-pillar-card:nth-child(2) .svcaf-pillar-cta {
-    color: var(--svcaf-crimson);
-}
-
-[data-theme="dark"] .svcaf-pillar-cta {
-    color: #9ec2f7;
-}
-
-[data-theme="dark"] .svcaf-pillar-card:nth-child(2) .svcaf-pillar-cta {
-    color: #ff9ba6;
-}
-
 .svcaf-pillar-cta:hover {
+    color: var(--svcaf-link-hover);
     text-decoration: underline;
 }
 
@@ -683,7 +665,7 @@ main.main:has(.svcaf-home) {
 }
 
 .svcaf-news-card:hover .svcaf-news-link {
-    color: var(--svcaf-crimson);
+    color: var(--svcaf-link-color);
 }
 
 .svcaf-news-excerpt {

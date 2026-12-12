@@ -85,8 +85,8 @@ class MetaAndElementParser(HTMLParser):
             if name.startswith("twitter:"):
                 self.twitter.setdefault(name, []).append(content)
 
-        if tag == "figure" and "entry-cover" in cls:
-            self.in_entry_cover = True
+        if (tag == "figure" and "entry-cover" in cls) or (tag == "div" and "svcaf-news-thumb" in cls):
+            self.in_entry_cover = tag
         elif tag == "img" and self.in_entry_cover:
             self.entry_covers.append(
                 {
@@ -119,7 +119,7 @@ class MetaAndElementParser(HTMLParser):
             self.copybox_sources += 1
 
     def handle_endtag(self, tag):
-        if tag == "figure" and self.in_entry_cover:
+        if self.in_entry_cover and tag == self.in_entry_cover:
             self.in_entry_cover = False
 
 

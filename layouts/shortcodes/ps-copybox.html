@@ -1,0 +1,8 @@
+{{- $title := .Get "title" | default "Action Template / 行动模板" -}}
+<div class="ps-copybox">
+  <div class="ps-copybox-header">
+    <span class="ps-copybox-title">{{ $title }}</span>
+    <button type="button" class="ps-copy-btn" data-default-label="Copy Template / 复制模板" data-copied-label="Copied! / 已复制 ✓" aria-label="Copy template: {{ $title }}">Copy Template / 复制模板</button>
+  </div>
+  <pre class="ps-copybox-body">{{ .Inner | strings.TrimSpace }}</pre>
+</div>

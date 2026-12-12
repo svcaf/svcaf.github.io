@@ -1,0 +1,108 @@
+{{- define "main" }}
+{{- $pages := .RegularPages.ByWeight -}}
+{{- $sections := .Sections.ByWeight -}}
+
+<div class="ps-hub-shell">
+  <header class="ps-hero">
+    <div class="ps-breadcrumbs">
+      {{- partial "breadcrumbs.html" . -}}
+    </div>
+    {{- with .Params.eyebrow }}
+    <p class="ps-eyebrow">{{ . }}</p>
+    {{- end }}
+    <h1 class="ps-hero-title">{{ .Title }}</h1>
+    {{- with .Params.subtitle }}
+    <p class="ps-hero-subtitle">{{ . }}</p>
+    {{- end }}
+    {{- if .Description }}
+    <p class="ps-hero-desc">{{ .Description }}</p>
+    {{- end }}
+
+    {{- if gt (len $pages) 0 }}
+    <nav class="ps-hero-actions" aria-label="Project quick navigation">
+      <a class="ps-jump-btn ps-jump-btn--primary" href="#deep-dives">7 Deep Dives / 七大专题 ↓</a>
+      <a class="ps-jump-btn" href="#five-questions">5 Verifiable Questions / 五个追问 ↓</a>
+      <a class="ps-jump-btn" href="#accountability-map">Power Map / 权责地图 ↓</a>
+      <a class="ps-jump-btn" href="#reform-roadmap">Roadmap / 改革路线图 ↓</a>
+      <a class="ps-jump-btn" href="#civic-channels">Action Channels / 发声渠道 ↓</a>
+      <a class="ps-jump-btn ps-jump-btn--accent" href="/posts/actions4liang/">Immediate Rally Checklist / 紧急行动清单 →</a>
+    </nav>
+    {{- end }}
+  </header>
+
+  {{- if gt (len $sections) 0 }}
+  <section class="ps-section-list" aria-label="Special Projects">
+    <div class="ps-card-grid ps-card-grid--single-featured">
+      {{- range $sections }}
+      {{- $count := len .RegularPages }}
+      <article class="ps-card ps-card--featured">
+        <div class="ps-card-top">
+          <span class="ps-card-badge">Special Project · 专题项目</span>
+          <span class="ps-card-count">{{ $count }} Bilingual Deep Dives · {{ $count }} 篇双语深析</span>
+        </div>
+        <h2 class="ps-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Params.subtitle }}
+        <p class="ps-card-en">{{ . }}</p>
+        {{- end }}
+        {{- if .Description }}
+        <p class="ps-card-zh">{{ .Description }}</p>
+        {{- end }}
+        <div class="ps-card-footer">
+          <a class="ps-card-cta" href="{{ .RelPermalink }}">Explore Special Project / 进入专题 →</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if .Content }}
+  {{- $rendered := .Content -}}
+  {{- if not (.Param "disableAnchoredHeadings") -}}
+    {{- $rendered = partial "anchored_headings.html" $rendered -}}
+  {{- end -}}
+  {{- $rendered = $rendered | replaceRE `<table` `<div class="ps-table-wrap"><table` | replaceRE `</table>` `</table></div>` | safeHTML -}}
+  <article class="ps-hub-article">
+    <div class="post-content ps-article-body">
+      {{ $rendered }}
+    </div>
+  </article>
+  {{- end }}
+
+  {{- if gt (len $pages) 0 }}
+  <section id="deep-dives" class="ps-deep-dives" aria-labelledby="deep-dives-heading">
+    <div class="ps-section-header">
+      <p class="ps-eyebrow">Modular Policy Deep Dives · 模块化双语深度报告</p>
+      <h2 id="deep-dives-heading">All 7 Bilingual Deep-Dive Reports / 七大系统专题深度检讨</h2>
+      <p class="ps-section-lead">Each report includes complete Chinese and English analysis with primary-source citations, comparison tables, and ready-to-copy advocacy templates tailored to specific NYC &amp; NYS officials. 每篇均含中英双语一手数据检讨、对照表与可直接复制的英文行动模板。</p>
+    </div>
+
+    <div class="ps-card-grid">
+      {{- range $idx, $p := $pages }}
+      {{- $num := printf "%02d" (add $idx 1) }}
+      <article class="ps-card">
+        <div class="ps-card-top">
+          <span class="ps-card-badge">Deep Dive {{ $num }}</span>
+          {{- with $p.Params.target_officials }}
+          <span class="ps-card-target">{{ . }}</span>
+          {{- end }}
+        </div>
+        <h3 class="ps-card-title">
+          <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        </h3>
+        {{- with $p.Params.summary_zh }}
+        <p class="ps-card-zh">{{ . }}</p>
+        {{- end }}
+        {{- with $p.Params.summary_en }}
+        <p class="ps-card-en">{{ . }}</p>
+        {{- end }}
+        <div class="ps-card-footer">
+          <a class="ps-card-cta" href="{{ $p.RelPermalink }}">Read Report &amp; Templates / 阅读全文与模板 →</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{- end }}

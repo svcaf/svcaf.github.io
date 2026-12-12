@@ -1,0 +1,159 @@
+{{- define "main" }}
+{{- $seriesPages := .CurrentSection.RegularPages.ByWeight -}}
+{{- $currentIndex := -1 -}}
+{{- $totalPages := len $seriesPages -}}
+{{- range $idx, $p := $seriesPages -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- $currentIndex = $idx -}}
+  {{- end -}}
+{{- end -}}
+{{- $prevPage := false -}}
+{{- $nextPage := false -}}
+{{- if gt $currentIndex 0 -}}
+  {{- $prevPage = index $seriesPages (sub $currentIndex 1) -}}
+{{- end -}}
+{{- if and (ge $currentIndex 0) (lt (add $currentIndex 1) $totalPages) -}}
+  {{- $nextPage = index $seriesPages (add $currentIndex 1) -}}
+{{- end -}}
+
+<article class="post-single ps-single-article">
+  <header class="post-header ps-single-header">
+    {{ partial "breadcrumbs.html" . }}
+    <div class="ps-single-eyebrow-row">
+      <span class="ps-eyebrow">Public Safety Special Project{{ if ge $currentIndex 0 }} · Deep Dive {{ printf "%02d" (add $currentIndex 1) }} / {{ printf "%02d" $totalPages }}{{ end }}</span>
+      {{- with .Params.target_officials }}
+      <span class="ps-target-pill">Target: {{ . }}</span>
+      {{- end }}
+    </div>
+    <h1 class="post-title entry-hint-parent">{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    <div class="post-meta">
+      {{- partial "post_meta.html" . -}}
+    </div>
+    {{- end }}
+  </header>
+
+  <nav class="ps-jump-bar" aria-label="Section quick jump">
+    <a class="ps-jump-btn ps-jump-btn--primary" href="#zh">中文版 ↓</a>
+    <a class="ps-jump-btn" href="#en">English Version ↓</a>
+    <a class="ps-jump-btn ps-jump-btn--accent" href="#templates">Copy-Ready Templates ↓</a>
+    <a class="ps-jump-btn ps-jump-btn--ghost" href="{{ .CurrentSection.RelPermalink }}">← Public Safety Overview</a>
+  </nav>
+
+  {{- if .TableOfContents }}
+  <div class="toc ps-toc">
+    <details>
+      <summary accesskey="c" title="Table of Contents (Alt + C)">
+        <span class="details">Table of Contents / 目录导航</span>
+      </summary>
+      <div class="inner">
+        {{ .TableOfContents }}
+      </div>
+    </details>
+  </div>
+  {{- end }}
+
+  {{- if .Content }}
+  {{- $rendered := .Content -}}
+  {{- if not (.Param "disableAnchoredHeadings") -}}
+    {{- $rendered = partial "anchored_headings.html" $rendered -}}
+  {{- end -}}
+  {{- $rendered = $rendered | replaceRE `<table` `<div class="ps-table-wrap"><table` | replaceRE `</table>` `</table></div>` | safeHTML -}}
+  <div class="post-content ps-article-body">
+    {{ $rendered }}
+  </div>
+  {{- end }}
+
+  <footer class="post-footer ps-single-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    <ul class="post-tags">
+      {{- range ($.GetTerms $tags) }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+
+    <nav class="ps-series-nav" aria-label="Deep-dive series navigation">
+      <div class="ps-series-nav-grid">
+        {{- if $prevPage }}
+        <a class="ps-series-card ps-series-card--prev" href="{{ $prevPage.RelPermalink }}">
+          <span class="ps-series-label">← Previous Deep Dive / 上一篇专题</span>
+          <span class="ps-series-title">{{ $prevPage.Title }}</span>
+        </a>
+        {{- else }}
+        <a class="ps-series-card ps-series-card--prev" href="{{ .CurrentSection.RelPermalink }}">
+          <span class="ps-series-label">← Start of Series / 专题总览</span>
+          <span class="ps-series-title">Public Safety Special Project Overview</span>
+        </a>
+        {{- end }}
+
+        {{- if $nextPage }}
+        <a class="ps-series-card ps-series-card--next" href="{{ $nextPage.RelPermalink }}">
+          <span class="ps-series-label">Next Deep Dive / 下一篇专题 →</span>
+          <span class="ps-series-title">{{ $nextPage.Title }}</span>
+        </a>
+        {{- else }}
+        <a class="ps-series-card ps-series-card--next" href="/posts/actions4liang/">
+          <span class="ps-series-label">Immediate Action / 立即行动 →</span>
+          <span class="ps-series-title">Rally &amp; Immediate Action Checklist / 集会及紧急行动清单</span>
+        </a>
+        {{- end }}
+      </div>
+
+      <div class="ps-hub-back-wrap">
+        <a class="ps-jump-btn ps-jump-btn--primary" href="{{ .CurrentSection.RelPermalink }}">← Back to Public Safety Hub / 返回公共安全专题总览</a>
+      </div>
+    </nav>
+  </footer>
+</article>
+
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.ps-copy-btn');
+    if (!btn) return;
+    var box = btn.closest('.ps-copybox');
+    if (!box) return;
+    var body = box.querySelector('.ps-copybox-body');
+    if (!body) return;
+    var text = body.textContent || '';
+
+    var done = function () {
+      var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied! / 已复制 ✓';
+      var defaultLabel = btn.getAttribute('data-default-label') || 'Copy Template / 复制模板';
+      btn.textContent = copiedLabel;
+      btn.classList.add('is-copied');
+      window.clearTimeout(btn._psCopyTimer);
+      btn._psCopyTimer = window.setTimeout(function () {
+        btn.textContent = defaultLabel;
+        btn.classList.remove('is-copied');
+      }, 2200);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+})();
+</script>
+{{- end }}

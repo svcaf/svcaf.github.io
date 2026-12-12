@@ -38,6 +38,50 @@
 </div>
 {{- end }}
 
+{{- $isPostsSection := and (eq .Section "posts") (eq .Kind "section") }}
+{{- $isTagTerm := and (eq .Kind "term") (eq .Data.Singular "tag") }}
+{{- if or $isPostsSection $isTagTerm }}
+{{- $featuredTopics := slice
+  (dict "slug" "civic-education" "label" "Civic Education")
+  (dict "slug" "advocacy" "label" "Advocacy")
+  (dict "slug" "ai4legislation" "label" "AI4Legislation")
+  (dict "slug" "education-policy" "label" "Education Policy")
+  (dict "slug" "sffa-lawsuit" "label" "SFFA Lawsuit")
+  (dict "slug" "community-events" "label" "Community Events")
+  (dict "slug" "legal-rights" "label" "Legal Rights")
+}}
+{{- $currentTag := "" }}
+{{- if $isTagTerm }}{{- $currentTag = .Data.Term | urlize }}{{- end }}
+<section class="topic-filter-bar" aria-label="Browse articles by topic">
+  <div class="topic-filter-header">
+    <span class="topic-filter-label">Browse by Topic</span>
+    <div class="topic-quick-links">
+      <a class="topic-quick-link" href="{{ "/tags/" | relURL }}">All Topics →</a>
+      <a class="topic-quick-link" href="{{ "/archives/" | relURL }}">By Year →</a>
+      <a class="topic-quick-link topic-quick-link-search" href="{{ "/search/" | relURL }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Search →
+      </a>
+    </div>
+  </div>
+  <nav class="topic-chips" aria-label="Featured topics">
+    {{- if $isTagTerm }}
+    <a class="topic-chip" href="{{ "/posts/" | relURL }}">All News</a>
+    {{- else }}
+    <a class="topic-chip active" href="{{ "/posts/" | relURL }}" aria-current="page">All News</a>
+    {{- end }}
+    {{- range $featuredTopics }}
+    {{- $tagPages := index site.Taxonomies.tags .slug }}
+    {{- $isActive := eq $currentTag .slug }}
+    <a class="topic-chip{{ if $isActive }} active{{ end }}" href="{{ printf "/tags/%s/" .slug | relURL }}"{{ if $isActive }} aria-current="page"{{ end }}>
+      <span>{{ .label }}</span>
+      {{- with $tagPages }}<span class="topic-chip-count">{{ len . }}</span>{{- end }}
+    </a>
+    {{- end }}
+  </nav>
+</section>
+{{- end }}
+
 {{- $pages := union .RegularPages .Sections }}
 
 {{- if .IsHome }}
@@ -95,19 +139,19 @@
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
-  <nav class="pagination">
+  <nav class="pagination" aria-label="Pagination">
     {{- if $paginator.HasPrev }}
-    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«</a>
+    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}" aria-label="Previous page">« Prev</a>
     {{- end }}
     {{- range $pag := $paginator.Pagers }}
     {{- if eq $pag.PageNumber $paginator.PageNumber }}
-    <span class="page-current">{{ $pag.PageNumber }}</span>
+    <span class="page-current" aria-current="page">{{ $pag.PageNumber }}</span>
     {{- else }}
-    <a href="{{ $pag.URL | absURL }}">{{ $pag.PageNumber }}</a>
+    <a href="{{ $pag.URL | absURL }}" aria-label="Page {{ $pag.PageNumber }}">{{ $pag.PageNumber }}</a>
     {{- end }}
     {{- end }}
     {{- if $paginator.HasNext }}
-    <a class="next" href="{{ $paginator.Next.URL | absURL }}">»</a>
+    <a class="next" href="{{ $paginator.Next.URL | absURL }}" aria-label="Next page">Next »</a>
     {{- end }}
   </nav>
 </footer>

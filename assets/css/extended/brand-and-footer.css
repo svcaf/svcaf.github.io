@@ -445,6 +445,31 @@ body > .footer-social {
     color: var(--svcaf-footer-muted);
 }
 
+.svcaf-footer-build {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.svcaf-footer-build a {
+    color: var(--svcaf-footer-heading);
+    text-decoration: underline;
+    text-decoration-color: var(--svcaf-footer-border);
+    text-underline-offset: 2px;
+}
+
+.svcaf-footer-build a:hover,
+.svcaf-footer-build a:focus-visible {
+    color: var(--svcaf-link-hover);
+    text-decoration-color: currentColor;
+}
+
+.svcaf-footer-build code {
+    font-size: 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 /* Responsive Stacking (Mobile 390px+ — single column, zero overflow) */
 @media (max-width: 820px) {
     .svcaf-footer-inner {

@@ -8,6 +8,7 @@ Usage: python3 scripts/brand-footer-check.py [--dir public/]
 
 import argparse
 import glob
+import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -217,6 +218,35 @@ def check_footer_on_page(pub: Path, rel_path: str, failures: list[str], full_che
     for script_token in ("theme-toggle", "top-link", "menu-toggle"):
         if script_token not in html:
             failures.append(f"{rel_path}: missing expected footer control/script hook '{script_token}'")
+
+    # Issue #38: Footer GitHub repo link + commit SHA link + commit UTC timestamp
+    repo_url = "https://github.com/svcaf/svcaf.github.io"
+    if not any(lnk["href"].rstrip("/") == repo_url for lnk in parser.links):
+        failures.append(f"{rel_path}: <footer> missing GitHub repository link ({repo_url})")
+
+    footer_html_m = re.search(r"<footer\b[^>]*class=[\"']?[^\"'>]*\bfooter\b[^>]*>.*?</footer>", html, re.S | re.I)
+    footer_html = footer_html_m.group(0) if footer_html_m else ""
+    if "svcaf-footer-build" not in footer_html:
+        failures.append(f"{rel_path}: <footer> missing .svcaf-footer-build metadata container")
+
+    time_m = re.search(
+        r"<time\b[^>]*datetime=[\"']?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)[\"']?[^>]*>(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC)</time>",
+        footer_html,
+    )
+    if not time_m:
+        failures.append(
+            f"{rel_path}: <footer> missing <time datetime='YYYY-MM-DDTHH:MM:SSZ'>YYYY-MM-DD HH:MM UTC</time> build/commit timestamp"
+        )
+
+    build_sha = os.environ.get("HUGO_BUILD_SHA", "").strip()
+    if build_sha:
+        commit_url = f"{repo_url}/commit/{build_sha}"
+        short_sha = build_sha[:7]
+        commit_links = [lnk for lnk in parser.links if lnk["href"] == commit_url]
+        if not commit_links:
+            failures.append(f"{rel_path}: <footer> missing build commit link ({commit_url})")
+        elif short_sha not in commit_links[0]["text"]:
+            failures.append(f"{rel_path}: <footer> commit link text missing short SHA {short_sha!r}")
 
 
 def check_css(pub: Path, failures: list[str]) -> None:

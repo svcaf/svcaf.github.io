@@ -35,6 +35,9 @@ jobs:
       - name: Run render quality check
         run: python scripts/render-check.py --report --dir public/
 
+      - name: Run mobile UX check
+        run: python scripts/mobile-ux-check.py --dir public/
+
       - name: Post summary
         if: always()
         run: |

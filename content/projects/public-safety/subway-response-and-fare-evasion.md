@@ -48,7 +48,7 @@ target_officials: "Mayor, NYPD, MTA, NYC Council, NYS Legislature"
 | NYPD 逃票执法量（2026年1–9月） | 逮捕 **8,095 次**（同比 **-17.6%**）；民事传票 **71,308 张**（同比 **-10.2%**） | [NYPD Fare Evasion Data](https://www.nyc.gov/site/nypd/stats/reports-analysis/subway-fare-evasion.page)；执法人力并未无限扩张 |
 | 逃票法定处罚规则（2025年1月生效） | 4 年内首次普通逃票通常开具书面警告；再犯罚款 **$100–$150** | [NY Public Authorities Law §1209-a](https://www.nysenate.gov/legislation/laws/PBA/1209-A) |
 | MTA 实际逃票抽样率（2026年Q3） | 约 **10.8%** 进站未付费（2025年同期为 **11.0%**） | [NY Open Data](https://data.ny.gov/en/Transportation/MTA-NYCT-Subway-Fare-Evasion-Beginning-2018/6kj3-ijvb/data_preview)；仅靠人工抽查难以压低基数 |
-| 逃票执法与重罪逮捕关联研究（2018–2023） | 约翰·杰伊学院研究**未发现**逃票执法量与其他重罪逮捕之间存在统计显著关联 | [John Jay REC](https://johnjayrec.nyc/2024/08/01/prrc80_ticketpunch/)；把所有警力压在抓逃票上不能替代夜间高风险站台布防 |
+| 逃票执法与重罪逮捕关联研究（2018–2023） | 约翰·杰伊学院研究**未发现**逃票执法量与其他重罪逮捕之间存在统计显著关联；同时本案被告之一亦涉逃票指控，约 10.8% 的高逃票率持续造成 MTA 财政流失并削弱站内秩序感 | [John Jay REC](https://johnjayrec.nyc/2024/08/01/prrc80_ticketpunch/)；既不能放任逃票破坏秩序，也不能单靠人工守闸机替代夜间高风险站台布防 |
 
 数据指向的务实路径非常清楚：**把物理防逃票交还给硬件改造，把珍贵的警力留给高风险夜间站台与实时救援。** 一方面加速推进防尾随、高隔断闸机升级，同时扩大 Fair Fares 低收入半价票覆盖，把经济困难与恶意闯闸分开处理；另一方面集中警力在高发时段、高风险线路（特别是 D、N、R、7 等深夜通勤主干线）开展可见步巡与快速响应。
 
@@ -107,7 +107,7 @@ Public debate often treats fare enforcement as either a silver bullet for violen
 | NYPD Fare Enforcement (Jan–Sep 2026) | **8,095 arrests** (**-17.6%** YoY); **71,308 civil summonses** (**-10.2%** YoY) | [NYPD Fare Evasion Data](https://www.nyc.gov/site/nypd/stats/reports-analysis/subway-fare-evasion.page); officer time is finite |
 | Statutory Warning & Fine Rule (Effective Jan 2025) | First ordinary fare evasion within 4 years generally receives a written warning; repeat offenses carry **$100–$150** fines | [NY Public Authorities Law §1209-a](https://www.nysenate.gov/legislation/laws/PBA/1209-A) |
 | MTA Sampled Fare Evasion Rate (2026 Q3) | Approximately **10.8%** unpaid entries (vs. **11.0%** in 2025 Q3) | [NY Open Data](https://data.ny.gov/en/Transportation/MTA-NYCT-Subway-Fare-Evasion-Beginning-2018/6kj3-ijvb/data_preview); manual sweeps alone barely move the baseline |
-| Fare Enforcement vs. Felony Arrests (2018–2023) | John Jay College study found **no statistically significant association** between fare-evasion enforcement volume and other felony arrests | [John Jay REC](https://johnjayrec.nyc/2024/08/01/prrc80_ticketpunch/); fare sweeps cannot substitute for targeted late-night platform patrols |
+| Fare Enforcement vs. Felony Arrests (2018–2023) | John Jay College study found **no statistically significant association** between fare-evasion enforcement volume and other felony arrests; meanwhile, ~10.8% unpaid entries drain MTA revenue, erode visible station order, and fare evasion was among the charges filed in this case | [John Jay REC](https://johnjayrec.nyc/2024/08/01/prrc80_ticketpunch/); fare compliance and visible order matter, while physical gates free officers for high-risk late-night platform patrols |
 
 The evidence-based conclusion: **let physical anti-tailgating fare gates and expanded Fair Fares discounts handle fare compliance, while focusing scarce Transit officers on high-risk late-night stations and fast 911-to-platform response.**
 

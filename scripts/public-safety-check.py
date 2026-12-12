@@ -123,6 +123,84 @@ HUB_PRIMARY_URLS = [
 
 EMOJI_BULLETS = ["✅", "🔹", "◆", "♦", "▶", "▸", "🔸", "🔶", "🔷"]
 
+# 501(c)(3) Nonpartisan editorial neutrality checks:
+# Catch one-sided partisan opinion-media targeting, slogan-dismissal rhetoric,
+# and loaded partisan catchphrases across Public Safety project content.
+CONSERVATIVE_OPINION_MEDIA = [
+    r"\bfox\s*news\b",
+    r"福克斯新闻",
+    r"\bjesse\s+watters\b",
+    r"\bsean\s+hannity\b",
+    r"\btucker\s+carlson\b",
+    r"\bnewsmax\b",
+    r"\bbreitbart\b",
+]
+
+LIBERAL_OPINION_MEDIA = [
+    r"\bmsnbc\b",
+    r"\brachel\s+maddow\b",
+    r"\bthe\s+young\s+turks\b",
+    r"\bmother\s+jones\b",
+    r"\bjacobin\b",
+    r"\bslate\b",
+    r"\bhuffpost\b",
+]
+
+PARTISAN_DISMISSAL_PHRASES = [
+    ("党派口号式对立", "Avoid labeling debate as one-sided partisan slogans"),
+    ("抛开情绪与口号", "Avoid dismissing viewpoints as 'emotion and slogans'"),
+    ("空喊重刑", "Avoid loaded dismissal of deterrence/sentencing arguments"),
+    ("避免以偏概全", "Avoid dismissive caveat against official/law-enforcement testimony"),
+    ("只盯着“案发后的警车与监狱”", "Avoid caricature of law-enforcement priorities"),
+    ("三振出局就能救他", "Avoid singling out one side's 'Three Strikes' proposal asymmetrically"),
+    ("beyond media slogans", "Avoid dismissive 'beyond media slogans' framing"),
+    ("polarized media slogans", "Avoid dismissive 'polarized media slogans' framing"),
+    ("moves beyond media slogans", "Avoid dismissive 'media slogans' framing"),
+    ("not blanket slogans", "Avoid labeling curfew proposals as 'blanket slogans'"),
+    ("slogans that fail in practice", "Avoid dismissing policy proposals as 'slogans that fail'"),
+    ("unconstitutional slogans", "Avoid dismissing community deterrence concerns as 'slogans'"),
+    ("cannot arrest their way out", "Avoid partisan catchphrase 'cannot arrest their way out'"),
+    ("can't arrest their way out", "Avoid partisan catchphrase 'can't arrest their way out'"),
+    ('why "three strikes" alone', "Avoid singling out 'Three Strikes' without balanced framing"),
+]
+
+
+def check_nonpartisan_neutrality(errors):
+    targets = sorted((CONTENT_DIR / "public-safety").glob("*.md"))
+    home_layout = BASE_DIR / "layouts" / "index.html"
+    if home_layout.exists():
+        targets.append(home_layout)
+
+    for path in targets:
+        raw = path.read_text(encoding="utf-8")
+        # For layouts/index.html, restrict check to the Featured Special Project block
+        if path.name == "index.html":
+            m = re.search(
+                r'<section class="svcaf-featured-project".*?</section>',
+                raw,
+                re.DOTALL,
+            )
+            text = m.group(0) if m else ""
+            label = "layouts/index.html (featured-project)"
+        else:
+            text = raw
+            label = f"content/projects/public-safety/{path.name}"
+
+        text_l = text.lower()
+        for phrase, reason in PARTISAN_DISMISSAL_PHRASES:
+            if phrase.lower() in text_l:
+                errors.append(f"{label}: nonpartisan neutrality violation — found {phrase!r} ({reason})")
+
+        con_hits = [p for p in CONSERVATIVE_OPINION_MEDIA if re.search(p, text, re.IGNORECASE)]
+        lib_hits = [p for p in LIBERAL_OPINION_MEDIA if re.search(p, text, re.IGNORECASE)]
+        if bool(con_hits) != bool(lib_hits):
+            side = "conservative" if con_hits else "liberal"
+            matched = con_hits or lib_hits
+            errors.append(
+                f"{label}: one-sided partisan opinion-media reference ({side}: {matched}) "
+                "without balanced treatment of the opposite perspective"
+            )
+
 
 def parse_frontmatter(md_text):
     m = re.match(r"^---\n(.*?)\n---\n", md_text, re.DOTALL)
@@ -331,6 +409,7 @@ def main():
     errors = []
 
     check_markdown_sources(errors)
+    check_nonpartisan_neutrality(errors)
     if not pub_dir.exists():
         errors.append(f"Built public directory does not exist: {pub_dir}")
     else:

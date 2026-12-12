@@ -3,6 +3,8 @@ title: "A Forum with Edward Blum"
 date: 2015-05-01T06:46:56
 tags: ['civic-education', 'education-policy', 'community-events']
 slug: a-forum-with-edward-blum
+aliases:
+  - "/pages/public-releases/"
 description: "SVCAF hosts Edward Blum to discuss Harvard admissions lawsuit and affirmative action challenges."
 categories: ["SVCAF"]
 ---

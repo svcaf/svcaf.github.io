@@ -19,7 +19,7 @@ Whether you’re looking to reconnect with friends or make new ones, this party 
 
 Mark your calendars for 2/10 and get ready to welcome the Lunar New Year in style!
 
-Date & Time: **2/10/2024 3:00-7:00PM **
+Date & Time: **2/10/2024 3:00-7:00PM**
 Location: **6148 Bollinger Rd, San Jose, CA 95129** (Chinese Performing Arts of America)
 
 Admission **$10** (Pay via **PayPal**: donations@svcaf.org or by **cash** at entrance, **free** for kids below 18 years old)

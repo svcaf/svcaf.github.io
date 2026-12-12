@@ -1,0 +1,68 @@
+{{- define "main" }}
+<section class="svcaf-404" aria-labelledby="svcaf-404-title">
+  <div class="svcaf-404-hero">
+    <span class="svcaf-404-badge" aria-hidden="true">404</span>
+    <h1 id="svcaf-404-title" class="svcaf-404-title">Page Not Found · 页面未找到</h1>
+    <p class="svcaf-404-lead">
+      The page you are looking for may have moved during our site upgrade, or the link may be outdated.
+      Try searching SVCAF or jump directly to one of our main sections below.
+    </p>
+    <p class="svcaf-404-lead svcaf-404-lead-zh" lang="zh-Hans">
+      您访问的页面可能因网站改版而迁移，或链接已失效。您可以使用站内搜索查找历史文章，或通过下方快捷入口继续浏览。
+    </p>
+    <div class="svcaf-404-actions">
+      <a class="svcaf-404-cta-primary" href="/search/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search SVCAF · 搜索全站</span>
+      </a>
+      <a class="svcaf-404-cta-secondary" href="/">
+        <span>Back to Home · 返回首页</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="svcaf-404-recovery">
+    <h2 class="svcaf-404-section-title">Quick Recovery · 常用入口</h2>
+    <nav class="svcaf-404-grid" aria-label="Quick recovery links">
+      <a class="svcaf-404-card" href="/">
+        <span class="svcaf-404-card-kicker">Home · 首页</span>
+        <strong class="svcaf-404-card-title">SVCAF Homepage</strong>
+        <span class="svcaf-404-card-desc">Mission, latest announcements &amp; community highlights · 协会宗旨与最新动态</span>
+      </a>
+
+      <a class="svcaf-404-card svcaf-404-card-accent" href="/projects/public-safety/">
+        <span class="svcaf-404-card-kicker">Flagship Project · 重点专题</span>
+        <strong class="svcaf-404-card-title">Public Safety Project · 公共安全专题</strong>
+        <span class="svcaf-404-card-desc">Research briefs, accountability data &amp; civic action toolkits · 政策研究与公民行动工具箱</span>
+      </a>
+
+      <a class="svcaf-404-card" href="/programs/">
+        <span class="svcaf-404-card-kicker">Programs · 项目与行动</span>
+        <strong class="svcaf-404-card-title">Civic &amp; Community Programs</strong>
+        <span class="svcaf-404-card-desc">Education, advocacy, AI4Legislation &amp; grassroots initiatives · 公民教育与政策倡导</span>
+      </a>
+
+      <a class="svcaf-404-card" href="/posts/">
+        <span class="svcaf-404-card-kicker">News · 新闻与文章</span>
+        <strong class="svcaf-404-card-title">News &amp; 10-Year Archive</strong>
+        <span class="svcaf-404-card-desc">Community statements, forum recaps &amp; historical articles · 社区声明、论坛回顾与十年归档</span>
+      </a>
+
+      <a class="svcaf-404-card" href="/donate/">
+        <span class="svcaf-404-card-kicker">Donate · 支持捐赠</span>
+        <strong class="svcaf-404-card-title">Support Our 501(c)(3) Mission</strong>
+        <span class="svcaf-404-card-desc">Tax-deductible contributions &amp; corporate matching · 支持非营利使命与企业配捐</span>
+      </a>
+
+      <a class="svcaf-404-card" href="/about/">
+        <span class="svcaf-404-card-kicker">About · 关于我们</span>
+        <strong class="svcaf-404-card-title">About SVCAF</strong>
+        <span class="svcaf-404-card-desc">History since 2015, governance &amp; 501(c)(3) credentials · 协会简介、发展历程与资质</span>
+      </a>
+    </nav>
+  </div>
+</section>
+{{- end }}{{/* end main */ -}}

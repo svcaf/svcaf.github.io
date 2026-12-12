@@ -1,7 +1,7 @@
 ---
 title: "Donate to SVCAF"
 slug: "donate"
-description: "Support Silicon Valley Chinese Association Foundation (501(c)(3), EIN 47-3798752) via 0%-fee Zelle, corporate employer matching (Benevity, YourCause, CyberGrants), or check."
+description: "Support Silicon Valley Chinese Association Foundation (501(c)(3), EIN 47-3798752) via 0%-fee Zelle, PayPal & credit/debit cards, corporate employer matching (Benevity, YourCause, CyberGrants), or check."
 aliases:
   - "/donations/"
   - "/pages/donations/"
@@ -59,6 +59,34 @@ hideMeta: true
     </div>
   </article>
 
+  <article class="di-card di-card--paypal">
+    <div class="di-card-top">
+      <span class="di-badge di-badge--paypal">Online · Card &amp; PayPal · 在线支付自动回执</span>
+      <h3 class="di-card-title">PayPal &amp; Credit / Debit Card · PayPal 及银行卡</h3>
+      <p class="di-card-sub">Donate securely online in seconds — no PayPal account required.</p>
+    </div>
+    <p class="di-card-text">
+      Give safely with your <strong>PayPal account or any major credit/debit card</strong>. PayPal automatically emails a confirmation receipt for your records.
+    </p>
+    <p class="di-card-text di-note-zh">
+      支持使用 <strong>PayPal 账号或各类信用卡/借记卡</strong>在线安全捐款（无需注册 PayPal 账号），支付完成后将自动收到官方捐款回执。
+    </p>
+    <div class="di-tag-list" aria-label="Accepted online payment methods">
+      <span class="di-tag">PayPal</span>
+      <span class="di-tag">Visa</span>
+      <span class="di-tag">Mastercard</span>
+      <span class="di-tag">Amex</span>
+      <span class="di-tag">Discover</span>
+    </div>
+    <p class="di-note">
+      Standard PayPal nonprofit processing fee applies. For 0% fee, Zelle or Check is also available.<br>
+      <span class="di-note-zh">PayPal 收取标准非营利组织手续费；如需 0 手续费，可选择 Zelle 或支票。</span>
+    </p>
+    <div class="di-card-actions">
+      <a class="di-btn di-btn--paypal" href="https://www.paypal.com/donate/?hosted_button_id=RQS74MEBDQR68" target="_blank" rel="noopener noreferrer">Donate with PayPal / Card · PayPal 捐款 →</a>
+    </div>
+  </article>
+
   <article class="di-card">
     <div class="di-card-top">
       <span class="di-badge di-badge--navy">Benevity · YourCause · CyberGrants</span>
@@ -98,20 +126,20 @@ hideMeta: true
     </p>
   </article>
 
-  <article class="di-card">
+  <article class="di-card di-card--wide">
     <div class="di-card-top">
-      <span class="di-badge di-badge--neutral">Card · Recurring · Wire · Stock · DAF</span>
-      <h3 class="di-card-title">Online Card, Recurring &amp; Major Gifts · 在线及大额捐赠</h3>
-      <p class="di-card-sub">Flexible giving options coordinated directly with our treasury team.</p>
+      <span class="di-badge di-badge--neutral">Wire · Stock · Donor-Advised Fund (DAF)</span>
+      <h3 class="di-card-title">Wire Transfer, Stock &amp; Major Gifts · 电汇、股票及大额捐赠</h3>
+      <p class="di-card-sub">Tax-advantaged major giving options coordinated directly with our treasury team.</p>
     </div>
     <p class="di-card-text">
-      Prefer to give by <strong>credit/debit card, PayPal, or recurring monthly donation</strong> — or planning a tax-advantaged <strong>wire transfer, appreciated stock, or Donor-Advised Fund (DAF)</strong> gift? Email our treasury team and we will provide verified transfer instructions and documentation.
+      Planning a tax-advantaged <strong>wire transfer, appreciated stock donation, or Donor-Advised Fund (DAF)</strong> gift? Email our treasury team and we will provide verified transfer instructions and official documentation.
     </p>
     <p class="di-card-text di-note-zh">
-      如需通过银行卡、PayPal、每月定期捐款，或进行银行电汇（Wire）、股票捐赠（Stock）或慈善捐赠基金（DAF）转账，请联系我们的财务团队获取官方指引。
+      如需进行银行电汇（Wire）、增值股票捐赠（Stock）或慈善捐赠基金（DAF）转账，请联系我们的财务团队获取官方账户指引与抵税凭证。
     </p>
     <div class="di-card-actions">
-      <a class="di-btn di-btn--outline" href="mailto:info@svcaf.org?subject=SVCAF%20Online%20%2F%20Wire%20%2F%20Stock%20%2F%20DAF%20Donation%20Inquiry&body=Hello%20SVCAF%20Treasury%20Team%2C%0A%0AI%20would%20like%20verified%20instructions%20for%20donating%20via%20(Card%20%2F%20PayPal%20%2F%20Recurring%20%2F%20Wire%20%2F%20Stock%20%2F%20DAF)%3A%0A%0A-%20Name%3A%20%0A-%20Preferred%20Method%3A%20%0A-%20Estimated%20Amount%20(optional)%3A%20%0A%0AThank%20you!">Contact Treasury (info@svcaf.org) · 联系财务团队</a>
+      <a class="di-btn di-btn--outline" href="mailto:info@svcaf.org?subject=SVCAF%20Wire%20%2F%20Stock%20%2F%20DAF%20Donation%20Inquiry&body=Hello%20SVCAF%20Treasury%20Team%2C%0A%0AI%20would%20like%20verified%20instructions%20for%20donating%20via%20(Wire%20%2F%20Stock%20%2F%20DAF)%3A%0A%0A-%20Name%3A%20%0A-%20Preferred%20Method%3A%20%0A-%20Estimated%20Amount%20(optional)%3A%20%0A%0AThank%20you!">Contact Treasury (info@svcaf.org) · 联系财务团队</a>
     </div>
   </article>
 </div>

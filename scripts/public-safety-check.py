@@ -56,6 +56,8 @@ DEEP_DIVES = [
             "https://onlinelibrary.wiley.com/doi/full/10.4073/csr.2016.3",
             "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/education/2026/2026-july-keeping-students-in-school.pdf",
             "https://pubmed.ncbi.nlm.nih.gov/29456270/",
+            "https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack",
+            "https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating",
         ],
     ),
     (

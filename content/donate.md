@@ -1,36 +1,122 @@
 ---
-title: "Donations"
+title: "Donate to SVCAF"
 slug: "donate"
+description: "Support Silicon Valley Chinese Association Foundation (501(c)(3), EIN 47-3798752) via 0%-fee Zelle, corporate employer matching (Benevity, YourCause, CyberGrants), or check."
 aliases:
   - "/donations/"
   - "/pages/donations/"
-
 type: "page"
+hideMeta: true
 ---
 
-SVCAF is a 501(c)(3) tax-exempt nonprofit organization. All donations are tax-deductible to the extent allowed by law.
+<div class="di-page di-donate">
 
----
+<section class="di-trust-banner" aria-label="501(c)(3) Nonprofit Tax Status">
+  <div class="di-eyebrow">501(c)(3) Tax-Exempt Nonprofit · 美国 501(c)(3) 非营利组织</div>
+  <p class="di-lead">
+    <strong>Silicon Valley Chinese Association Foundation (SVCAF)</strong> is a registered 501(c)(3) tax-exempt nonprofit organization empowering Chinese Americans through civic education, public policy engagement, and community action since 2015. All donations are tax-deductible to the extent allowed by law.
+  </p>
+  <p class="di-lead di-lead--zh">
+    硅谷华人协会基金会（SVCAF）是经美国国税局（IRS）认证的 501(c)(3) 非营利公益组织，自 2015 年起致力于推动华裔社区公民教育、公共事务参与及社区互助。您的每一笔捐款均可依法抵税。
+  </p>
+  <div class="di-ein-strip">
+    <div class="di-ein-item">
+      <span class="di-ein-label">Federal Tax ID (EIN · 联邦税号)</span>
+      <strong class="di-ein-value">47-3798752</strong>
+    </div>
+    <div class="di-ein-item">
+      <span class="di-ein-label">Legal Organization Name (机构全称)</span>
+      <strong class="di-ein-value">Silicon Valley Chinese Association Foundation</strong>
+    </div>
+  </div>
+</section>
 
-## 💳 Zelle
+<h2 class="di-section-heading">Ways to Give · 捐款方式</h2>
 
-**Send to:** info@svcaf.org
+<div class="di-method-grid">
+  <article class="di-card di-card--featured">
+    <div class="di-card-top">
+      <span class="di-badge di-badge--crimson">0% Fee · Instant · 零手续费即时到账</span>
+      <h3 class="di-card-title">Zelle</h3>
+      <p class="di-card-sub">Fastest way to give — 100% of your gift goes directly to SVCAF programs.</p>
+    </div>
+    <dl class="di-details">
+      <div class="di-detail-row">
+        <dt>Send to · 收款账号</dt>
+        <dd><code>info@svcaf.org</code></dd>
+      </div>
+      <div class="di-detail-row">
+        <dt>Recipient · 收款方</dt>
+        <dd>Silicon Valley Chinese Association Foundation</dd>
+      </div>
+    </dl>
+    <p class="di-note">
+      Zelle does not share donor contact details with us automatically. Tap below after sending your gift to receive your official 501(c)(3) tax receipt.<br>
+      <span class="di-note-zh">因 Zelle 不会自动提供捐赠人联系信息，转账后请点击下方按钮一键发送邮件索取抵税收据。</span>
+    </p>
+    <div class="di-card-actions">
+      <a class="di-btn di-btn--crimson" href="mailto:info@svcaf.org?subject=SVCAF%20Donation%20Receipt%20Request&body=Hello%20SVCAF%20Team%2C%0A%0AI%20recently%20made%20a%20Zelle%20donation%20and%20would%20like%20to%20request%20a%20501(c)(3)%20tax%20receipt%3A%0A%0A-%20Donor%20Full%20Name%3A%20%0A-%20Donation%20Amount%3A%20%24%0A-%20Date%20of%20Transfer%3A%20%0A-%20Mailing%20Address%20(optional)%3A%20%0A%0AThank%20you!">Request Tax Receipt · 一键索取捐款收据</a>
+    </div>
+  </article>
 
-**Recipient:** Silicon Valley Chinese Association Foundation
+  <article class="di-card">
+    <div class="di-card-top">
+      <span class="di-badge di-badge--navy">Benevity · YourCause · CyberGrants</span>
+      <h3 class="di-card-title">Corporate Employer Matching · 公司配捐</h3>
+      <p class="di-card-sub">Double your impact — and turn volunteer hours into nonprofit grants.</p>
+    </div>
+    <p class="di-card-text">
+      Many Silicon Valley employers match employee donations dollar-for-dollar and offer <strong>Volunteer Grant Programs</strong> that convert logged volunteer hours into cash donations. Search for <strong>Silicon Valley Chinese Association Foundation</strong> or <strong>EIN 47-3798752</strong> in your company's giving portal (Benevity, YourCause, or CyberGrants).
+    </p>
+    <p class="di-card-text di-note-zh">
+      硅谷众多科技公司支持现金配捐与义工时长配捐。在公司 Benevity、YourCause 或 CyberGrants 平台搜索 SVCAF 或税号 <strong>47-3798752</strong> 即可申请配捐。
+    </p>
+    <div class="di-card-actions">
+      <a class="di-btn di-btn--navy" href="/posts/%e9%80%9a%e8%bf%87%e9%9b%87%e4%b8%bb%e6%8a%8a%e4%b9%89%e5%b7%a5%e5%b0%8f%e6%97%b6%e6%8d%a2%e9%92%b1%e6%8d%90%e9%9d%9e%e7%9b%88%e5%88%a9%e7%bb%84%e7%bb%87/">Read Employer-Matching Guide · 查看配捐指南</a>
+    </div>
+  </article>
 
-> ⚠️ Please also send us an email at info@svcaf.org to request a receipt, since Zelle does not provide us sender info.
+  <article class="di-card">
+    <div class="di-card-top">
+      <span class="di-badge di-badge--neutral">0% Processing Fee · 零手续费</span>
+      <h3 class="di-card-title">Check by Mail · 邮寄支票</h3>
+      <p class="di-card-sub">Traditional paper checks are welcome for one-time or sponsorship gifts.</p>
+    </div>
+    <dl class="di-details">
+      <div class="di-detail-row">
+        <dt>Payable to · 支票抬头</dt>
+        <dd>Silicon Valley Chinese Association Foundation</dd>
+      </div>
+      <div class="di-detail-row">
+        <dt>Mail to · 邮寄地址</dt>
+        <dd>1631 N 1st St, Ste 100, San Jose, CA 95112</dd>
+      </div>
+    </dl>
+    <p class="di-note">
+      Please include your email or return address on the check memo so we can promptly send your tax receipt.<br>
+      <span class="di-note-zh">请在支票备注中写明您的邮箱或回邮地址，以便我们及时寄送抵税收据。</span>
+    </p>
+  </article>
 
----
+  <article class="di-card">
+    <div class="di-card-top">
+      <span class="di-badge di-badge--neutral">Card · Recurring · Wire · Stock · DAF</span>
+      <h3 class="di-card-title">Online Card, Recurring &amp; Major Gifts · 在线及大额捐赠</h3>
+      <p class="di-card-sub">Flexible giving options coordinated directly with our treasury team.</p>
+    </div>
+    <p class="di-card-text">
+      Prefer to give by <strong>credit/debit card, PayPal, or recurring monthly donation</strong> — or planning a tax-advantaged <strong>wire transfer, appreciated stock, or Donor-Advised Fund (DAF)</strong> gift? Email our treasury team and we will provide verified transfer instructions and documentation.
+    </p>
+    <p class="di-card-text di-note-zh">
+      如需通过银行卡、PayPal、每月定期捐款，或进行银行电汇（Wire）、股票捐赠（Stock）或慈善捐赠基金（DAF）转账，请联系我们的财务团队获取官方指引。
+    </p>
+    <div class="di-card-actions">
+      <a class="di-btn di-btn--outline" href="mailto:info@svcaf.org?subject=SVCAF%20Online%20%2F%20Wire%20%2F%20Stock%20%2F%20DAF%20Donation%20Inquiry&body=Hello%20SVCAF%20Treasury%20Team%2C%0A%0AI%20would%20like%20verified%20instructions%20for%20donating%20via%20(Card%20%2F%20PayPal%20%2F%20Recurring%20%2F%20Wire%20%2F%20Stock%20%2F%20DAF)%3A%0A%0A-%20Name%3A%20%0A-%20Preferred%20Method%3A%20%0A-%20Estimated%20Amount%20(optional)%3A%20%0A%0AThank%20you!">Contact Treasury (info@svcaf.org) · 联系财务团队</a>
+    </div>
+  </article>
+</div>
 
-## ✉️ Check
-
-**Payable to:** Silicon Valley Chinese Association Foundation
-
-**Mail to:** 1631 N 1st St, Ste 100, San Jose, CA 95112
-
----
-
-## 🏅 SVCAF Sponsorship Levels 硅谷华人基金会赞助类别
+<h2 class="di-section-heading">SVCAF Sponsorship Levels · 硅谷华人基金会赞助类别</h2>
 
 <div class="sponsorship-grid">
   <div class="sponsorship-card">
@@ -91,8 +177,21 @@ SVCAF is a 501(c)(3) tax-exempt nonprofit organization. All donations are tax-de
   </div>
 </div>
 
----
+<section class="di-crosslink" aria-label="Volunteer and Contact">
+  <div class="di-crosslink-copy">
+    <h3>Want to Contribute Your Time &amp; Skills? · 欢迎加入义工行列</h3>
+    <p>
+      Volunteers power every seminar, policy brief, and AI4Legislation project at SVCAF — and many Silicon Valley employers even match your volunteer hours with cash grants!
+    </p>
+  </div>
+  <div class="di-crosslink-actions">
+    <a class="di-btn di-btn--navy" href="/get-involved/">Get Involved &amp; Volunteer · 加入义工团队</a>
+    <a class="di-btn di-btn--outline" href="mailto:info@svcaf.org">Questions? info@svcaf.org</a>
+  </div>
+</section>
 
-📧 Questions? Contact us at [info@svcaf.org](mailto:info@svcaf.org)
+<p class="di-closing-note">
+  <em>Thank you for supporting our mission to empower Chinese Americans through education, civic engagement, and community action.</em>
+</p>
 
-*Thank you for supporting our mission to empower Chinese Americans through education, civic engagement, and community action!*
+</div>

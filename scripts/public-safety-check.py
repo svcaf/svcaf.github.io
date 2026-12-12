@@ -87,6 +87,9 @@ DEEP_DIVES = [
             "https://www.osc.ny.gov/files/reports/osdc/pdf/nyc-juvenile-justice-report-november-2026.pdf",
             "https://criminaljustice.cityofnewyork.us/reports/nyc-youth-crime-in-context-arrest-recidivism/",
             "https://www.nysenate.gov/legislation/laws/SOS/404",
+            "https://www.nysenate.gov/legislation/laws/PEN/30.00",
+            "https://www.cbsnews.com/news/jacky-liang-family-arrives-us-subway-attack-rallies/",
+            "https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack",
         ],
     ),
     (

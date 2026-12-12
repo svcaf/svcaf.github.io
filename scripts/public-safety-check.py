@@ -75,6 +75,9 @@ DEEP_DIVES = [
         [
             "https://www.nysenate.gov/legislation/laws/FCT/320.5",
             "https://www.nyc.gov/site/macj/courts/family-court.page",
+            "https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating",
+            "https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack",
+            "https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/",
         ],
     ),
     (

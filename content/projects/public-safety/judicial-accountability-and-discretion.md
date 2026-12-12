@@ -2,6 +2,7 @@
 title: "法官放人谁来问责？纽约法官自由裁量、任命链条与五项透明化改革"
 description: "梳理纽约市家庭法院、刑事法院、最高法院Youth Part及重罪庭四类法庭的法官产生与续任链条，厘清保释法与家庭法院§320.5的法理边界，提出五项可落地的司法透明与问责改革。"
 date: 2026-12-12T08:00:00-08:00
+lastmod: 2026-12-12T13:05:00-08:00
 weight: 40
 tags: ["legal-rights", "election-law", "advocacy"]
 categories: ["SVCAF"]
@@ -16,6 +17,12 @@ target_officials: "Mayor (MACJ), OCA, NYS Legislature, Judicial Delegates"
 ### 一、 民众最常问却最容易找错门的问题：法官放人后出事，到底谁能管？
 
 梁杰财案曝光 17 岁与案发时 12 岁（现年 13 岁）的被告均存在既往暴力或持枪被捕记录后，社区最集中的追问是：**此前是谁把反复涉暴的嫌犯放回街头的？如果裁定失当，谁来对法官问责？**
+
+**本案最新法庭动态（截至 2026 年 12 月 12 日）：**
+
+- **12 月 10 日（布鲁克林家庭法院）：** 法官 Raymi Ramseur-Usher 批准案发时 12 岁（现年 13 岁、被控两项二级谋杀及一级过失杀人，且此前在 2026 年已有两起涉暴未结案）的被告免于出庭，并 **驳回检方将其转入封闭式安全少年拘留所的请求**，继续将其安置在非封闭式集体宿舍（non-secure group home）（[FOX 5 New York](https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating)；[CBS New York](https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/)）。
+- **12 月 11 日（布鲁克林家庭法院）：** 同位法官裁定 15 岁少女被告周末继续羁押，并将是否释放至康涅狄格州某项目的裁决推迟至 **2026 年 12 月 14 日（周一）下午**（[The Guardian](https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack)）。
+- **12 月 2 日与 12 月 14 日（布鲁克林最高法院 Youth Part YP1）：** 17 岁被告已被大陪审团以二级谋杀等罪名起诉并按成人审理，下一次出庭/提审定于 **2026 年 12 月 14 日（周一）** 在 Part YP1 进行（[Brooklyn DA Statement](https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/)）。此前 12 月 2 日庭审中法官 Craig Walker 的庭上言论引发逾 17 万份联署，进一步凸显选民必须分清“庭审言行纪律投诉”与“羁押/释放制度问责”两条不同轨道。
 
 在采取任何行动之前，必须先厘清纽约现行法律的两个基本边界，才能把压力打在真正起作用的开关上：
 
@@ -35,7 +42,7 @@ target_officials: "Mayor (MACJ), OCA, NYS Legislature, Judicial Delegates"
 | **NYC Family Court（纽约市家庭法院）** | 12–17 岁少年违法（JD）案件，含 12 岁以下/以上少年暴力案 | **10 年任期**，由**纽约市长**任命与续任，经市长司法咨询委员会（[NYC MACJ](https://www.nyc.gov/site/macj/courts/family-court.page)）审查 | 盯紧市长对 MACJ 的考核标准、公开评议及 10 年续任决定 |
 | **NYC Criminal Court（纽约市刑事法院）** | 成人轻罪审理及重罪初步过堂与保释裁定 | **10 年任期**，由**纽约市长**任命与续任，经 [NYC MACJ](https://www.nyc.gov/site/macj/courts/family-court.page) 审查 | 要求市长将释放后再犯复盘写入 MACJ 续任硬指标 |
 | **Supreme Court Youth Part（最高法院少年重罪庭）** | 13–15 岁少年重罪犯（JO）与 16–17 岁青少年重罪犯（AO） | 由纽约州法院司法行政长官（Chief Administrator / **OCA**）从法官中专门指定 | 向州议会与 OCA 施压：公开去标识化法官级释放数据并改革指定标准 |
-| **Supreme Court Criminal Term（最高法院重罪庭）** | 纽约市重罪起诉后的正式审理与量刑 | **14 年任期**，名义上由普选产生，但实质由地方政党**司法提名大会（Judicial Nominating Convention）**闭合提名 | 参与党内初选中的**司法提名代表（Judicial Delegates）**选举，并推动州议会改革提名制 |
+| **Supreme Court Criminal Term（最高法院重罪庭）** | 纽约市重罪起诉后的正式审理与量刑 | **14 年任期**，名义上由普选产生，但实质由地方政党 **司法提名大会（Judicial Nominating Convention）** 闭合提名 | 参与党内初选中的 **司法提名代表（Judicial Delegates）** 选举，并推动州议会改革提名制 |
 
 ### 三、 五项务实、合宪、可落地的司法问责与透明改革
 
@@ -69,6 +76,12 @@ target_officials: "Mayor (MACJ), OCA, NYS Legislature, Judicial Delegates"
 ### 1. Clarifying the Legal Boundaries Before Demanding Accountability
 
 After learning that both the 17-year-old and the then-12-year-old (now 13) defendants in Jacky Liang's case had prior violent or weapon-related arrests, New Yorkers rightly ask: **who released repeat violent suspects back onto the street, and who holds judges accountable?**
+
+**Latest Court Rulings in This Case (as of December 12, 2026):**
+
+- **December 10 (Brooklyn Family Court):** Judge Raymi Ramseur-Usher granted the 13-year-old murder defendant (12 at the time of the attack, with two prior open violent cases from earlier in 2026) an excused absence and **denied prosecutors' request** to transfer him from a **non-secure group home** into a locked, secure juvenile detention facility ([FOX 5 New York](https://www.fox5ny.com/news/teen-suspects-brooklyn-family-court-jacky-liang-fatal-beating); [CBS New York](https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/)).
+- **December 11 (Brooklyn Family Court):** Judge Ramseur-Usher ordered the 15-year-old girl held over the weekend while postponing until **Monday afternoon, December 14, 2026**, a decision on her lawyers' request to release her to a Connecticut program ([The Guardian](https://www.theguardian.com/us-news/2026/dec/11/girl-custody-jacky-jie-cai-liang-attack)).
+- **December 2 & December 14 (Brooklyn Supreme Court Youth Part YP1):** The 17-year-old defendant—indicted on second-degree murder and prosecuted as an adult—is scheduled to appear in **Part YP1 on Monday, December 14, 2026** ([Brooklyn DA Statement](https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/)). Meanwhile, public backlash and a 170,000+ signature petition over Justice Craig Walker's December 2 courtroom remarks underscore why voters must distinguish conduct complaints (courtroom demeanor and impartiality) from systemic reforms governing detention and release discretion.
 
 Effective advocacy requires distinguishing two critical legal rules in New York:
 
@@ -122,7 +135,7 @@ Subject: Constituent Request (ZIP: [Your ZIP]): Judge-Level Release Transparency
 
 Dear [Mayor / Senator / Assembly Member Last Name],
 
-I am writing as a constituent in ZIP code [Your ZIP] following the fatal subway killing of Jacky Jie Cai Liang. Public confidence in New York's courts has been deeply shaken by cases in which individuals with multiple prior violent or gun-related arrests remain free to re-offend, while voters have almost no visibility into judicial release outcomes.
+I am writing as a constituent in ZIP code [Your ZIP] following the fatal subway killing of Jacky Jie Cai Liang and the December 10, 2026 Brooklyn Family Court ruling keeping a 13-year-old murder defendant with prior open violent cases in a non-secure group home over prosecutors' request for secure detention. Public confidence in New York's courts has been deeply shaken when detention and release rulings occur with almost no public visibility into outcomes or rapid appellate review.
 
 While respecting judicial independence and due process, New York needs verifiable institutional feedback. I urge you to champion five concrete reforms:
 1. Require the Office of Court Administration (OCA) to publish anonymized, judge-level 90-day and 1-year violent re-arrest data following release and Youth Part removal rulings.

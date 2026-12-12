@@ -210,6 +210,15 @@ def run_checks(pub: Path) -> list[str]:
     ):
         failures.append("/donate/: missing pre-filled Zelle receipt mailto link")
 
+    # PayPal online donation option (Issue #2)
+    expected_paypal_url = "https://www.paypal.com/donate/?hosted_button_id=RQS74MEBDQR68"
+    if expected_paypal_url not in donate_html:
+        failures.append(f"/donate/: missing verified PayPal Donate URL ({expected_paypal_url})")
+    if "pixel.gif" in donate_html:
+        failures.append("/donate/: contains PayPal tracking pixel (pixel.gif must be omitted)")
+    if ".di-btn--paypal" not in built_css:
+        failures.append("Built CSS missing PayPal CTA button styling (.di-btn--paypal)")
+
     # Corporate Employer Matching
     for kw in ("Benevity", "YourCause", "CyberGrants"):
         if kw not in donate_html:

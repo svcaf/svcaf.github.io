@@ -63,6 +63,7 @@ jobs:
           python scripts/longform-check.py --dir public/
           python scripts/social-cards-check.py --dir public/
           python scripts/public-safety-check.py --dir public/
+          python scripts/donate-involved-check.py --dir public/
           if [ -f render-report.md ]; then
             echo "### Render Quality Results" >> $GITHUB_STEP_SUMMARY
             cat render-report.md >> $GITHUB_STEP_SUMMARY

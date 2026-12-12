@@ -1,0 +1,99 @@
+{{- $sub := hugo.Data.subscribe -}}
+{{- if and $sub (ne $sub.enabled false) -}}
+{{- $eyebrow := $sub.eyebrow | default "Event Alerts & Community · 活动通知与社区频道" -}}
+{{- $titleEn := $sub.title_en | default "Stay Updated on SVCAF Events & Civic Alerts" -}}
+{{- $titleZh := $sub.title_zh | default "订阅硅谷华人基金会活动与公共事务简报" -}}
+{{- $descEn := $sub.description_en | default "Get notified about upcoming Silicon Valley seminars, civic action alerts, and community forums — zero spam, zero trackers." -}}
+{{- $descZh := $sub.description_zh | default "及时获取硅谷线下讲座、公共事务行动通知与社区活动动态，零广告、无追踪。" -}}
+
+{{- $newsletterUrl := strings.TrimSpace (printf "%v" ($sub.newsletter_url | default "")) -}}
+{{- $emailAddress := $sub.email_address | default "info@svcaf.org" -}}
+{{- $emailSubject := $sub.email_subject | default "Subscribe to SVCAF Event & Newsletter Alerts" -}}
+{{- $emailBody := $sub.email_body | default "Please add me to SVCAF's email list for upcoming seminars, civic alerts, and community updates." -}}
+{{- $emailLabel := $sub.email_cta_label | default "Subscribe via Email · 邮件订阅活动通知" -}}
+{{- $subjEnc := replace ($emailSubject | urlquery) "+" "%20" -}}
+{{- $bodyEnc := replace ($emailBody | urlquery) "+" "%20" -}}
+{{- $mailtoHref := printf "mailto:%s?subject=%s&body=%s" $emailAddress $subjEnc $bodyEnc -}}
+
+{{- $rssUrl := $sub.rss_url | default "/index.xml" -}}
+{{- $rssLabel := $sub.rss_label | default "RSS Feed · RSS 订阅" -}}
+{{- $rssTooltip := $sub.rss_tooltip | default "Subscribe to full-text SVCAF articles in any RSS reader" -}}
+
+{{- $discordUrl := $sub.discord_url | default "https://discord.gg/9eNxw3HYYJ" -}}
+{{- $discordLabel := $sub.discord_label | default "Discord Community · Discord 社区" -}}
+
+{{- $youtubeUrl := $sub.youtube_url | default "https://www.youtube.com/@svca6924" -}}
+{{- $youtubeLabel := $sub.youtube_label | default "YouTube · 视频回放" -}}
+
+{{- $wechatQr := strings.TrimSpace (printf "%v" ($sub.wechat_qr_image | default "")) -}}
+{{- $wechatName := $sub.wechat_account_name | default "SVCAF 硅谷华人基金会" -}}
+{{- $wechatNoteEn := $sub.wechat_note_en | default "Reading on WeChat? Use the WeChat QR button above to share this article with friends or groups." -}}
+{{- $wechatNoteZh := $sub.wechat_note_zh | default "习惯使用微信？点击上方「WeChat」按钮即可生成本文二维码分享给好友或群聊。" -}}
+
+<section class="community-subscribe" aria-labelledby="community-subscribe-heading">
+  <div class="community-subscribe__header">
+    <p class="community-subscribe__eyebrow">{{ $eyebrow }}</p>
+    <h2 class="community-subscribe__title" id="community-subscribe-heading">
+      <span>{{ $titleEn }}</span>
+      <span class="community-subscribe__title-sep" aria-hidden="true">·</span>
+      <span class="community-subscribe__title-zh">{{ $titleZh }}</span>
+    </h2>
+    <p class="community-subscribe__desc">
+      <span>{{ $descEn }}</span>
+      <span class="community-subscribe__desc-zh">{{ $descZh }}</span>
+    </p>
+  </div>
+
+  <div class="community-subscribe__actions" role="group" aria-label="Subscribe and community channels">
+    {{- if $newsletterUrl }}
+    <a class="community-subscribe__btn community-subscribe__btn--primary" href="{{ $newsletterUrl }}" target="_blank" rel="noopener noreferrer">
+      <svg class="community-subscribe__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+      <span>{{ $emailLabel }}</span>
+    </a>
+    {{- else }}
+    <a class="community-subscribe__btn community-subscribe__btn--primary" href="{{ $mailtoHref | safeURL }}">
+      <svg class="community-subscribe__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+      <span>{{ $emailLabel }}</span>
+    </a>
+    {{- end }}
+
+    <a class="community-subscribe__btn community-subscribe__btn--rss" href="{{ $rssUrl }}" title="{{ $rssTooltip }}" aria-label="{{ $rssLabel }} — {{ $rssTooltip }}">
+      <svg class="community-subscribe__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>
+      <span>{{ $rssLabel }}</span>
+    </a>
+
+    {{- if $discordUrl }}
+    <a class="community-subscribe__btn community-subscribe__btn--secondary" href="{{ $discordUrl }}" target="_blank" rel="noopener noreferrer">
+      <svg class="community-subscribe__icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      <span>{{ $discordLabel }}</span>
+    </a>
+    {{- end }}
+
+    {{- if $youtubeUrl }}
+    <a class="community-subscribe__btn community-subscribe__btn--secondary" href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer">
+      <svg class="community-subscribe__icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.56V8.44L15.82 12 9.6 15.56z"/></svg>
+      <span>{{ $youtubeLabel }}</span>
+    </a>
+    {{- end }}
+  </div>
+
+  {{- if $wechatQr }}
+  <div class="community-subscribe__wechat community-subscribe__wechat--qr">
+    <img class="community-subscribe__wechat-img" src="{{ $wechatQr | relURL }}" alt="{{ $wechatName }} WeChat Official Account QR code · 微信公众号二维码" width="112" height="112" loading="lazy" decoding="async">
+    <div class="community-subscribe__wechat-copy">
+      <div class="community-subscribe__wechat-heading">WeChat Official Account · 微信公众号</div>
+      <p class="community-subscribe__wechat-text">Scan with WeChat to follow <strong>{{ $wechatName }}</strong> for bilingual event alerts and community news.</p>
+      <p class="community-subscribe__wechat-text community-subscribe__wechat-zh">打开微信「扫一扫」关注<strong>{{ $wechatName }}</strong>公众号，第一时间接收活动与社区通知。</p>
+    </div>
+  </div>
+  {{- else }}
+  <div class="community-subscribe__wechat community-subscribe__wechat--note">
+    <svg class="community-subscribe__wechat-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.69 13.84c-.46 0-.84-.38-.84-.84s.38-.84.84-.84.84.38.84.84-.38.84-.84.84zm4.62 0c-.46 0-.84-.38-.84-.84s.38-.84.84-.84.84.38.84.84-.38.84-.84.84zM9.2 4C4.67 4 1 7.04 1 10.78c0 2.13 1.19 4.03 3.05 5.27l-.77 2.31 2.67-1.34c.95.28 1.98.43 3.05.43.3 0 .6-.02.89-.05-.19-.59-.29-1.22-.29-1.87 0-3.43 3.13-6.21 7-6.21.31 0 .62.02.92.06C16.72 6.26 13.3 4 9.2 4zm-2.3 5.1c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm5.2 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10.9 6.43c0-2.97-2.96-5.38-6.6-5.38-3.65 0-6.6 2.41-6.6 5.38 0 2.98 2.95 5.39 6.6 5.39.77 0 1.51-.11 2.2-.31l2.11 1.06-.58-1.76c1.73-.97 2.87-2.57 2.87-4.38z"/></svg>
+    <p class="community-subscribe__wechat-text">
+      <span>{{ $wechatNoteEn }}</span>
+      <span class="community-subscribe__wechat-zh">{{ $wechatNoteZh }}</span>
+    </p>
+  </div>
+  {{- end }}
+</section>
+{{- end -}}

@@ -39,7 +39,7 @@ Practical seminars teaching community members how to use AI tools for civic and 
 - [SVCAF Advises White House on 2020 Census Racial Data Proposal (2017)](/posts/svcaf-advises-white-house-against-2020-census-proposal-on-racial-data-subdivision/)
 - [CA Political Donations — Know the Rules (2020)](/posts/ca-political-donations/)
 - [Foreign Nationals & Elections — Federal Rules Explained (2020)](/posts/foreign-nationals/)
-- [CA Minor Consent & Confidentiality Laws — Desktop Version (2021)](/posts/california-minor-consent-and-confidentiality-laws/)
+- [CA Minor Consent & Confidentiality Laws (2021)](/posts/california-minor-consent-and-confidentiality-laws/)
 - [CEO Act: Children's Educational Opportunity Act — Community Session (2025)](/posts/recap-community-information-session-on-the-childrens-educational-opportunity-act-ceo-act/)
 - [School Choice Initiative — Chinese Version (2022)](/posts/school-choice-initiative-chinese-version/)
 

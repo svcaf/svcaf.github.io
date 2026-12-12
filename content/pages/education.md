@@ -38,9 +38,7 @@ type: page
 
 - [《加州竞选财务和选票提案指南 》中英文对照版本 ](/wp-content/uploads/2020/08/CA-Ballot-Initiative-Final-En-CN-Bilingual.pdf)
 
-- [加利福尼亚州未成年人医疗同意和保密法|CALIFORNIA MINOR CONSENT AND CONFIDENTIALITY LAWS(电脑版)](/posts/california-minor-consent-and-confidentiality-laws/)
-
-- [加利福尼亚州未成年人医疗同意和保密法（手机版）](/posts/ca-minor-consent-and-confidentiality-laws/)
+- [加利福尼亚州未成年人医疗同意和保密法 | California Minor Consent and Confidentiality Laws](/posts/california-minor-consent-and-confidentiality-laws/)
 
 ### 选民教育 | Voter Education
 

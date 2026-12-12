@@ -22,9 +22,10 @@ Seminars, workshops, AI tools, policy guides, and essay competitions — we help
 
 *Encouraging active civil engagement and political participation by Chinese communities.*
 
-From the SFFA v. Harvard victory to ballot-box protection to opposing discriminatory legislation — we show up and fight back.
+From the SFFA v. Harvard victory and our bilingual Public Safety Special Project to ballot-box protection and opposing discriminatory legislation — we show up and fight back.
 
-[See all Engage programs →](/programs/engage/)
+- **[Featured: Public Safety Special Project · 公共安全专题 →](/projects/public-safety/)**
+- [See all Engage programs →](/programs/engage/)
 
 ---
 

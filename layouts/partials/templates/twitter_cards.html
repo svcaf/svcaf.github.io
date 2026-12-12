@@ -1,0 +1,34 @@
+{{- if .Params.cover.image -}}
+<meta name="twitter:card" content="summary_large_image">
+{{- if (ne $.Params.cover.relative true) }}
+<meta name="twitter:image" content="{{ .Params.cover.image | absURL }}">
+{{- else }}
+<meta name="twitter:image" content="{{ (path.Join .RelPermalink .Params.cover.image ) | absURL }}">
+{{- end }}
+{{- else if .Params.images }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ index .Params.images 0 | absURL }}">
+{{- /* Fallback twitter:card & twitter:image are emitted once by layouts/partials/extend_head.html */ -}}
+{{- end }}
+
+{{- $twTitle := cond .IsHome (or site.Title site.Params.title) (or .Title site.Title site.Params.title) | plainify }}
+{{- with $twTitle }}
+  <meta name="twitter:title" content="{{ . }}">
+{{- end }}
+
+{{- $twDesc := cond .IsHome (or .Description site.Params.description) (or .Description .Summary site.Params.description) | plainify | htmlUnescape }}
+{{- with $twDesc }}
+  <meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
+{{- end }}
+
+{{- with site.Params.social }}
+  {{- if reflect.IsMap . }}
+    {{- with .twitter }}
+      {{- $content := . }}
+      {{- if not (strings.HasPrefix . "@") }}
+        {{- $content = printf "@%v" . }}
+      {{- end }}
+      <meta name="twitter:site" content="{{ $content }}">
+    {{- end }}
+  {{- end }}
+{{- end }}

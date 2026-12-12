@@ -8,6 +8,7 @@ pagerSize = 20
 [params]
   env = "production"
   description = "Empowering Chinese Americans through education, civic engagement, and community action since 2015"
+  images = ["/images/og-default.png"]
   author = "SVCAF"
   defaultTheme = "light"
   ShowReadingTime = true

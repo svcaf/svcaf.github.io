@@ -5,6 +5,9 @@ tags: ['ai-technology', 'civic-education', 'svcaf-news']
 slug: svcaf-openclaw-seminar-recap-ai-agents-automation-whats-possible
 description: "A recap of SVCAF's first OpenClaw Seminar on March 7, 2026 — covering AI agents, automation workflows, and real demos presented by Chunhua Liao, Sam Li, and Rich Liu."
 categories: ["SVCAF"]
+cover:
+  image: "/wp-content/uploads/2026/03/svcaf-seminar-01_title.png"
+  alt: "SVCAF OpenClaw Seminar Recap: AI Agents, Automation & What’s Possible"
 ---
 
 On Saturday, March 7, 2026, SVCAF hosted its first internal OpenClaw Seminar — a community event bringing together board members, volunteers, and curious community members to explore how AI agents are transforming the way our organization operates.

@@ -1,0 +1,20 @@
+{{- /*
+  Resolves the best local image path for a page:
+  1. Explicit frontmatter .Params.cover.image (if set)
+  2. First existing local image path (/wp-content/... or /images/...) in .RawContent (for regular pages)
+  Returns empty string if none found.
+*/ -}}
+{{- $img := "" -}}
+{{- with .Params.cover.image -}}
+  {{- $img = . -}}
+{{- else -}}
+  {{- if .IsPage -}}
+    {{- $matches := findRE `(?i)/(?:wp-content|images)/[^\s)"'<>]+\.(?:png|jpe?g|webp|gif)` .RawContent -}}
+    {{- range $matches -}}
+      {{- if and (not $img) (fileExists (printf "static%s" .)) -}}
+        {{- $img = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

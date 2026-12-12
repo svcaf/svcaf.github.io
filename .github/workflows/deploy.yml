@@ -24,16 +24,23 @@ jobs:
           submodules: true
           fetch-depth: 0
 
+      - name: Read pinned Hugo version
+        id: hugo-ver
+        run: echo "version=$(tr -d '[:space:]' < .hugo-version)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ steps.hugo-ver.outputs.version }}
           extended: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Run Hugo compatibility & CI hygiene check
+        run: python scripts/hugo-compat-check.py
 
       - name: Run integrity scan (warnings only, non-blocking)
         run: |
@@ -44,6 +51,8 @@ jobs:
           fi
 
       - name: Build
+        env:
+          HUGO_BUILD_SHA: ${{ github.sha }}
         run: hugo --minify
 
       - name: Run site verification checks

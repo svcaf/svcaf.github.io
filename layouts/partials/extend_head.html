@@ -20,3 +20,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ $ogImgAbs }}">
 {{- end -}}
+{{- with os.Getenv "HUGO_BUILD_SHA" }}
+<meta name="build-sha" content="{{ . }}">
+{{- end -}}

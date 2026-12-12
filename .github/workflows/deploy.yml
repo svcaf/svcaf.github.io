@@ -3,6 +3,8 @@ name: Deploy Hugo to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -10,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "${{ github.event_name == 'push' && 'pages' || format('pr-build-{0}', github.ref) }}"
   cancel-in-progress: false
 
 jobs:
@@ -44,20 +46,27 @@ jobs:
       - name: Build
         run: hugo --minify
 
-      - name: Run render quality check (warnings only, non-blocking)
+      - name: Run site verification checks
         run: |
-          python scripts/render-check.py --report --dir public/ || true
+          python scripts/render-check.py --report --dir public/
+          python scripts/mobile-ux-check.py --dir public/
+          python scripts/homepage-check.py --dir public/
+          python scripts/longform-check.py --dir public/
+          python scripts/social-cards-check.py --dir public/
+          python scripts/public-safety-check.py --dir public/
           if [ -f render-report.md ]; then
             echo "### Render Quality Results" >> $GITHUB_STEP_SUMMARY
             cat render-report.md >> $GITHUB_STEP_SUMMARY
           fi
 
       - name: Upload artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

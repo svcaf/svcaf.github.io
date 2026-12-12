@@ -331,6 +331,38 @@ def run_checks(pub_dir):
                         f"Removed Hugo API in {rel}:{lineno}: use 'hugo.Data' instead of '.Site.Data'/'site.Data'"
                     )
 
+    # 11. Public Safety Special Project discovery links (Issue #37)
+    ps_path = "/projects/public-safety/"
+    if announcement and announcement.get("enabled") is True:
+        ann_urls = {
+            normalize_href(str(announcement.get("cta_url", ""))),
+            normalize_href(str(announcement.get("secondary_url", ""))),
+        }
+        if ps_path not in ann_urls:
+            failures.append(f"data/announcement.yaml should link to '{ps_path}' when enabled (got: {sorted(ann_urls)})")
+
+    featured_sections = doc.find_all(cls="svcaf-featured-project")
+    if len(featured_sections) != 1:
+        failures.append(f"Expected 1 evergreen Featured Special Project section (.svcaf-featured-project), found {len(featured_sections)}")
+    else:
+        fp_hrefs = {normalize_href(a.attrs.get("href", "")) for a in featured_sections[0].find_all(tag="a")}
+        if ps_path not in fp_hrefs:
+            failures.append(f"Featured Special Project section missing link to '{ps_path}' (found: {sorted(fp_hrefs)})")
+
+    for rel_page in ("programs/index.html", "programs/engage/index.html", "programs/educate/index.html"):
+        page_file = pub_dir / rel_page
+        if not page_file.is_file():
+            failures.append(f"Missing expected program page: {rel_page}")
+            continue
+        page_html = page_file.read_text(encoding="utf-8", errors="ignore")
+        p_parser = SimpleDOMParser()
+        p_parser.feed(page_html)
+        mains = p_parser.root.find_all(tag="main")
+        body_scope = mains[0] if mains else p_parser.root
+        body_hrefs = {normalize_href(a.attrs.get("href", "")) for a in body_scope.find_all(tag="a")}
+        if ps_path not in body_hrefs:
+            failures.append(f"{rel_page}: main content missing link to Public Safety Special Project ('{ps_path}')")
+
     return failures
 
 

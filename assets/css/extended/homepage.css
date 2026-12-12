@@ -759,6 +759,112 @@ main.main:has(.svcaf-home) {
 }
 
 /* --------------------------------------------------------------------------
+   4b. Featured Special Project Callout (Evergreen Discovery)
+   -------------------------------------------------------------------------- */
+.svcaf-featured-project {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 26px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(27, 54, 93, 0.22);
+    border-left: 5px solid #1B365D;
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.05) 0%, rgba(178, 34, 52, 0.04) 100%);
+    box-shadow: var(--svcaf-shadow);
+}
+
+[data-theme="dark"] .svcaf-featured-project {
+    border-color: rgba(107, 155, 224, 0.34);
+    border-left-color: #60a5fa;
+    background: linear-gradient(135deg, rgba(59, 111, 182, 0.16) 0%, rgba(178, 34, 52, 0.08) 100%);
+}
+
+.svcaf-fp-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.svcaf-fp-eyebrow {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #1B365D;
+    background: rgba(27, 54, 93, 0.11);
+    border: 1px solid rgba(27, 54, 93, 0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+[data-theme="dark"] .svcaf-fp-eyebrow {
+    color: #93c5fd;
+    background: rgba(96, 165, 250, 0.18);
+    border-color: rgba(96, 165, 250, 0.38);
+}
+
+.svcaf-fp-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: #1B365D;
+}
+
+[data-theme="dark"] .svcaf-fp-title {
+    color: #f0f5ff;
+}
+
+.svcaf-fp-title-zh {
+    color: var(--svcaf-crimson);
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+[data-theme="dark"] .svcaf-fp-title-zh {
+    color: #ff8c99;
+}
+
+.svcaf-fp-desc {
+    margin: 0;
+    max-width: 78ch;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--content);
+}
+
+.svcaf-fp-desc-zh {
+    font-size: 0.93rem;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-fp-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.svcaf-fp-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+}
+
+.svcaf-fp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
    Responsive Breakpoints (Tablet & Mobile down to 390px, zero overflow)
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
@@ -798,6 +904,17 @@ main.main:has(.svcaf-home) {
         gap: 18px;
     }
 
+    .svcaf-featured-project {
+        padding: 20px 18px;
+    }
+
+    .svcaf-fp-title-zh {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+        font-size: 1.15rem;
+    }
+
     .svcaf-hero-title {
         font-size: 1.55rem;
     }
@@ -815,12 +932,14 @@ main.main:has(.svcaf-home) {
 
     .svcaf-hero-actions,
     .svcaf-spotlight-actions,
+    .svcaf-fp-actions,
     .svcaf-community-actions {
         width: 100%;
     }
 
     .svcaf-hero-actions .svcaf-btn,
     .svcaf-spotlight-actions .svcaf-btn,
+    .svcaf-fp-actions .svcaf-btn,
     .svcaf-community-actions .svcaf-btn,
     .svcaf-view-all-btn {
         flex: 1 1 100%;

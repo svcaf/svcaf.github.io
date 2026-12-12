@@ -33,3 +33,15 @@ cd /path/to/svcaf-site && python scripts/integrity-scan.py
 - Runs every Monday at 10am UTC
 - Can be triggered manually via Actions tab
 - Report uploaded as artifact after each run
+
+## gallery-check.py (Photo Gallery Policy)
+
+Verifies `/gallery/` rendering, accessibility, and **Real Event Photos Only** policy:
+- Only real community event photographs (camera photos of people, rallies, galas, forums, award ceremonies, community service) may appear in `content/gallery.md`.
+- Screenshots, Zoom captures, presentation slides, promotional flyers, QR codes, diagrams, and article cover graphics are **not allowed** in `/gallery/`.
+- Checks image magic bytes (JPEG/WebP only), rejects non-photo asset patterns, and runs a content-level flat near-white background heuristic (>=30% white fails) to catch slides/screenshots/flyers.
+
+```bash
+python3 scripts/gallery-check.py --dir public/
+```
+

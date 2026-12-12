@@ -1,0 +1,209 @@
+{{- define "main" }}
+<div class="svcaf-home">
+
+  {{- /* 1. Configurable Urgent Action / Spotlight Banner */}}
+  {{- with site.Data.announcement }}
+  {{- if .enabled }}
+  <section class="svcaf-spotlight" aria-label="Urgent Community Announcement">
+    <div class="svcaf-spotlight-inner">
+      <div class="svcaf-spotlight-body">
+        {{- with .badge }}
+        <span class="svcaf-spotlight-badge">
+          <span class="svcaf-spotlight-dot" aria-hidden="true"></span>
+          {{ . }}
+        </span>
+        {{- end }}
+        {{- with .title }}
+        <h2 class="svcaf-spotlight-title">{{ . }}</h2>
+        {{- end }}
+        {{- with .summary }}
+        <p class="svcaf-spotlight-summary">{{ . }}</p>
+        {{- end }}
+      </div>
+      <div class="svcaf-spotlight-actions">
+        {{- if and .cta_label .cta_url }}
+        <a class="svcaf-btn svcaf-btn-crimson" href="{{ .cta_url | safeURL }}">{{ .cta_label }}</a>
+        {{- end }}
+        {{- if and .secondary_label .secondary_url }}
+        <a class="svcaf-btn svcaf-btn-spotlight-secondary" href="{{ .secondary_url | safeURL }}">{{ .secondary_label }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- /* 2. Mission Hero Section */}}
+  <section class="svcaf-hero" aria-labelledby="svcaf-hero-title">
+    <div class="svcaf-hero-copy">
+      <span class="svcaf-hero-eyebrow">501(c)(3) Nonprofit · Silicon Valley, California</span>
+      <h1 id="svcaf-hero-title" class="svcaf-hero-title">
+        Empowering Chinese Americans Since 2015
+        <span class="svcaf-hero-title-divider" aria-hidden="true">|</span>
+        <span class="svcaf-hero-title-zh">赋能硅谷华裔社区</span>
+      </h1>
+      <p class="svcaf-hero-summary">
+        <strong>Silicon Valley Chinese Association Foundation (SVCAF)</strong> is a nonpartisan 501(c)(3) tax-exempt nonprofit dedicated to empowering Chinese Americans through civic education, active public engagement, and community recognition.
+      </p>
+      <div class="svcaf-hero-actions">
+        <a class="svcaf-btn svcaf-btn-crimson" href="/donate/">Donate</a>
+        <a class="svcaf-btn svcaf-btn-navy" href="/programs/">Explore Programs</a>
+        <a class="svcaf-btn svcaf-btn-outline" href="/contact/">Contact / Join Discord</a>
+      </div>
+    </div>
+
+    {{- if .Content }}
+    <div class="svcaf-hero-visual">
+      {{ .Content }}
+      <p class="svcaf-hero-caption">Community forums, civic rallies, AI4Legislation seminars, and annual recognition galas across Silicon Valley.</p>
+    </div>
+    {{- end }}
+  </section>
+
+  {{- /* 3. Impact & Trust Bar */}}
+  <section class="svcaf-impact-bar" aria-label="SVCAF Impact and Trust">
+    <div class="svcaf-impact-stat">
+      <span class="svcaf-impact-value">501(c)(3) Nonprofit</span>
+      <span class="svcaf-impact-label">Since 2015 · Tax-Exempt Foundation</span>
+    </div>
+    <div class="svcaf-impact-stat">
+      <span class="svcaf-impact-value">80+</span>
+      <span class="svcaf-impact-label">Seminars, Guides &amp; Campaigns</span>
+    </div>
+    <div class="svcaf-impact-stat">
+      <span class="svcaf-impact-value">3 Core Pillars</span>
+      <span class="svcaf-impact-label">Educate, Engage, Recognize</span>
+    </div>
+  </section>
+
+  {{- /* 4. Three Mission Pillar Cards */}}
+  <section class="svcaf-pillars" aria-labelledby="svcaf-pillars-heading">
+    <div class="svcaf-section-header">
+      <div>
+        <h2 id="svcaf-pillars-heading" class="svcaf-section-title">Our Founding Mission Pillars</h2>
+        <p class="svcaf-section-subtitle">Everything SVCAF does flows from three core commitments in our bylaws.</p>
+      </div>
+      <a class="svcaf-section-link" href="/programs/">All Programs →</a>
+    </div>
+
+    <div class="svcaf-pillars-grid">
+      <article class="svcaf-pillar-card">
+        <div class="svcaf-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+          </svg>
+        </div>
+        <h3 class="svcaf-pillar-title">Educate <span class="svcaf-pillar-zh">教育普及</span></h3>
+        <p class="svcaf-pillar-desc">Providing education on California and U.S. legal and political systems through AI4Legislation, civic seminars, policy guides, and youth competitions.</p>
+        <a class="svcaf-pillar-cta" href="/programs/educate/">Explore Educate →</a>
+      </article>
+
+      <article class="svcaf-pillar-card">
+        <div class="svcaf-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <h3 class="svcaf-pillar-title">Engage <span class="svcaf-pillar-zh">公民参与</span></h3>
+        <p class="svcaf-pillar-desc">Encouraging active civic engagement and political participation—from fair college admissions and public safety advocacy to voter protection.</p>
+        <a class="svcaf-pillar-cta" href="/programs/engage/">Explore Engage →</a>
+      </article>
+
+      <article class="svcaf-pillar-card">
+        <div class="svcaf-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <h3 class="svcaf-pillar-title">Recognize <span class="svcaf-pillar-zh">表彰贡献</span></h3>
+        <p class="svcaf-pillar-desc">Celebrating Chinese American contributions through the Voice of Chinese Americans Award, community galas, and standing up for those treated unjustly.</p>
+        <a class="svcaf-pillar-cta" href="/programs/recognize/">Explore Recognize →</a>
+      </article>
+    </div>
+  </section>
+
+  {{- /* 5. Curated Latest News & Events (Latest 6 Posts, NO Infinite Scroll) */}}
+  {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+  {{- $latestPosts := $pages | first 6 }}
+  <section class="svcaf-news-section" aria-labelledby="svcaf-news-heading">
+    <div class="svcaf-section-header">
+      <div>
+        <h2 id="svcaf-news-heading" class="svcaf-section-title">Latest News &amp; Events</h2>
+        <p class="svcaf-section-subtitle">Recent rallies, seminars, policy briefings, and community updates.</p>
+      </div>
+      <a class="svcaf-section-link" href="/posts/">View All News →</a>
+    </div>
+
+    <div class="svcaf-news-grid">
+      {{- range $latestPosts }}
+      {{- $thumb := "" }}
+      {{- with .Params.cover.image }}
+        {{- $thumb = . }}
+      {{- else }}
+        {{- $imgMatch := findRESubmatch `<img[^>]+src="([^"]+)"` .Content 1 }}
+        {{- if gt (len $imgMatch) 0 }}
+          {{- $thumb = index (index $imgMatch 0) 1 }}
+        {{- end }}
+      {{- end }}
+      <article class="svcaf-news-card">
+        {{- if $thumb }}
+        <div class="svcaf-news-thumb">
+          <img src="{{ $thumb | safeURL }}" alt="" loading="lazy">
+        </div>
+        {{- else }}
+        <div class="svcaf-news-thumb svcaf-news-thumb-fallback" aria-hidden="true">
+          <span>SVCAF</span>
+        </div>
+        {{- end }}
+        <div class="svcaf-news-body">
+          <div class="svcaf-news-meta">
+            {{- if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>
+            {{- end }}
+            {{- with .Params.tags }}
+            <span class="svcaf-news-tag">{{ index . 0 }}</span>
+            {{- end }}
+          </div>
+          <h3 class="svcaf-news-title">
+            <a class="svcaf-news-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h3>
+          <p class="svcaf-news-excerpt">
+            {{- with .Description -}}
+              {{ . | truncate 140 }}
+            {{- else -}}
+              {{ .Summary | plainify | htmlUnescape | truncate 140 }}
+            {{- end -}}
+          </p>
+          <span class="svcaf-news-readmore" aria-hidden="true">Read article →</span>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="svcaf-news-footer">
+      <a class="svcaf-btn svcaf-btn-navy svcaf-view-all-btn" href="/posts/">View All News &amp; Archives →</a>
+    </div>
+  </section>
+
+  {{- /* 6. Community Connection Strip */}}
+  <section class="svcaf-community-strip" aria-labelledby="svcaf-community-heading">
+    <div class="svcaf-community-copy">
+      <h2 id="svcaf-community-heading" class="svcaf-community-title">Stay Connected &amp; Get Involved</h2>
+      <p class="svcaf-community-desc">
+        Join fellow community members and board volunteers on Discord, watch past seminars on YouTube, or make a tax-deductible donation to support SVCAF's mission.
+      </p>
+    </div>
+    <div class="svcaf-community-actions">
+      <a class="svcaf-btn svcaf-btn-white" href="https://discord.gg/9eNxw3HYYJ" target="_blank" rel="noopener noreferrer">Join Discord</a>
+      <a class="svcaf-btn svcaf-btn-ghost-light" href="https://www.youtube.com/@svca6924" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      <a class="svcaf-btn svcaf-btn-crimson" href="/donate/">Support SVCAF</a>
+    </div>
+  </section>
+
+</div>
+{{- end }}

@@ -178,3 +178,15 @@ jobs:
             echo "  Menu item: $menuname"
           done
           echo "✅ Menu-title check complete (informational)"
+
+      - name: "9. Removed Hugo template APIs"
+        if: always()
+        run: |
+          echo "🔍 Checking layouts/ for removed Hugo APIs (.Site.Data / site.Data)..."
+          MATCHES=$(grep -rnP '(?:\.Site\.Data|\bsite\.Data)\b' layouts/ 2>/dev/null || true)
+          if [ -n "$MATCHES" ]; then
+            echo "❌ Removed Hugo API found (use hugo.Data instead):"
+            echo "$MATCHES"
+            exit 1
+          fi
+          echo "✅ No removed Hugo template APIs found"

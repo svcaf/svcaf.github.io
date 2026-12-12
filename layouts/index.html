@@ -2,7 +2,7 @@
 <div class="svcaf-home">
 
   {{- /* 1. Configurable Urgent Action / Spotlight Banner */}}
-  {{- with site.Data.announcement }}
+  {{- with hugo.Data.announcement }}
   {{- if .enabled }}
   <section class="svcaf-spotlight" aria-label="Urgent Community Announcement">
     <div class="svcaf-spotlight-inner">

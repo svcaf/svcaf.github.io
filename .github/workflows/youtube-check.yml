@@ -3,10 +3,8 @@ name: YouTube Embed Check
 on:
   push:
     branches: [main]
-    paths: ['content/**']
   pull_request:
     branches: [main]
-    paths: ['content/**']
 
 jobs:
   check-youtube:

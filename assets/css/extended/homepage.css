@@ -751,14 +751,14 @@ main.main:has(.svcaf-home) {
     border-radius: 12px;
     border: 1px solid rgba(27, 54, 93, 0.22);
     border-left: 5px solid #1B365D;
-    background: linear-gradient(135deg, rgba(27, 54, 93, 0.05) 0%, rgba(178, 34, 52, 0.04) 100%);
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.05) 0%, rgba(180, 83, 9, 0.05) 100%);
     box-shadow: var(--svcaf-shadow);
 }
 
 [data-theme="dark"] .svcaf-featured-project {
     border-color: rgba(107, 155, 224, 0.34);
     border-left-color: #60a5fa;
-    background: linear-gradient(135deg, rgba(59, 111, 182, 0.16) 0%, rgba(178, 34, 52, 0.08) 100%);
+    background: linear-gradient(135deg, rgba(59, 111, 182, 0.16) 0%, rgba(245, 158, 11, 0.08) 100%);
 }
 
 .svcaf-fp-copy {
@@ -800,13 +800,13 @@ main.main:has(.svcaf-home) {
 }
 
 .svcaf-fp-title-zh {
-    color: var(--svcaf-crimson);
+    color: var(--svcaf-slate);
     font-weight: 700;
     margin-left: 6px;
 }
 
 [data-theme="dark"] .svcaf-fp-title-zh {
-    color: #ff8c99;
+    color: var(--svcaf-slate);
 }
 
 .svcaf-fp-desc {

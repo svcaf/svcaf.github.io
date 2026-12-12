@@ -1,0 +1,239 @@
+/* ── Mobile Navigation, Responsive Tables & Touch Usability (Issue #4) ── */
+
+.nav {
+  align-items: center;
+}
+
+#menu {
+  margin-inline-start: auto;
+  margin-inline-end: 8px;
+}
+
+.nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: var(--gap);
+}
+
+.nav-controls button#theme-toggle,
+#menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.nav-controls button#theme-toggle:hover,
+#menu-toggle:hover {
+  background: var(--code-bg);
+}
+
+#menu-toggle {
+  display: none;
+}
+
+#menu-toggle .icon-close {
+  display: none;
+}
+
+#menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+#menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-wrap: wrap;
+    line-height: normal;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .logo {
+    margin: 0 auto 0 var(--gap);
+    align-items: center;
+  }
+
+  .logo a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  #menu-toggle {
+    display: inline-flex;
+  }
+
+  #menu {
+    display: none;
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 8px 0 0 0;
+    padding: 8px var(--gap) 12px;
+    border-top: 1px solid var(--border);
+    background: var(--theme);
+    overflow-x: visible;
+    white-space: normal;
+  }
+
+  #menu.open {
+    display: flex;
+  }
+
+  #menu li {
+    margin: 0;
+  }
+
+  #menu li + li {
+    margin-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  #menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .footer-social a {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+  }
+
+  .post-content li {
+    margin-bottom: 6px;
+  }
+
+  .post-content a {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
+/* ── Global Responsive Markdown Tables ── */
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.post-content .table-responsive table {
+  display: table;
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  overflow-x: visible;
+  word-break: normal;
+}
+
+.post-content .table-responsive th,
+.post-content .table-responsive td {
+  padding: 10px 12px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.post-content .table-responsive th {
+  background: var(--code-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Donate Sponsorship Responsive Cards ── */
+
+.sponsorship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 1.25rem 0 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .sponsorship-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.sponsorship-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--entry);
+}
+
+.sponsorship-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sponsorship-tier {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sponsorship-subtitle {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.sponsorship-pricing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sponsorship-price-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.sponsorship-benefits {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--content);
+}
+
+.sponsorship-benefits li {
+  margin-bottom: 4px;
+}

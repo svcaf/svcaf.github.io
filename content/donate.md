@@ -32,12 +32,64 @@ SVCAF is a 501(c)(3) tax-exempt nonprofit organization. All donations are tax-de
 
 ## 🏅 SVCAF Sponsorship Levels 硅谷华人基金会赞助类别
 
-| Level | Annual | Lifetime | Benefits |
-|-------|--------|----------|----------|
-| **Silver** — Community Supporter | $20 | $100 | Free or discounted admission to SVCAF events |
-| **Gold** — Community Advocate | $250 (Individual) / $500 (Family) | — | Free or discounted admission to SVCAF events; free admission to annual gala for the first year |
-| **Platinum** — Community Builder | $1,000 (Family) | — | Free or discounted admission to SVCAF events; free admission to annual gala for lifetime |
-| **Diamond** — Community Leader | $2,000 (Family) | — | Free or discounted admission to SVCAF events; free admission to annual gala for lifetime; name recognition at major events |
+<div class="sponsorship-grid">
+  <div class="sponsorship-card">
+    <div class="sponsorship-card-header">
+      <div class="sponsorship-tier">Silver</div>
+      <div class="sponsorship-subtitle">Community Supporter</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill">Annual: $20</span>
+      <span class="sponsorship-price-pill">Lifetime: $100</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>Free or discounted admission to SVCAF events</li>
+    </ul>
+  </div>
+
+  <div class="sponsorship-card">
+    <div class="sponsorship-card-header">
+      <div class="sponsorship-tier">Gold</div>
+      <div class="sponsorship-subtitle">Community Advocate</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill">Annual: $250 (Individual) / $500 (Family)</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>Free or discounted admission to SVCAF events</li>
+      <li>Free admission to annual gala for the first year</li>
+    </ul>
+  </div>
+
+  <div class="sponsorship-card">
+    <div class="sponsorship-card-header">
+      <div class="sponsorship-tier">Platinum</div>
+      <div class="sponsorship-subtitle">Community Builder</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill">Annual: $1,000 (Family)</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>Free or discounted admission to SVCAF events</li>
+      <li>Free admission to annual gala for lifetime</li>
+    </ul>
+  </div>
+
+  <div class="sponsorship-card">
+    <div class="sponsorship-card-header">
+      <div class="sponsorship-tier">Diamond</div>
+      <div class="sponsorship-subtitle">Community Leader</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill">Annual: $2,000 (Family)</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>Free or discounted admission to SVCAF events</li>
+      <li>Free admission to annual gala for lifetime</li>
+      <li>Name recognition at major events</li>
+    </ul>
+  </div>
+</div>
 
 ---
 

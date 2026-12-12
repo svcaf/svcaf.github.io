@@ -1,6 +1,7 @@
 ---
 title: "Programs"
 description: "SVCAF programs organized around our three founding mission pillars."
+hideMeta: true
 ---
 
 Everything SVCAF does flows from three core commitments in our bylaws. Click each mission to see our full history of work.

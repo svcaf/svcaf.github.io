@@ -23,3 +23,11 @@
 {{- with os.Getenv "HUGO_BUILD_SHA" }}
 <meta name="build-sha" content="{{ . }}">
 {{- end -}}
+{{- partial "seo_schema.html" . }}
+{{- /*
+  Optional zero-cookie Cloudflare Web Analytics hook (Issue #17).
+  Disabled by default: emits zero scripts unless params.cloudflareAnalyticsToken is set in hugo.toml.
+*/ -}}
+{{- with site.Params.cloudflareAnalyticsToken }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{ dict "token" . | jsonify }}"></script>
+{{- end -}}

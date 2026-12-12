@@ -80,7 +80,8 @@ REMOVED_FILES = [
 ]
 
 PRESERVED_EVERGREEN_PAGES = [
-    "content/pages/education.md",
+    # Note: content/pages/education.md was unified into content/programs/educate.md
+    # in Issue #15 (with /programs/education/ redirecting to /programs/educate/).
     "content/pages/chinese-exclusion-act.md",
     "content/pages/harvard-amicus-brief-filed-by-svcaf.md",
     "content/pages/the-voice-of-asian-americans-scholarship.md",
@@ -101,6 +102,7 @@ LINK_CHECK_PAGES = [
 
 EXPECTED_REDIRECTS = {
     "/education/": "/programs/educate/",
+    "/programs/education/": "/programs/educate/",
     "/pages/bylaw/": "/about/bylaws-and-policies/",
     "/pages/officers/": "/about/",
     "/pages/gallery/": "/gallery/",

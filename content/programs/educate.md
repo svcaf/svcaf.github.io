@@ -27,6 +27,11 @@ SVCAF believes an informed community is an empowered community. Since 2014, we h
 
 ## Current Initiatives {#current-initiatives}
 
+### Public Safety Policy & Legal Deep-Dive Guides (2026–Present)
+Seven bilingual research guides examining NYC & NYS transit response audits, juvenile justice statutes, judicial selection & accountability, cross-jurisdiction parental liability laws, and family-policy incentives—complete with primary-source citations and voter action templates.
+
+- **[Public Safety Special Project — All 7 Bilingual Deep Dives](/projects/public-safety/)**
+
 ### AI4Legislation (2024–Present)
 A flagship program using AI tools to help community members track, analyze, and engage with legislation in real time. Includes a seminar series, a civic AI competition, and volunteer training.
 

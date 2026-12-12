@@ -3,10 +3,8 @@
 enabled: true
 badge: "Urgent Action · 紧急行动"
 title: "Justice for Jacky Liang — Dec 12 San Jose Rally & Action Checklist"
-summary: "Join SVCA & SVCAF at San Jose City Hall (Sat, Dec 12, 3–5 PM) and take action via petitions, public comment, and our upcoming Public Safety Special Project for juvenile justice reform."
+summary: "Join SVCA & SVCAF at San Jose City Hall (Sat, Dec 12, 3–5 PM) and take action via petitions, public comment, and our bilingual Public Safety Special Project for juvenile justice and transit safety reform."
 cta_label: "Rally Details & Action Checklist →"
 cta_url: "/posts/actions4liang/"
-secondary_label: "Civic Engagement & Advocacy"
-# Once PR #19 (Public Safety Special Project) merges, switch `secondary_url` to
-# "/projects/public-safety/" and update `secondary_label` to "Public Safety Project".
-secondary_url: "/programs/engage/"
+secondary_label: "Public Safety Special Project · 公共安全专题 →"
+secondary_url: "/projects/public-safety/"

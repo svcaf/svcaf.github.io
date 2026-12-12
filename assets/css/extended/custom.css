@@ -34,25 +34,46 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 10px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
+    background: var(--entry);
+    color: var(--primary);
     text-decoration: none;
     font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.pagination a:hover {
-    background: var(--border);
+.pagination a:hover,
+.pagination a:focus-visible {
+    background: var(--tertiary);
+    border-color: var(--secondary);
+    color: var(--primary);
+}
+.pagination a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+.pagination .next {
+    margin-inline-start: 0;
 }
 .pagination .page-current {
     background: var(--primary);
-    color: var(--content);
-    font-weight: bold;
+    color: var(--theme);
+    font-weight: 700;
     border-color: var(--primary);
 }
 .pagination .page-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 44px;
     padding: 0 4px;
+    color: var(--secondary);
 }
 .page-footer .pagination {
     /* override PaperMod default */

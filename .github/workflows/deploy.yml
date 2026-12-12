@@ -3,6 +3,8 @@ name: Deploy Hugo to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -10,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "${{ github.event_name == 'push' && 'pages' || format('pr-build-{0}', github.ref) }}"
   cancel-in-progress: false
 
 jobs:
@@ -22,16 +24,23 @@ jobs:
           submodules: true
           fetch-depth: 0
 
+      - name: Read pinned Hugo version
+        id: hugo-ver
+        run: echo "version=$(tr -d '[:space:]' < .hugo-version)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ steps.hugo-ver.outputs.version }}
           extended: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Run Hugo compatibility & CI hygiene check
+        run: python scripts/hugo-compat-check.py
 
       - name: Run integrity scan (warnings only, non-blocking)
         run: |
@@ -42,22 +51,31 @@ jobs:
           fi
 
       - name: Build
+        env:
+          HUGO_BUILD_SHA: ${{ github.sha }}
         run: hugo --minify
 
-      - name: Run render quality check (warnings only, non-blocking)
+      - name: Run site verification checks
         run: |
-          python scripts/render-check.py --report --dir public/ || true
+          python scripts/render-check.py --report --dir public/
+          python scripts/mobile-ux-check.py --dir public/
+          python scripts/homepage-check.py --dir public/
+          python scripts/longform-check.py --dir public/
+          python scripts/social-cards-check.py --dir public/
+          python scripts/public-safety-check.py --dir public/
           if [ -f render-report.md ]; then
             echo "### Render Quality Results" >> $GITHUB_STEP_SUMMARY
             cat render-report.md >> $GITHUB_STEP_SUMMARY
           fi
 
       - name: Upload artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

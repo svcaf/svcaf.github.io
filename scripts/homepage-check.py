@@ -318,6 +318,19 @@ def run_checks(pub_dir):
     if not homepage_css_loaded:
         failures.append("Compiled stylesheet does not include homepage.css (.svcaf-home / .svcaf-pillar-card)")
 
+    # 10. Guard against removed Hugo v0.156+ template APIs (.Site.Data / site.Data -> hugo.Data)
+    layouts_dir = BASE_DIR / "layouts"
+    if layouts_dir.is_dir():
+        removed_api_re = re.compile(r"(?:\.Site\.Data|\bsite\.Data)\b")
+        for tpl in sorted(layouts_dir.rglob("*.html")):
+            text = tpl.read_text(encoding="utf-8", errors="ignore")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if removed_api_re.search(line):
+                    rel = tpl.relative_to(BASE_DIR)
+                    failures.append(
+                        f"Removed Hugo API in {rel}:{lineno}: use 'hugo.Data' instead of '.Site.Data'/'site.Data'"
+                    )
+
     return failures
 
 

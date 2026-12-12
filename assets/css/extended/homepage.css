@@ -1,0 +1,842 @@
+/* ==========================================================================
+   SVCAF Mission-Driven Homepage Styles (Issue #3)
+   Palette: Navy (#1B365D) + Crimson (#B22234) with Light & Dark mode support
+   ========================================================================== */
+
+:root {
+    --svcaf-navy: #1B365D;
+    --svcaf-navy-deep: #132847;
+    --svcaf-navy-soft: rgba(27, 54, 93, 0.07);
+    --svcaf-crimson: #B22234;
+    --svcaf-crimson-hover: #961B2A;
+    --svcaf-crimson-soft: rgba(178, 34, 52, 0.08);
+    --svcaf-card-bg: #ffffff;
+    --svcaf-card-border: #e2e8f0;
+    --svcaf-muted: #4b5563;
+    --svcaf-shadow: 0 4px 20px rgba(27, 54, 93, 0.06);
+    --svcaf-shadow-hover: 0 10px 28px rgba(27, 54, 93, 0.12);
+}
+
+[data-theme="dark"] {
+    --svcaf-navy: #3b6fb6;
+    --svcaf-navy-deep: #15253d;
+    --svcaf-navy-soft: rgba(59, 111, 182, 0.16);
+    --svcaf-crimson: #d94152;
+    --svcaf-crimson-hover: #c23041;
+    --svcaf-crimson-soft: rgba(217, 65, 82, 0.16);
+    --svcaf-card-bg: var(--entry);
+    --svcaf-card-border: #3a3d45;
+    --svcaf-muted: #b0b7c3;
+    --svcaf-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --svcaf-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Widen main container cleanly on homepage only */
+main.main:has(.svcaf-home) {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+}
+
+.svcaf-home {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.svcaf-home *,
+.svcaf-home *::before,
+.svcaf-home *::after {
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Accessible Buttons (>= 44px touch target)
+   -------------------------------------------------------------------------- */
+.svcaf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    text-align: center;
+}
+
+.svcaf-btn:focus-visible {
+    outline: 3px solid var(--svcaf-navy);
+    outline-offset: 2px;
+}
+
+.svcaf-btn-crimson {
+    background-color: var(--svcaf-crimson);
+    color: #ffffff;
+}
+
+.svcaf-btn-crimson:hover {
+    background-color: var(--svcaf-crimson-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(178, 34, 52, 0.28);
+}
+
+.svcaf-btn-navy {
+    background-color: #1B365D;
+    color: #ffffff;
+}
+
+.svcaf-btn-navy:hover {
+    background-color: #132847;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(27, 54, 93, 0.25);
+}
+
+[data-theme="dark"] .svcaf-btn-navy {
+    background-color: #2b548f;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .svcaf-btn-navy:hover {
+    background-color: #3665a8;
+    color: #ffffff;
+}
+
+.svcaf-btn-outline {
+    background-color: transparent;
+    color: var(--svcaf-navy);
+    border-color: var(--svcaf-navy);
+}
+
+.svcaf-btn-outline:hover {
+    background-color: var(--svcaf-navy-soft);
+    color: var(--svcaf-navy);
+}
+
+[data-theme="dark"] .svcaf-btn-outline {
+    color: #dbe8ff;
+    border-color: #6b9be0;
+}
+
+[data-theme="dark"] .svcaf-btn-outline:hover {
+    background-color: rgba(107, 155, 224, 0.16);
+    color: #ffffff;
+}
+
+.svcaf-btn-spotlight-secondary {
+    background-color: var(--svcaf-card-bg);
+    color: #1B365D;
+    border-color: rgba(27, 54, 93, 0.35);
+}
+
+.svcaf-btn-spotlight-secondary:hover {
+    background-color: var(--svcaf-navy-soft);
+    border-color: #1B365D;
+}
+
+[data-theme="dark"] .svcaf-btn-spotlight-secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #e6eefc;
+    border-color: rgba(230, 238, 252, 0.35);
+}
+
+[data-theme="dark"] .svcaf-btn-spotlight-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.svcaf-btn-white {
+    background-color: #ffffff;
+    color: #1B365D;
+}
+
+.svcaf-btn-white:hover {
+    background-color: #f1f5f9;
+    color: #132847;
+    transform: translateY(-1px);
+}
+
+.svcaf-btn-ghost-light {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.svcaf-btn-ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   1. Urgent Action / Spotlight Banner
+   -------------------------------------------------------------------------- */
+.svcaf-spotlight {
+    background: linear-gradient(135deg, rgba(178, 34, 52, 0.08) 0%, rgba(27, 54, 93, 0.06) 100%);
+    border: 1px solid rgba(178, 34, 52, 0.28);
+    border-left: 5px solid var(--svcaf-crimson);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--svcaf-shadow);
+}
+
+[data-theme="dark"] .svcaf-spotlight {
+    background: linear-gradient(135deg, rgba(217, 65, 82, 0.16) 0%, rgba(27, 54, 93, 0.28) 100%);
+    border-color: rgba(217, 65, 82, 0.4);
+}
+
+.svcaf-spotlight-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+}
+
+.svcaf-spotlight-body {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.svcaf-spotlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--svcaf-crimson);
+    background-color: rgba(178, 34, 52, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .svcaf-spotlight-badge {
+    color: #ff9ba6;
+    background-color: rgba(217, 65, 82, 0.24);
+}
+
+.svcaf-spotlight-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--svcaf-crimson);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.svcaf-spotlight-title {
+    margin: 0 0 6px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--primary);
+    overflow-wrap: break-word;
+}
+
+.svcaf-spotlight-summary {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-spotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Mission Hero Section
+   -------------------------------------------------------------------------- */
+.svcaf-hero {
+    background-color: var(--svcaf-card-bg);
+    border: 1px solid var(--svcaf-card-border);
+    border-top: 4px solid #1B365D;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--svcaf-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+[data-theme="dark"] .svcaf-hero {
+    border-top-color: #3b6fb6;
+}
+
+.svcaf-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.svcaf-hero-eyebrow {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1B365D;
+    background-color: var(--svcaf-navy-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+[data-theme="dark"] .svcaf-hero-eyebrow {
+    color: #a9c8f5;
+}
+
+.svcaf-hero-title {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: #1B365D;
+}
+
+[data-theme="dark"] .svcaf-hero-title {
+    color: #f0f5ff;
+}
+
+.svcaf-hero-title-divider {
+    margin: 0 8px;
+    color: var(--svcaf-crimson);
+    font-weight: 400;
+}
+
+.svcaf-hero-title-zh {
+    color: var(--svcaf-crimson);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .svcaf-hero-title-zh {
+    color: #ff8c99;
+}
+
+.svcaf-hero-summary {
+    margin: 0;
+    max-width: 72ch;
+    font-size: 1.04rem;
+    line-height: 1.65;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-hero-summary strong {
+    color: var(--primary);
+}
+
+.svcaf-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.svcaf-hero-visual {
+    width: 100%;
+}
+
+.svcaf-hero-visual .hero-carousel {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(27, 54, 93, 0.14);
+}
+
+.svcaf-hero-caption {
+    margin: 10px 0 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--svcaf-muted);
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. Impact & Trust Bar
+   -------------------------------------------------------------------------- */
+.svcaf-impact-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    background: linear-gradient(135deg, #1B365D 0%, #132847 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--svcaf-shadow);
+}
+
+[data-theme="dark"] .svcaf-impact-bar {
+    background: linear-gradient(135deg, #1a3357 0%, #11223b 100%);
+    border: 1px solid rgba(107, 155, 224, 0.25);
+}
+
+.svcaf-impact-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.svcaf-impact-stat:last-child {
+    border-right: none;
+}
+
+.svcaf-impact-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.svcaf-impact-label {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+/* --------------------------------------------------------------------------
+   Section Headers
+   -------------------------------------------------------------------------- */
+.svcaf-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.svcaf-section-title {
+    margin: 0 0 4px 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #1B365D;
+}
+
+[data-theme="dark"] .svcaf-section-title {
+    color: #f0f5ff;
+}
+
+.svcaf-section-subtitle {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-section-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--svcaf-crimson);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.svcaf-section-link:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   4. Three Mission Pillar Cards
+   -------------------------------------------------------------------------- */
+.svcaf-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.svcaf-pillar-card {
+    background-color: var(--svcaf-card-bg);
+    border: 1px solid var(--svcaf-card-border);
+    border-top: 4px solid #1B365D;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--svcaf-shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.svcaf-pillar-card:nth-child(2) {
+    border-top-color: var(--svcaf-crimson);
+}
+
+[data-theme="dark"] .svcaf-pillar-card {
+    border-top-color: #3b6fb6;
+}
+
+[data-theme="dark"] .svcaf-pillar-card:nth-child(2) {
+    border-top-color: var(--svcaf-crimson);
+}
+
+.svcaf-pillar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--svcaf-shadow-hover);
+}
+
+.svcaf-pillar-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background-color: var(--svcaf-navy-soft);
+    color: #1B365D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.svcaf-pillar-card:nth-child(2) .svcaf-pillar-icon {
+    background-color: var(--svcaf-crimson-soft);
+    color: var(--svcaf-crimson);
+}
+
+[data-theme="dark"] .svcaf-pillar-icon {
+    color: #a9c8f5;
+}
+
+[data-theme="dark"] .svcaf-pillar-card:nth-child(2) .svcaf-pillar-icon {
+    color: #ff9ba6;
+}
+
+.svcaf-pillar-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.svcaf-pillar-zh {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-pillar-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--svcaf-muted);
+    flex-grow: 1;
+}
+
+.svcaf-pillar-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1B365D;
+    text-decoration: none;
+    margin-top: 4px;
+}
+
+.svcaf-pillar-card:nth-child(2) .svcaf-pillar-cta {
+    color: var(--svcaf-crimson);
+}
+
+[data-theme="dark"] .svcaf-pillar-cta {
+    color: #9ec2f7;
+}
+
+[data-theme="dark"] .svcaf-pillar-card:nth-child(2) .svcaf-pillar-cta {
+    color: #ff9ba6;
+}
+
+.svcaf-pillar-cta:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   5. Curated Latest News & Events (2-Column Grid)
+   -------------------------------------------------------------------------- */
+.svcaf-news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.svcaf-news-card {
+    position: relative;
+    background-color: var(--svcaf-card-bg);
+    border: 1px solid var(--svcaf-card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--svcaf-shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.svcaf-news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--svcaf-shadow-hover);
+    border-color: rgba(27, 54, 93, 0.35);
+}
+
+.svcaf-news-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--svcaf-navy-soft);
+    overflow: hidden;
+}
+
+.svcaf-news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.svcaf-news-card:hover .svcaf-news-thumb img {
+    transform: scale(1.03);
+}
+
+.svcaf-news-thumb-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1B365D 0%, #274c82 100%);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.svcaf-news-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.svcaf-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--svcaf-muted);
+}
+
+.svcaf-news-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--svcaf-navy-soft);
+    color: #1B365D;
+}
+
+[data-theme="dark"] .svcaf-news-tag {
+    color: #a9c8f5;
+}
+
+.svcaf-news-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--primary);
+    overflow-wrap: break-word;
+}
+
+.svcaf-news-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.svcaf-news-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.svcaf-news-card:hover .svcaf-news-link {
+    color: var(--svcaf-crimson);
+}
+
+.svcaf-news-excerpt {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--svcaf-muted);
+    flex-grow: 1;
+    overflow-wrap: anywhere;
+}
+
+.svcaf-news-readmore {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1B365D;
+    padding-top: 4px;
+}
+
+[data-theme="dark"] .svcaf-news-readmore {
+    color: #9ec2f7;
+}
+
+.svcaf-news-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   6. Community Connection Strip
+   -------------------------------------------------------------------------- */
+.svcaf-community-strip {
+    background: linear-gradient(135deg, #1B365D 0%, #10233f 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 28px;
+    box-shadow: var(--svcaf-shadow);
+}
+
+[data-theme="dark"] .svcaf-community-strip {
+    border: 1px solid rgba(107, 155, 224, 0.25);
+}
+
+.svcaf-community-copy {
+    flex: 1 1 340px;
+    min-width: 0;
+}
+
+.svcaf-community-title {
+    margin: 0 0 8px 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.svcaf-community-desc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.svcaf-community-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & Mobile down to 390px, zero overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .svcaf-pillars-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .svcaf-impact-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px 20px;
+    }
+
+    .svcaf-impact-stat {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 8px 4px 12px;
+    }
+
+    .svcaf-impact-stat:last-child {
+        border-bottom: none;
+        padding-bottom: 4px;
+    }
+}
+
+@media (max-width: 720px) {
+    .svcaf-home {
+        gap: 24px;
+    }
+
+    .svcaf-spotlight {
+        padding: 16px 18px;
+    }
+
+    .svcaf-hero {
+        padding: 20px 18px;
+        gap: 18px;
+    }
+
+    .svcaf-hero-title {
+        font-size: 1.55rem;
+    }
+
+    .svcaf-hero-title-divider {
+        display: none;
+    }
+
+    .svcaf-hero-title-zh {
+        display: block;
+        margin-top: 4px;
+        font-size: 1.25rem;
+        white-space: normal;
+    }
+
+    .svcaf-hero-actions,
+    .svcaf-spotlight-actions,
+    .svcaf-community-actions {
+        width: 100%;
+    }
+
+    .svcaf-hero-actions .svcaf-btn,
+    .svcaf-spotlight-actions .svcaf-btn,
+    .svcaf-community-actions .svcaf-btn,
+    .svcaf-view-all-btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .svcaf-news-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .svcaf-community-strip {
+        padding: 22px 18px;
+    }
+
+    .svcaf-hero-visual .hero-carousel {
+        aspect-ratio: 16 / 9;
+    }
+}

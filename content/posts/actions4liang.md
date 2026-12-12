@@ -6,6 +6,9 @@ tags: ['advocacy', 'community-action', 'anti-discrimination']
 slug: actions4liang
 description: "参加12月12日San Jose集会，并通过请愿、投诉与留言，为梁杰财伸张正义，推动公共安全与青少年司法改革。"
 categories: ["SVCAF"]
+cover:
+  image: "/wp-content/uploads/2026/12/Liang-1.png"
+  alt: "梁杰财纪念图片"
 ---
 
 ![梁杰财纪念图片](/wp-content/uploads/2026/12/Liang-1.png)
@@ -70,8 +73,7 @@ San Jose集会微信群，请扫码加入：
 | Name of Case | Criminal proceedings related to the assault of Jacky Jie Cai Liang |
 | Index Number | Unknown |
 
-**Summary of Complaint**：
-
+{{< copybox title="Summary of Complaint / 司法投诉英文模板" >}}
 I respectfully request an independent investigation into Justice Craig Walker’s courtroom remarks and judicial conduct during the December 2, 2026 hearing involving the fatal subway assault of Jacky Jie Cai Liang.
 
 His reported remarks toward the defendant raise serious concerns about judicial impartiality, apparent favoritism, and respect for the victim and his family.
@@ -79,6 +81,7 @@ His reported remarks toward the defendant raise serious concerns about judicial 
 I urge the Commission to review the complete court transcripts and relevant records, determine whether his conduct violated the Rules Governing Judicial Conduct, and take appropriate disciplinary action if misconduct is established.
 
 Judicial impartiality, accountability, and public confidence in the justice system must be upheld.
+{{< /copybox >}}
 
 最后拉到页面底部勾选 I agree，点submit按钮提交即可。
 
@@ -90,9 +93,9 @@ Judicial impartiality, accountability, and public confidence in the justice syst
 
 纽约州长官网留言：[https://www.governor.ny.gov/content/governor-contact-form](https://www.governor.ny.gov/content/governor-contact-form)
 
-通用英文留言模板（可直接复制粘贴发送，500字符内通用）：
-
+{{< copybox title="通用英文留言模板（500字符内通用） / Sample Message to Officials" >}}
 I demand justice for Jacky Liang, who lost his life following a brutal subway attack in Brooklyn. We urge full accountability for all those responsible, a thorough hate crime investigation, stronger subway security, and meaningful juvenile justice reform to ensure serious violent crimes carry appropriate consequences regardless of age. Condolences and promises are not enough. We demand concrete action and lasting change. Justice for Jacky. Safety for all.
+{{< /copybox >}}
 
 Email标题可以用：**Justice for Jacky Liang – Demand Accountability and Juvenile Justice Reform**
 

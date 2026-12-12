@@ -1,0 +1,513 @@
+/* ==========================================================================
+   SVCAF Issue #8: Visual Article Cards, Share Bar, WeChat Modal,
+   Copybox Action Templates & CTA Shortcodes
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   1. Visual Post Card Thumbnails (16:9, zero layout shift)
+   -------------------------------------------------------------------------- */
+.post-entry .entry-cover,
+.first-entry .entry-cover {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin: 0 0 14px 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--code-bg);
+}
+
+.post-entry .entry-cover img,
+.first-entry .entry-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border-radius: inherit;
+  transition: transform 0.25s ease;
+}
+
+.post-entry:hover .entry-cover img,
+.first-entry:hover .entry-cover img {
+  transform: scale(1.03);
+}
+
+@media (min-width: 640px) {
+  .post-entry:not(.tag-entry):has(> .entry-cover),
+  .first-entry:not(.tag-entry):has(> .entry-cover) {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px;
+    row-gap: 4px;
+    align-items: start;
+  }
+
+  .post-entry:not(.tag-entry):has(> .entry-cover) > .entry-cover,
+  .first-entry:not(.tag-entry):has(> .entry-cover) > .entry-cover {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    margin: 0;
+    align-self: center;
+  }
+
+  .post-entry:not(.tag-entry):has(> .entry-cover) > .entry-header,
+  .first-entry:not(.tag-entry):has(> .entry-cover) > .entry-header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .post-entry:not(.tag-entry):has(> .entry-cover) > .entry-content,
+  .first-entry:not(.tag-entry):has(> .entry-cover) > .entry-content {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 6px 0;
+  }
+
+  .post-entry:not(.tag-entry):has(> .entry-cover) > .entry-footer,
+  .first-entry:not(.tag-entry):has(> .entry-cover) > .entry-footer {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  .post-entry:not(.tag-entry):has(> .entry-cover) .entry-header h2,
+  .first-entry:not(.tag-entry):has(> .entry-cover) .entry-header h2 {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Zero-Tracker Post Share Bar
+   -------------------------------------------------------------------------- */
+.post-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  margin: 28px 0 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+}
+
+[data-theme="dark"] .post-share-bar {
+  background: var(--entry);
+}
+
+.post-share-bar__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.01em;
+}
+
+.post-share-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--entry);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  box-shadow: none;
+}
+
+.share-btn:hover,
+.share-btn:focus-visible {
+  border-color: #1B365D;
+  background: #1B365D;
+  color: #ffffff;
+  outline: none;
+}
+
+.share-btn:active {
+  transform: scale(0.98);
+}
+
+.share-btn--wechat:hover,
+.share-btn--wechat:focus-visible {
+  border-color: #07c160;
+  background: #07c160;
+  color: #ffffff;
+}
+
+.share-btn--fb:hover,
+.share-btn--fb:focus-visible {
+  border-color: #1877f2;
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.share-btn--x:hover,
+.share-btn--x:focus-visible {
+  border-color: #111827;
+  background: #111827;
+  color: #ffffff;
+}
+
+.share-btn.is-copied,
+.share-btn.is-copied:hover {
+  border-color: #15803d;
+  background: #15803d;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   3. WeChat Share QR Modal
+   -------------------------------------------------------------------------- */
+.wechat-modal[hidden] {
+  display: none;
+}
+
+.wechat-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.wechat-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.wechat-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--entry);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.wechat-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.wechat-modal__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.wechat-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.wechat-modal__close:hover,
+.wechat-modal__close:focus-visible {
+  background: var(--code-bg);
+  outline: none;
+}
+
+.wechat-modal__hint {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.wechat-modal__hint--zh {
+  margin-bottom: 14px;
+}
+
+.wechat-modal__qr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  margin: 4px auto 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.wechat-modal__qr svg {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+
+.wechat-modal__url {
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--secondary);
+  font-size: 12px;
+  word-break: break-all;
+  text-align: left;
+}
+
+.wechat-modal__copy {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #07c160;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wechat-modal__copy:hover,
+.wechat-modal__copy:focus-visible {
+  background: #06ad56;
+  outline: none;
+}
+
+.wechat-modal__copy.is-copied {
+  background: #15803d;
+}
+
+/* --------------------------------------------------------------------------
+   4. Reusable Action Copybox Shortcode ({{< copybox >}})
+   -------------------------------------------------------------------------- */
+.copybox {
+  margin: 22px 0;
+  border: 1px solid var(--border);
+  border-left: 4px solid #1B365D;
+  border-radius: var(--radius);
+  background: var(--entry);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] .copybox {
+  border-left-color: #60a5fa;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.copybox-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  background: rgba(27, 54, 93, 0.06);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .copybox-header {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.copybox-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+.copybox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #1B365D;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.copybox-btn:hover,
+.copybox-btn:focus-visible {
+  background: #132847;
+  outline: 2px solid #B22234;
+  outline-offset: 2px;
+}
+
+.copybox-btn:active {
+  transform: scale(0.98);
+}
+
+.copybox-btn.is-copied,
+.copybox-btn.is-copied:hover {
+  background: #15803d;
+}
+
+.copybox-body {
+  padding: 16px 18px;
+}
+
+.copybox-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--content);
+  user-select: text;
+}
+
+@media (max-width: 520px) {
+  .copybox-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copybox-btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Reusable Action CTA Button Shortcode ({{< cta >}})
+   -------------------------------------------------------------------------- */
+.svcaf-cta-wrap {
+  margin: 18px 0;
+}
+
+.post-content .svcaf-cta,
+.svcaf-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.post-content .svcaf-cta--primary,
+.svcaf-cta--primary {
+  background: #B22234;
+  color: #ffffff;
+  border: 2px solid #B22234;
+}
+
+.post-content .svcaf-cta--primary:hover,
+.svcaf-cta--primary:hover,
+.svcaf-cta--primary:focus-visible {
+  background: #8f1b29;
+  border-color: #8f1b29;
+  color: #ffffff;
+  outline: none;
+}
+
+.post-content .svcaf-cta--navy,
+.svcaf-cta--navy {
+  background: #1B365D;
+  color: #ffffff;
+  border: 2px solid #1B365D;
+}
+
+.post-content .svcaf-cta--navy:hover,
+.svcaf-cta--navy:hover,
+.svcaf-cta--navy:focus-visible {
+  background: #132847;
+  border-color: #132847;
+  color: #ffffff;
+  outline: none;
+}
+
+.post-content .svcaf-cta--outline,
+.svcaf-cta--outline {
+  background: transparent;
+  color: #1B365D;
+  border: 2px solid #1B365D;
+}
+
+[data-theme="dark"] .post-content .svcaf-cta--outline,
+[data-theme="dark"] .svcaf-cta--outline {
+  color: #93c5fd;
+  border-color: #93c5fd;
+}
+
+.post-content .svcaf-cta--outline:hover,
+.svcaf-cta--outline:hover,
+.svcaf-cta--outline:focus-visible {
+  background: #1B365D;
+  color: #ffffff;
+  outline: none;
+}
+
+.svcaf-cta:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 520px) {
+  .post-content .svcaf-cta,
+  .svcaf-cta {
+    width: 100%;
+  }
+}

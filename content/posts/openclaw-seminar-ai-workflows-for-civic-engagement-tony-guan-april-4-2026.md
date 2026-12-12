@@ -5,6 +5,9 @@ tags: ["ai-technology", "civic-education", "svcaf-news"]
 slug: openclaw-seminar-ai-workflows-for-civic-engagement-tony-guan-april-4-2026
 description: "OpenClaw seminar on AI workflows for civic engagement, presented by Tony Guan on April 4, 2026."
 categories: ["SVCAF"]
+cover:
+  image: "/wp-content/uploads/2026/03/svcaf-openclaw-seminar-tony-guan-april2026.png"
+  alt: "OpenClaw Seminar: AI Workflows for Civic Engagement — Tony Guan"
 ---
 
 ![](/wp-content/uploads/2026/03/svcaf-openclaw-seminar-tony-guan-april2026.png)

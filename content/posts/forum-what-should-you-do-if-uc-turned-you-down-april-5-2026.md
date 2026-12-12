@@ -5,6 +5,9 @@ tags: ['education-policy', 'civic-education', 'advocacy']
 slug: forum-what-should-you-do-if-uc-turned-you-down-april-5-2026
 description: "Join SVCAF and SARD for a free Zoom forum on April 5, 2026 with Professor Richard Sander (UCLA Law) — learn your options if UC turned you down."
 categories: ["SVCAF"]
+cover:
+  image: "/wp-content/uploads/2026/03/svcaf-uc-seminar-april2026.png"
+  alt: "Forum: What Should You Do If UC Turned You Down? — April 5, 2026"
 ---
 
 ![](/wp-content/uploads/2026/03/svcaf-uc-seminar-april2026.png)

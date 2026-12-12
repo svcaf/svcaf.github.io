@@ -1,0 +1,438 @@
+/* ==========================================================================
+   SVCAF Brand Design System & Institutional 501(c)(3) Footer (Issue #7)
+   Light & Dark mode aware (WCAG AA >= 4.5:1), mobile-first (390px+),
+   >= 44px touch targets, zero horizontal overflow.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SVCAF Brand Tokens (Light & Dark Mode)
+   -------------------------------------------------------------------------- */
+:root {
+    --svcaf-navy: #1B365D;
+    --svcaf-navy-deep: #132847;
+    --svcaf-navy-soft: rgba(27, 54, 93, 0.07);
+    --svcaf-crimson: #B22234;
+    --svcaf-crimson-hover: #961B2A;
+    --svcaf-crimson-soft: rgba(178, 34, 52, 0.08);
+    --svcaf-link: #1B365D;
+    --svcaf-link-hover: #B22234;
+    --svcaf-focus: #1B365D;
+    --svcaf-heading-accent: #B22234;
+    --svcaf-footer-bg: #f4f6f9;
+    --svcaf-footer-border: #d8e0ea;
+    --svcaf-footer-accent: #1B365D;
+    --svcaf-footer-heading: #1B365D;
+    --svcaf-footer-text: #2c3440;
+    --svcaf-footer-muted: #4b5563;
+    --svcaf-footer-badge-bg: #1B365D;
+    --svcaf-footer-badge-fg: #ffffff;
+    --svcaf-footer-icon-bg: #ffffff;
+    --svcaf-footer-icon-border: #cbd5e1;
+    --svcaf-footer-icon-fg: #1B365D;
+}
+
+[data-theme="dark"] {
+    --svcaf-navy: #7cb3f5;
+    --svcaf-navy-deep: #15253d;
+    --svcaf-navy-soft: rgba(124, 179, 245, 0.16);
+    --svcaf-crimson: #f27482;
+    --svcaf-crimson-hover: #e05a69;
+    --svcaf-crimson-soft: rgba(242, 116, 130, 0.16);
+    --svcaf-link: #7cb3f5;
+    --svcaf-link-hover: #f27482;
+    --svcaf-focus: #7cb3f5;
+    --svcaf-heading-accent: #f27482;
+    --svcaf-footer-bg: #17191d;
+    --svcaf-footer-border: #2f333c;
+    --svcaf-footer-accent: #7cb3f5;
+    --svcaf-footer-heading: #7cb3f5;
+    --svcaf-footer-text: #d6dae2;
+    --svcaf-footer-muted: #a3acb9;
+    --svcaf-footer-badge-bg: #7cb3f5;
+    --svcaf-footer-badge-fg: #0f172a;
+    --svcaf-footer-icon-bg: #23262d;
+    --svcaf-footer-icon-border: #3c414d;
+    --svcaf-footer-icon-fg: #d6dae2;
+}
+
+/* --------------------------------------------------------------------------
+   2. Institutional Brand Polish: Focus Rings, Prose Links & Heading Accents
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--svcaf-navy);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] input:focus-visible,
+[data-theme="dark"] select:focus-visible,
+[data-theme="dark"] textarea:focus-visible,
+[data-theme="dark"] summary:focus-visible,
+[data-theme="dark"] [tabindex]:focus-visible {
+    outline-color: var(--svcaf-focus);
+}
+
+/* Refined prose link accents without overriding styled buttons/cards */
+.post-content :where(p, li, blockquote, td) a:not([class]) {
+    color: var(--svcaf-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(27, 54, 93, 0.35);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    box-shadow: none;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+[data-theme="dark"] .post-content :where(p, li, blockquote, td) a:not([class]) {
+    text-decoration-color: rgba(124, 179, 245, 0.45);
+}
+
+.post-content :where(p, li, blockquote, td) a:not([class]):hover,
+.post-content :where(p, li, blockquote, td) a:not([class]):focus-visible {
+    color: var(--svcaf-link-hover);
+    text-decoration-color: var(--svcaf-link-hover);
+}
+
+/* Subtle institutional heading accents on articles and section pages */
+.post-single .post-title,
+.page-header h1 {
+    color: var(--primary);
+    letter-spacing: -0.015em;
+}
+
+.post-single .post-header::after,
+.page-header::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 0.75rem;
+    border-radius: 2px;
+    background: var(--svcaf-heading-accent);
+}
+
+.post-content > h2 {
+    color: var(--svcaf-link);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--svcaf-footer-border);
+}
+
+/* Header navigation subtle active & hover institutional accent (preserves Donate pill) */
+.header {
+    border-bottom: 1px solid var(--svcaf-footer-border);
+}
+
+#menu a:not([href$="/donate/"]):hover {
+    color: var(--svcaf-link);
+}
+
+#menu a:not([href$="/donate/"]) .active {
+    border-bottom-color: var(--svcaf-heading-accent);
+    color: var(--svcaf-link);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hide Redundant Standalone .footer-social Block from extend_footer.html
+      (Scripts in extend_footer.html remain untouched and active.)
+   -------------------------------------------------------------------------- */
+body > .footer-social {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Institutional 3-Column 501(c)(3) Footer
+   -------------------------------------------------------------------------- */
+.footer.svcaf-footer {
+    max-width: 100%;
+    width: 100%;
+    margin: 3rem 0 0;
+    padding: 0;
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--svcaf-footer-text);
+    background: var(--svcaf-footer-bg);
+    border-top: 3px solid var(--svcaf-footer-accent);
+    box-sizing: border-box;
+}
+
+.footer.svcaf-footer *,
+.footer.svcaf-footer *::before,
+.footer.svcaf-footer *::after {
+    box-sizing: border-box;
+}
+
+/* Override PaperMod default .footer span & link rules to prevent mobile overflow */
+.footer.svcaf-footer span {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+}
+
+.footer.svcaf-footer span:last-child {
+    white-space: normal;
+}
+
+.footer.svcaf-footer a {
+    border-bottom: none;
+    text-decoration: none;
+}
+
+.svcaf-footer-inner {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    margin: 0 auto;
+    padding: 2.5rem var(--gap) 1.5rem;
+}
+
+.svcaf-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem 2.25rem;
+    align-items: start;
+}
+
+.svcaf-footer-col {
+    min-width: 0;
+}
+
+/* Column 1: Organization & 501(c)(3) Trust */
+.svcaf-footer-brand-link {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    color: var(--svcaf-footer-heading);
+    margin-bottom: 0.65rem;
+}
+
+.svcaf-footer-brand-link:hover .svcaf-footer-org-name {
+    color: var(--svcaf-link-hover);
+}
+
+.svcaf-footer-org-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--svcaf-footer-heading);
+    transition: color 0.15s ease;
+}
+
+.svcaf-footer-org-zh {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--svcaf-footer-muted);
+}
+
+.svcaf-footer-mission {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--svcaf-footer-muted);
+}
+
+.svcaf-footer-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    margin: 0 0 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--svcaf-footer-text);
+}
+
+.svcaf-footer-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--svcaf-footer-badge-bg);
+    color: var(--svcaf-footer-badge-fg);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.svcaf-footer-address {
+    margin: 0;
+    font-style: normal;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--svcaf-footer-muted);
+}
+
+/* Column headings */
+.svcaf-footer-heading {
+    margin: 0 0 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--svcaf-footer-heading);
+}
+
+/* Column 2: Explore & Governance Quick Links */
+.svcaf-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.1rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.svcaf-footer-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.svcaf-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--svcaf-footer-text);
+    transition: color 0.15s ease;
+}
+
+.svcaf-footer-links a:hover,
+.svcaf-footer-links a:focus-visible {
+    color: var(--svcaf-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Column 3: Connect & Accessible Social Links */
+.svcaf-footer-connect-note {
+    margin: 0 0 0.9rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--svcaf-footer-muted);
+}
+
+.svcaf-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    list-style: none;
+    margin: 0 0 0.9rem;
+    padding: 0;
+}
+
+.svcaf-footer-social li {
+    margin: 0;
+    padding: 0;
+}
+
+.svcaf-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    border: 1px solid var(--svcaf-footer-icon-border);
+    background: var(--svcaf-footer-icon-bg);
+    color: var(--svcaf-footer-icon-fg);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.svcaf-footer-social a:hover,
+.svcaf-footer-social a:focus-visible {
+    background: var(--svcaf-footer-badge-bg);
+    border-color: var(--svcaf-footer-badge-bg);
+    color: var(--svcaf-footer-badge-fg);
+    transform: translateY(-1px);
+}
+
+.svcaf-footer-social svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.svcaf-footer-contact-cta {
+    margin: 0;
+}
+
+.svcaf-footer-contact-cta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--svcaf-link);
+    transition: color 0.15s ease;
+}
+
+.svcaf-footer-contact-cta a:hover,
+.svcaf-footer-contact-cta a:focus-visible {
+    color: var(--svcaf-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Bottom Copyright Bar */
+.svcaf-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--svcaf-footer-border);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--svcaf-footer-muted);
+}
+
+/* Responsive Stacking (Mobile 390px+ — single column, zero overflow) */
+@media (max-width: 820px) {
+    .svcaf-footer-inner {
+        padding: 2rem var(--gap) 1.5rem;
+    }
+
+    .svcaf-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .svcaf-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .svcaf-footer-inner {
+        padding: 1.75rem 16px 1.35rem;
+    }
+
+    .svcaf-footer-links {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .svcaf-footer-links a {
+        width: 100%;
+    }
+}
+
+@media print {
+    .footer.svcaf-footer {
+        display: none !important;
+    }
+}

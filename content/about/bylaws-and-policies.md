@@ -8,6 +8,8 @@ type: page
 weight: 30
 hideMeta: true
 ShowToc: false
+aliases:
+  - "/pages/bylaw/"
 ---
 
 <div class="about-trust-banner" role="note" aria-label="501(c)(3) Nonprofit Identity">

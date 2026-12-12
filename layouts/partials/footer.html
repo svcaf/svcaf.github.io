@@ -1,0 +1,219 @@
+{{- if not (.Param "hideFooter") }}
+<footer class="footer svcaf-footer" role="contentinfo">
+    <div class="svcaf-footer-inner">
+        <div class="svcaf-footer-grid">
+            {{- /* Column 1: Organization & 501(c)(3) Trust */ -}}
+            <div class="svcaf-footer-col svcaf-footer-brand">
+                <a class="svcaf-footer-brand-link" href="{{ "/" | relURL }}">
+                    <span class="svcaf-footer-org-name">SVCAF — Silicon Valley Chinese Association Foundation</span>
+                    <span class="svcaf-footer-org-zh" lang="zh-Hans">硅谷华人协会基金会</span>
+                </a>
+                <p class="svcaf-footer-mission">
+                    Empowering Chinese Americans through civic education, community engagement, and public affairs leadership since 2015.
+                </p>
+                <p class="svcaf-footer-status">
+                    <span class="svcaf-footer-badge">501(c)(3)</span>
+                    <span class="svcaf-footer-ein">501(c)(3) Tax-Exempt Nonprofit · EIN: 47-3798752</span>
+                </p>
+                <address class="svcaf-footer-address">
+                    1631 N 1st St, Ste 100, San Jose, CA 95112
+                </address>
+            </div>
+
+            {{- /* Column 2: Explore & Governance */ -}}
+            <nav class="svcaf-footer-col svcaf-footer-nav" aria-label="Footer navigation">
+                <h2 class="svcaf-footer-heading">Explore &amp; Governance</h2>
+                <ul class="svcaf-footer-links">
+                    <li><a href="{{ "/programs/" | relURL }}">Programs</a></li>
+                    <li><a href="{{ "/projects/public-safety/" | relURL }}">Public Safety</a></li>
+                    <li><a href="{{ "/posts/" | relURL }}">News &amp; Articles</a></li>
+                    <li><a href="{{ "/donate/" | relURL }}">Donate</a></li>
+                    <li><a href="{{ "/get-involved/" | relURL }}">Get Involved</a></li>
+                    <li><a href="{{ "/gallery/" | relURL }}">Photo Gallery</a></li>
+                    <li><a href="{{ "/about/" | relURL }}">About SVCAF</a></li>
+                    <li><a href="{{ "/about/bylaws-and-policies/" | relURL }}">Bylaws &amp; Policies</a></li>
+                    <li><a href="{{ "/about/privacy/" | relURL }}">Privacy Policy</a></li>
+                    <li><a href="{{ "/search/" | relURL }}">Search</a></li>
+                </ul>
+            </nav>
+
+            {{- /* Column 3: Connect */ -}}
+            <div class="svcaf-footer-col svcaf-footer-connect">
+                <h2 class="svcaf-footer-heading">Connect</h2>
+                <p class="svcaf-footer-connect-note">
+                    Join our community channels or subscribe via RSS for seminars, civic alerts, and event recaps.
+                </p>
+                <ul class="svcaf-footer-social" aria-label="SVCAF social media and feed links">
+                    <li>
+                        <a href="https://discord.gg/9eNxw3HYYJ" target="_blank" rel="noopener noreferrer me" aria-label="Join SVCAF on Discord" title="Discord">
+                            {{- partial "svg.html" (dict "name" "discord") }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/svcaf_official" target="_blank" rel="noopener noreferrer me" aria-label="Follow SVCAF on X (Twitter)" title="X (Twitter)">
+                            {{- partial "svg.html" (dict "name" "x") }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@svca6924" target="_blank" rel="noopener noreferrer me" aria-label="Watch SVCAF on YouTube" title="YouTube">
+                            {{- partial "svg.html" (dict "name" "youtube") }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/svcafoundation" target="_blank" rel="noopener noreferrer me" aria-label="Follow SVCAF on Facebook" title="Facebook">
+                            {{- partial "svg.html" (dict "name" "facebook") }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:info@svcaf.org" rel="me" aria-label="Email SVCAF at info@svcaf.org" title="Email">
+                            {{- partial "svg.html" (dict "name" "email") }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ "/index.xml" | relURL }}" aria-label="Subscribe to SVCAF RSS Feed" title="RSS Feed">
+                            {{- partial "svg.html" (dict "name" "rss") }}
+                        </a>
+                    </li>
+                </ul>
+                <p class="svcaf-footer-contact-cta">
+                    <a href="{{ "/contact/" | relURL }}">Contact SVCAF →</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="svcaf-footer-bottom">
+            <span>&copy; {{ now.Year }} Silicon Valley Chinese Association Foundation (SVCAF)</span>
+            <span class="svcaf-footer-bottom-note">Tax-deductible 501(c)(3) nonprofit · San Jose, California</span>
+        </div>
+    </div>
+</footer>
+{{- end }}
+
+{{- if (not site.Params.disableScrollToTop) }}
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+{{- end }}
+
+{{- partial "extend_footer.html" . }}
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        // Set the scroll position
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            var target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!target) return;
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+
+{{- if (not site.Params.disableScrollToTop) }}
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+{{- end }}
+
+{{- if (not site.Params.disableThemeToggle) }}
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+{{- end }}
+
+{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons")) }}
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+
+        function copyingDone() {
+            copybutton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
+            setTimeout(() => {
+                copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            // td containing LineNos
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            // table containing LineNos and code
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            // code blocks not having highlight as parent class
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+{{- end }}

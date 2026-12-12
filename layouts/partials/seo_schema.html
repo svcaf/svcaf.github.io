@@ -1,0 +1,103 @@
+{{- /*
+  Schema.org JSON-LD Structured Data (Issue #17)
+  - Homepage: NGO (501(c)(3) Nonprofit) with taxID, San Jose address, bilingual names & sameAs links.
+  - Article pages (posts & projects): NewsArticle / Article with publisher NGO reference.
+  Always encoded via Hugo's jsonify + safeJS for guaranteed valid JSON regardless of quotes or CJK text.
+*/ -}}
+{{- if .IsHome -}}
+  {{- $sameAs := slice -}}
+  {{- range site.Params.socialIcons -}}
+    {{- $u := trim (.url | default "") " " -}}
+    {{- if or (strings.HasPrefix $u "https://") (strings.HasPrefix $u "http://") -}}
+      {{- $sameAs = $sameAs | append $u -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $address := dict
+    "@type" "PostalAddress"
+    "streetAddress" "1631 N 1st St, Ste 100"
+    "addressLocality" "San Jose"
+    "addressRegion" "CA"
+    "postalCode" "95112"
+    "addressCountry" "US"
+  -}}
+  {{- $ngo := dict
+    "@context" "https://schema.org"
+    "@type" "NGO"
+    "name" "Silicon Valley Chinese Association Foundation"
+    "alternateName" (slice "SVCAF" "硅谷华人协会基金会")
+    "url" site.Home.Permalink
+    "logo" ("/images/logo.jpg" | absURL)
+    "description" (site.Params.description | plainify | htmlUnescape)
+    "foundingDate" "2015-04"
+    "taxID" "47-3798752"
+    "nonprofitStatus" "https://schema.org/Nonprofit501c3"
+    "email" "info@svcaf.org"
+    "address" $address
+    "sameAs" $sameAs
+  -}}
+<script type="application/ld+json">{{ $ngo | jsonify | safeJS }}</script>
+{{- else if and .IsPage (or (eq .Section "posts") (eq .Section "projects")) -}}
+  {{- $isoFmt := "2006-01-02T15:04:05Z07:00" -}}
+  {{- $pubDate := cond (not .PublishDate.IsZero) .PublishDate .Date -}}
+  {{- $modDate := cond (not .Lastmod.IsZero) .Lastmod $pubDate -}}
+  {{- $headline := trim (.Title | plainify | htmlUnescape | replaceRE `\s+` " ") " " -}}
+  {{- $rawDesc := or .Description .Summary site.Params.description | plainify | htmlUnescape -}}
+  {{- $desc := trim ($rawDesc | replaceRE `\s+` " ") " " -}}
+
+  {{- $defaultImg := "/images/og-default.png" -}}
+  {{- with site.Params.images -}}
+    {{- $defaultImg = index . 0 -}}
+  {{- end -}}
+  {{- $resolvedImg := partial "get_post_image.html" . -}}
+  {{- if and (eq $resolvedImg "") .Params.images -}}
+    {{- $resolvedImg = index .Params.images 0 -}}
+  {{- end -}}
+  {{- $imgAbs := (cond (ne $resolvedImg "") $resolvedImg $defaultImg) | absURL -}}
+
+  {{- $rawAuthor := .Params.author | default site.Params.author | default "SVCAF" -}}
+  {{- $authorObj := dict "@type" "Organization" "name" "SVCAF" -}}
+  {{- if reflect.IsSlice $rawAuthor -}}
+    {{- $authors := slice -}}
+    {{- range $rawAuthor -}}
+      {{- $aName := trim (. | plainify) " " -}}
+      {{- if $aName -}}
+        {{- $aType := cond (eq $aName "SVCAF") "Organization" "Person" -}}
+        {{- $authors = $authors | append (dict "@type" $aType "name" $aName) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $authors) 0 -}}
+      {{- $authorObj = $authors -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $aName := trim ($rawAuthor | plainify) " " -}}
+    {{- if $aName -}}
+      {{- $aType := cond (eq $aName "SVCAF") "Organization" "Person" -}}
+      {{- $authorObj = dict "@type" $aType "name" $aName -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $publisher := dict
+    "@type" "NGO"
+    "name" "Silicon Valley Chinese Association Foundation"
+    "alternateName" "SVCAF"
+    "url" site.Home.Permalink
+    "logo" (dict
+      "@type" "ImageObject"
+      "url" ("/images/logo.jpg" | absURL)
+    )
+  -}}
+  {{- $articleType := cond (eq .Section "posts") "NewsArticle" "Article" -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" $articleType
+    "headline" $headline
+    "datePublished" ($pubDate.Format $isoFmt)
+    "dateModified" ($modDate.Format $isoFmt)
+    "author" $authorObj
+    "publisher" $publisher
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "description" $desc
+    "image" $imgAbs
+  -}}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+{{- end -}}

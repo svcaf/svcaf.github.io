@@ -7,6 +7,7 @@ type: page
 hideMeta: true
 aliases:
   - "/about-us/"
+  - "/pages/officers/"
 ---
 
 <div class="about-trust-banner" role="note" aria-label="501(c)(3) Tax-Exempt Verification">

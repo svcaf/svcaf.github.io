@@ -290,7 +290,7 @@
     justify-content: center;
     padding: 0.22rem 0.52rem;
     border-radius: 4px;
-    background: var(--svcaf-navy, #1B365D);
+    background: var(--svcaf-navy, #1E3A5F);
     color: #ffffff;
     font-size: 0.75rem;
     font-weight: 700;
@@ -301,7 +301,7 @@
 }
 
 [data-theme="dark"] .pdf-badge {
-    background: var(--svcaf-navy-btn, #2B5B84);
+    background: var(--svcaf-navy-btn, #254E7A);
     color: #ffffff;
 }
 
@@ -332,12 +332,12 @@
 }
 
 .pdf-size-large {
-    color: #b45309;
+    color: var(--svcaf-teal-text, #0F5E58);
     font-weight: 600;
 }
 
 [data-theme="dark"] .pdf-size-large {
-    color: #fbbf24;
+    color: var(--svcaf-teal-text, #5EEAD4);
 }
 
 /* ── Mobile Typography Adjustments ── */

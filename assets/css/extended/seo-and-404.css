@@ -1,6 +1,6 @@
 /* ==========================================================================
    SVCAF Custom Bilingual 404 Recovery Page Styles (Issues #17, #35)
-   Matches Option B — Heritage Navy (#1B365D) + Warm Gold (#B45309) with full
+   Matches Option A — Civic Navy (#1E3A5F) + Deep Teal (#0F766E) with full
    Light & Dark mode support and zero horizontal overflow on mobile (390px).
    ========================================================================== */
 
@@ -26,11 +26,11 @@ main.main:has(.svcaf-404) {
 .svcaf-404-hero {
     background: var(--svcaf-card-bg, var(--entry));
     border: 1px solid var(--svcaf-card-border, var(--border));
-    border-top: 4px solid var(--svcaf-gold, #B45309);
+    border-top: 4px solid var(--svcaf-teal, #0F766E);
     border-radius: 14px;
     padding: 36px 28px;
     text-align: center;
-    box-shadow: var(--svcaf-shadow, 0 4px 20px rgba(27, 54, 93, 0.06));
+    box-shadow: var(--svcaf-shadow, 0 4px 20px rgba(30, 58, 95, 0.06));
 }
 
 .svcaf-404-badge {
@@ -97,24 +97,24 @@ main.main:has(.svcaf-404) {
 }
 
 .svcaf-404-cta-primary {
-    background-color: var(--svcaf-navy, #1B365D);
+    background-color: var(--svcaf-navy, #1E3A5F);
     color: #ffffff;
 }
 
 .svcaf-404-cta-primary:hover {
-    background-color: var(--svcaf-navy-hover, #132847);
+    background-color: var(--svcaf-navy-hover, #152C4A);
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(27, 54, 93, 0.28);
+    box-shadow: 0 6px 16px rgba(30, 58, 95, 0.28);
 }
 
 [data-theme="dark"] .svcaf-404-cta-primary {
-    background-color: var(--svcaf-navy-btn, #2B5B84);
+    background-color: var(--svcaf-navy-btn, #254E7A);
     color: #ffffff;
 }
 
 [data-theme="dark"] .svcaf-404-cta-primary:hover {
-    background-color: var(--svcaf-navy-btn-hover, #3B6EA5);
+    background-color: var(--svcaf-navy-btn-hover, #1E4066);
     color: #ffffff;
 }
 
@@ -178,7 +178,7 @@ main.main:has(.svcaf-404) {
 }
 
 .svcaf-404-card-accent {
-    border-left: 4px solid var(--svcaf-gold, #B45309);
+    border-left: 4px solid var(--svcaf-teal, #0F766E);
 }
 
 .svcaf-404-card-kicker {
@@ -186,7 +186,7 @@ main.main:has(.svcaf-404) {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--svcaf-gold-text, #92400E);
+    color: var(--svcaf-teal-text, #0F5E58);
 }
 
 .svcaf-404-card-title {
@@ -223,7 +223,7 @@ main.main:has(.svcaf-404) {
 }
 
 [data-theme="dark"] .svcaf-404-card-kicker {
-    color: var(--svcaf-gold-text, #FCD34D);
+    color: var(--svcaf-teal-text, #5EEAD4);
 }
 
 @media (max-width: 860px) {

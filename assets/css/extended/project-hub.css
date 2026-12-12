@@ -4,25 +4,27 @@
    ========================================================================== */
 
 :root {
-  --ps-accent: var(--svcaf-navy, #1B365D);
-  --ps-accent-hover: var(--svcaf-navy-hover, #132847);
-  --ps-accent-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.08));
-  --ps-accent-border: rgba(27, 54, 93, 0.28);
-  --ps-warm: var(--svcaf-gold, #B45309);
-  --ps-warm-soft: var(--svcaf-gold-soft, rgba(180, 83, 9, 0.10));
-  --ps-warm-border: var(--svcaf-gold-border, rgba(180, 83, 9, 0.28));
+  --ps-accent: var(--svcaf-navy, #1E3A5F);
+  --ps-accent-hover: var(--svcaf-navy-hover, #152C4A);
+  --ps-accent-soft: var(--svcaf-navy-soft, rgba(30, 58, 95, 0.08));
+  --ps-accent-border: rgba(30, 58, 95, 0.26);
+  --ps-teal: var(--svcaf-teal, #0F766E);
+  --ps-teal-text: var(--svcaf-teal-text, #0F5E58);
+  --ps-teal-tint: var(--svcaf-teal-tint, #E6F4F1);
+  --ps-teal-border: var(--svcaf-teal-border, rgba(15, 118, 110, 0.26));
   --ps-success: #15803d;
-  --ps-surface-alt: var(--svcaf-surface-cool, #F1F5F9);
+  --ps-surface-alt: var(--svcaf-surface-cool, #F4F7FA);
 }
 
 :root[data-theme="dark"] {
-  --ps-accent: var(--svcaf-navy, #60a5fa);
-  --ps-accent-hover: var(--svcaf-navy-hover, #93c5fd);
-  --ps-accent-soft: var(--svcaf-navy-soft, rgba(96, 165, 250, 0.14));
-  --ps-accent-border: rgba(96, 165, 250, 0.35);
-  --ps-warm: var(--svcaf-gold-text, #FCD34D);
-  --ps-warm-soft: var(--svcaf-gold-soft, rgba(245, 158, 11, 0.16));
-  --ps-warm-border: var(--svcaf-gold-border, rgba(245, 158, 11, 0.36));
+  --ps-accent: var(--svcaf-navy, #7DD3FC);
+  --ps-accent-hover: var(--svcaf-navy-hover, #BAE6FD);
+  --ps-accent-soft: var(--svcaf-navy-soft, rgba(125, 211, 252, 0.14));
+  --ps-accent-border: rgba(125, 211, 252, 0.34);
+  --ps-teal: var(--svcaf-teal, #2DD4BF);
+  --ps-teal-text: var(--svcaf-teal-text, #5EEAD4);
+  --ps-teal-tint: var(--svcaf-teal-soft, rgba(45, 212, 191, 0.15));
+  --ps-teal-border: var(--svcaf-teal-border, rgba(45, 212, 191, 0.34));
   --ps-success: #4ade80;
   --ps-surface-alt: #26272b;
 }
@@ -40,6 +42,7 @@
 .ps-hero {
   background: var(--entry);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--ps-accent);
   border-radius: calc(var(--radius) + 4px);
   padding: 20px 18px;
   margin-bottom: 24px;
@@ -67,7 +70,7 @@
   font-size: clamp(1.55rem, 4.5vw, 2.25rem);
   line-height: 1.28;
   margin: 0 0 10px;
-  color: var(--primary);
+  color: var(--svcaf-heading-color, var(--primary));
 }
 
 .ps-hero-subtitle {
@@ -152,16 +155,16 @@
 }
 
 .ps-jump-btn--accent {
-  background: var(--ps-warm-soft);
-  border-color: var(--ps-warm-border);
-  color: var(--ps-warm);
+  background: var(--ps-teal-tint);
+  border-color: var(--ps-teal-border);
+  color: var(--ps-teal-text);
 }
 
 .ps-jump-btn--accent:hover,
 .ps-jump-btn--accent:focus-visible {
-  border-color: var(--ps-warm);
-  background: var(--ps-warm-soft);
-  color: var(--ps-warm);
+  border-color: var(--ps-teal);
+  background: var(--ps-teal);
+  color: var(--svcaf-teal-btn-text, #ffffff);
 }
 
 .ps-jump-btn--ghost {

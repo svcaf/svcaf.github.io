@@ -100,6 +100,7 @@ DEEP_DIVES = [
         [
             "https://www.nysenate.gov/legislation/laws/EXC/631",
             "https://treasurer.sf.gov/economicjustice/reports/better-everyone-repairing-harm-crime-survivors-and-young-people",
+            "https://www.cbsnews.com/news/jacky-liang-family-arrives-us-subway-attack-rallies/",
         ],
     ),
     (

@@ -1,0 +1,419 @@
+/* ==========================================================================
+   SVCAF About & 501(c)(3) Transparency Hub Styles (Issue #13)
+   Light & dark mode aware, mobile-first (390px+), >=44px tap targets
+   ========================================================================== */
+
+:root {
+    --about-navy: var(--svcaf-navy, #1B365D);
+    --about-navy-soft: var(--svcaf-navy-soft, rgba(27, 54, 93, 0.07));
+    --about-navy-border: rgba(27, 54, 93, 0.22);
+    --about-crimson: var(--svcaf-crimson, #B22234);
+    --about-crimson-soft: var(--svcaf-crimson-soft, rgba(178, 34, 52, 0.08));
+    --about-card-bg: var(--svcaf-card-bg, var(--entry));
+    --about-card-border: var(--svcaf-card-border, var(--border));
+    --about-muted: var(--svcaf-muted, var(--secondary));
+    --about-shadow: var(--svcaf-shadow, 0 4px 16px rgba(27, 54, 93, 0.06));
+}
+
+[data-theme="dark"] {
+    --about-navy: #60a5fa;
+    --about-navy-soft: rgba(96, 165, 250, 0.14);
+    --about-navy-border: rgba(96, 165, 250, 0.32);
+    --about-crimson: #f87171;
+    --about-crimson-soft: rgba(248, 113, 113, 0.14);
+    --about-card-bg: var(--entry);
+    --about-card-border: #3a3d45;
+    --about-muted: #b0b7c3;
+    --about-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* ── 501(c)(3) Trust Banner ── */
+.about-trust-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.9rem 1.1rem;
+    margin: 0 0 1.5rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-navy-border);
+    border-inline-start: 4px solid var(--about-navy);
+    background: var(--about-navy-soft);
+    color: var(--primary);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.about-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--about-navy);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .about-trust-pill {
+    color: #0f172a;
+}
+
+.about-trust-text {
+    font-weight: 500;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+/* ── Quick Navigation Bar (>=44px tap targets) ── */
+.about-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0 0 1.75rem;
+}
+
+.post-content .about-quick-link,
+.about-quick-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.post-content .about-quick-link:hover,
+.post-content .about-quick-link:focus-visible,
+.about-quick-link:hover,
+.about-quick-link:focus-visible {
+    border-color: var(--about-navy);
+    background: var(--about-navy-soft);
+    color: var(--about-navy);
+    box-shadow: none;
+}
+
+/* ── Bilingual Overview Split Cards ── */
+.about-bilingual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.75rem;
+}
+
+.about-lang-card {
+    padding: 1.15rem 1.25rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    box-shadow: var(--about-shadow);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.about-lang-card p:last-child,
+.about-lang-card ol:last-child {
+    margin-bottom: 0;
+}
+
+.about-lang-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--about-navy);
+    background: var(--about-navy-soft);
+    border: 1px solid var(--about-navy-border);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    margin: 0 0 0.7rem;
+}
+
+/* ── 10+ Year Impact Timeline (2015–2026) ── */
+.about-timeline {
+    list-style: none;
+    margin: 1.25rem 0 2rem;
+    padding: 0 0 0 1.4rem;
+    position: relative;
+    border-inline-start: 2px solid var(--about-navy-border);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.post-content .about-timeline {
+    padding-inline-start: 1.4rem;
+    max-width: 100%;
+}
+
+.about-timeline-item {
+    position: relative;
+    padding: 0.95rem 1.15rem;
+    margin: 0 0 0.9rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    box-shadow: var(--about-shadow);
+    box-sizing: border-box;
+}
+
+.about-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.about-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -1.82rem;
+    top: 1.2rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--about-crimson);
+    border: 2px solid var(--theme);
+    box-shadow: 0 0 0 2px var(--about-navy-border);
+}
+
+.about-timeline-year {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--about-crimson);
+    background: var(--about-crimson-soft);
+    border-radius: 6px;
+    padding: 0.18rem 0.55rem;
+    margin-bottom: 0.45rem;
+}
+
+.about-timeline-body {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--content);
+    overflow-wrap: break-word;
+}
+
+/* ── Officers & Board Responsive Cards ── */
+.about-officers-grid,
+.about-board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0 1.75rem;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.about-person-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    box-shadow: var(--about-shadow);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.about-person-card--officer {
+    border-top: 3px solid var(--about-navy);
+}
+
+.about-person-role {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--about-navy);
+    line-height: 1.3;
+}
+
+.about-person-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.about-person-note {
+    font-size: 0.85rem;
+    color: var(--about-muted);
+    line-height: 1.45;
+}
+
+/* ── Governance & Transparency Metadata Grid ── */
+.about-transparency-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0 1.75rem;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.about-fact-card {
+    padding: 0.95rem 1.1rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    box-shadow: var(--about-shadow);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.about-fact-card--wide {
+    grid-column: 1 / -1;
+}
+
+.about-fact-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--about-muted);
+    margin-bottom: 0.25rem;
+}
+
+.about-fact-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* ── External Verification / Report Action Cards ── */
+.about-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0 1.5rem;
+    max-width: 100%;
+}
+
+.post-content .about-resource-card,
+.about-resource-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 1rem 1.1rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    background: var(--about-card-bg);
+    color: var(--primary);
+    text-decoration: none;
+    box-shadow: var(--about-shadow);
+    box-sizing: border-box;
+    min-width: 0;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.post-content .about-resource-card:hover,
+.post-content .about-resource-card:focus-visible,
+.about-resource-card:hover,
+.about-resource-card:focus-visible {
+    border-color: var(--about-navy);
+    background: var(--about-navy-soft);
+    box-shadow: var(--about-shadow);
+    transform: translateY(-1px);
+}
+
+.about-resource-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--about-navy);
+    line-height: 1.35;
+}
+
+.about-resource-desc {
+    font-size: 0.88rem;
+    color: var(--about-muted);
+    line-height: 1.5;
+}
+
+/* ── Callout / Notice Box ── */
+.about-callout {
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0 1.75rem;
+    border-radius: calc(var(--radius) + 2px);
+    border: 1px solid var(--about-card-border);
+    border-inline-start: 4px solid var(--about-navy);
+    background: var(--code-bg);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--content);
+    box-sizing: border-box;
+}
+
+[data-theme="dark"] .about-callout {
+    background: var(--entry);
+}
+
+.about-callout p:last-child {
+    margin-bottom: 0;
+}
+
+.about-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+}
+
+/* ── Mobile Breakpoint (390px+ zero horizontal overflow) ── */
+@media (max-width: 680px) {
+    .about-bilingual-grid,
+    .about-transparency-grid,
+    .about-resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-officers-grid,
+    .about-board-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-trust-banner {
+        padding: 0.8rem 0.9rem;
+        font-size: 0.88rem;
+    }
+
+    .post-content .about-timeline,
+    .about-timeline {
+        padding-inline-start: 1.15rem;
+    }
+
+    .about-timeline-item {
+        padding: 0.85rem 0.95rem;
+    }
+
+    .about-timeline-item::before {
+        left: -1.56rem;
+    }
+
+    .post-content .about-quick-link,
+    .about-quick-link {
+        flex: 1 1 calc(50% - 0.55rem);
+        text-align: center;
+    }
+}

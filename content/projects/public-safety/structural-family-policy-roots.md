@@ -13,7 +13,7 @@ target_officials: "U.S. Congress, NYS Legislature, NYC Mayor, NYCHA"
 
 ## 中文版 {#zh}
 
-### 一、 为什么公共安全不能只盯着“案发后的警车与监狱”？
+### 一、 下游执法与上游家庭稳定：为什么两者缺一不可？
 
 短期止血需要站台步巡、实时监控和严明司法问责，但如果只堵下游不治上游，每一代城市仍会不断产生脱离家庭与校园支持的高风险青少年。实证经济学与人口统计数据揭示了一条跨越党派、高度稳健的长期规律：
 
@@ -59,7 +59,7 @@ target_officials: "U.S. Congress, NYS Legislature, NYC Mayor, NYCHA"
 
 ### 1. Addressing the Upstream Roots of Youth Instability
 
-Platform patrols, live camera intervention, and judicial accountability are indispensable for immediate safety—but cities cannot arrest their way out of chronic family instability. Long-term demographic and economic research highlights a durable upstream reality:
+Platform patrols, live camera intervention, and firm judicial accountability are indispensable for immediate safety—and pairing strong downstream enforcement with policies that strengthen upstream family stability is essential to keep each new generation out of the cycle of violence. Long-term demographic and economic research highlights a durable upstream reality:
 
 1. **Long-Term Decline in Two-Parent Households:** New 2026 estimates from the U.S. Census Bureau show the share of U.S. children living with two parents declined from **80% in 1976 to 71% in 2026** ([US Census Bureau](https://www.census.gov/newsroom/press-releases/2026/new-estimates-on-families-and-living-arrangements.html)).
 2. **Causal Link Between Family Disruption and Incarceration:** Research published by the National Bureau of Economic Research (**NBER Working Paper w33776**) demonstrates that **family dissolution, caregiver loss, and frequent residential moves during childhood significantly increase a child's later risk of incarceration** ([NBER w33776](https://www.nber.org/papers/w33776)).

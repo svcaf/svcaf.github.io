@@ -45,3 +45,13 @@ Verifies `/gallery/` rendering, accessibility, and **Real Event Photos Only** po
 python3 scripts/gallery-check.py --dir public/
 ```
 
+## public-safety-check.py (Special Project & 501(c)(3) Nonpartisan Neutrality)
+
+Verifies `content/projects/public-safety/` and built HTML under `public/projects/public-safety/`:
+- Enforces bilingual section ordering (`#zh` → `#en` → `#templates`), required primary-source citations, representative lookup links, copyboxes, and render quality.
+- Enforces **501(c)(3) nonpartisan editorial neutrality** (see `scripts/NONPARTISAN-EDITORIAL-RULES.md`): fails on one-sided partisan opinion-media references (conservative or liberal), dismissive slogan rhetoric, and loaded partisan catchphrases across project pages and the homepage featured card.
+
+```bash
+python3 scripts/public-safety-check.py --dir public/
+```
+

@@ -22,7 +22,7 @@ target_officials: "NYS Legislature, NYC DOP, ACS, Family Court"
 1. **美国宪法第八修正案禁令：** 联邦第八巡回上诉法院早在 *Jackson v. Bishop* 案中即裁定，在拘押机构实施鞭打处分违反宪法第八修正案关于禁止残酷和异常刑罚的规定（[Jackson v. Bishop](https://incarcerationlaw.com/documents/Featured-opinions/Jackson-v-Bishop.pdf)）。这意味着司法体罚在美国并无合宪操作空间。
 2. **长期行为学证据：** 《柳叶刀》（*The Lancet*）2021 年发表、汇总 **69 项前瞻性纵向研究**的系统综述表明，体罚不仅不能改善儿童和青少年行为，反而与后续更多攻击性与外化行为问题显著相关（[The Lancet, 2021](https://pubmed.ncbi.nlm.nih.gov/34197808/)）。
 
-其次，真正决定威慑力的不是空喊重刑，而是**被查获的确定性与追责的即时性**：
+其次，在合宪框架内，有效威慑不仅取决于刑期长度，更关键的是**被查获的确定性与追责的即时性**（同时对于反复实施严重暴力者，依法羁押与安全隔离同样是保护公众的必要手段）：
 
 - 美国司法部国家司法研究所（NIJ）对高风险青少年的多年追踪研究表明，**较高的被查获概率与迅速可预期的即时追责，比单纯拉长远期刑期更具威慑效果**（[NIJ Deterrence Study](https://www.ojp.gov/library/publications/studying-deterrence-among-high-risk-adolescents)）。
 
@@ -138,7 +138,7 @@ Sincerely,
 {{< ps-copybox title="Template 2: 2-Minute Public Comment Script (Swift Accountability & Supervision Enforcement)" >}}
 Good evening. My name is [Your Name], living in [Neighborhood, ZIP].
 
-Our community does not want unconstitutional slogans, and we will not accept a system where repeat violent offenses carry zero immediate consequences. National Institute of Justice research is clear: high-risk youth respond to swift, certain, and verified consequences.
+Our community wants lawful, enforceable accountability—and we will not accept a system where repeat violent offenses carry zero immediate consequences. National Institute of Justice research is clear: high-risk youth respond to swift, certain, and verified consequences, backed by statutory detention when public safety requires it.
 
 Right now, too many conditions exist only on paper. When a youth skips supervision, ignores a protection order, or re-offends, weeks can pass before anyone enforces an escalation.
 

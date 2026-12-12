@@ -1,0 +1,329 @@
+/* ==========================================================================
+   SVCAF Issue #16: Newsletter, Event Alerts & Community Subscribe Card
+   Calm, eye-friendly palette per Issue #35:
+     - Deep Navy: #1B365D
+     - Calm Slate: #334155
+     - Crisp Teal: #0F766E
+   Zero red buttons or titles. WCAG AA (>=4.5:1) contrast in light & dark mode.
+   >=44px touch targets and zero horizontal overflow on 390px mobile viewports.
+   ========================================================================== */
+
+:root {
+  --cs-navy: #1B365D;
+  --cs-navy-hover: #132847;
+  --cs-slate: #334155;
+  --cs-slate-hover: #1e293b;
+  --cs-teal: #0F766E;
+  --cs-teal-hover: #115e59;
+  --cs-teal-soft: rgba(15, 118, 110, 0.09);
+  --cs-teal-border: rgba(15, 118, 110, 0.28);
+  --cs-bg: #f8fafc;
+  --cs-surface: #ffffff;
+  --cs-note-bg: #f1f5f9;
+  --cs-border: #cbd5e1;
+  --cs-title: #1B365D;
+  --cs-text: #334155;
+  --cs-muted: #475569;
+  --cs-shadow: 0 4px 16px rgba(27, 54, 93, 0.06);
+}
+
+[data-theme="dark"] {
+  --cs-navy: #244778;
+  --cs-navy-hover: #2f5b99;
+  --cs-slate: #334155;
+  --cs-slate-hover: #475569;
+  --cs-teal: #0F766E;
+  --cs-teal-hover: #115e59;
+  --cs-teal-soft: rgba(45, 212, 191, 0.14);
+  --cs-teal-border: rgba(45, 212, 191, 0.36);
+  --cs-bg: var(--entry);
+  --cs-surface: #1e293b;
+  --cs-note-bg: rgba(15, 23, 42, 0.5);
+  --cs-border: #3f4654;
+  --cs-title: #f1f5f9;
+  --cs-text: #cbd5e1;
+  --cs-muted: #cbd5e1;
+  --cs-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.community-subscribe {
+  margin: 22px 0 26px;
+  padding: 22px 24px;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid var(--cs-border);
+  border-top: 3px solid var(--cs-navy);
+  background: var(--cs-bg);
+  box-shadow: var(--cs-shadow);
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.community-subscribe *,
+.community-subscribe *::before,
+.community-subscribe *::after {
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] .community-subscribe {
+  border-top-color: #60a5fa;
+}
+
+.community-subscribe__header {
+  margin-bottom: 16px;
+}
+
+.community-subscribe__eyebrow {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cs-teal);
+  background: var(--cs-teal-soft);
+  border: 1px solid var(--cs-teal-border);
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .community-subscribe__eyebrow {
+  color: #5eead4;
+}
+
+.community-subscribe__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.1rem, 2.6vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--cs-title);
+}
+
+.community-subscribe__title-sep {
+  margin: 0 6px;
+  color: var(--cs-muted);
+  font-weight: 400;
+}
+
+.community-subscribe__title-zh {
+  font-weight: 600;
+}
+
+.community-subscribe__desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--cs-text);
+}
+
+.community-subscribe__desc-zh {
+  display: block;
+  margin-top: 4px;
+  color: var(--cs-muted);
+}
+
+.community-subscribe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.community-subscribe__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.community-subscribe__btn:active {
+  transform: scale(0.98);
+}
+
+.community-subscribe__btn:focus-visible {
+  outline: 2px solid var(--cs-teal);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .community-subscribe__btn:focus-visible {
+  outline-color: #5eead4;
+}
+
+.community-subscribe__icon {
+  flex: 0 0 auto;
+}
+
+/* Primary Email Subscribe CTA: Deep Navy (#1B365D) */
+.community-subscribe__btn--primary {
+  background: var(--cs-navy);
+  border: 1.5px solid var(--cs-navy);
+  color: #ffffff;
+}
+
+.community-subscribe__btn--primary:hover,
+.community-subscribe__btn--primary:focus-visible {
+  background: var(--cs-navy-hover);
+  border-color: var(--cs-navy-hover);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .community-subscribe__btn--primary {
+  border-color: #60a5fa;
+}
+
+/* RSS Feed CTA: Crisp Teal (#0F766E) */
+.community-subscribe__btn--rss {
+  background: var(--cs-surface);
+  border: 1.5px solid var(--cs-teal);
+  color: var(--cs-teal);
+}
+
+.community-subscribe__btn--rss:hover,
+.community-subscribe__btn--rss:focus-visible {
+  background: var(--cs-teal);
+  border-color: var(--cs-teal);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .community-subscribe__btn--rss {
+  background: rgba(15, 118, 110, 0.22);
+  border-color: #2dd4bf;
+  color: #99f6e4;
+}
+
+[data-theme="dark"] .community-subscribe__btn--rss:hover,
+[data-theme="dark"] .community-subscribe__btn--rss:focus-visible {
+  background: var(--cs-teal);
+  border-color: #2dd4bf;
+  color: #ffffff;
+}
+
+/* Secondary Community CTAs (Discord, YouTube): Calm Slate (#334155) */
+.community-subscribe__btn--secondary {
+  background: var(--cs-surface);
+  border: 1.5px solid #94a3b8;
+  color: var(--cs-slate);
+}
+
+.community-subscribe__btn--secondary:hover,
+.community-subscribe__btn--secondary:focus-visible {
+  background: var(--cs-slate);
+  border-color: var(--cs-slate);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .community-subscribe__btn--secondary {
+  background: var(--cs-surface);
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .community-subscribe__btn--secondary:hover,
+[data-theme="dark"] .community-subscribe__btn--secondary:focus-visible {
+  background: var(--cs-slate);
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+/* WeChat Official Account QR or Share Note */
+.community-subscribe__wechat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--cs-note-bg);
+  border: 1px solid var(--cs-border);
+}
+
+.community-subscribe__wechat-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--cs-teal);
+}
+
+[data-theme="dark"] .community-subscribe__wechat-icon {
+  color: #5eead4;
+}
+
+.community-subscribe__wechat-img {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid var(--cs-border);
+  object-fit: contain;
+}
+
+.community-subscribe__wechat-copy {
+  min-width: 0;
+}
+
+.community-subscribe__wechat-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-title);
+  margin-bottom: 4px;
+}
+
+.community-subscribe__wechat-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--cs-muted);
+}
+
+.community-subscribe__wechat-zh {
+  display: block;
+  margin-top: 3px;
+}
+
+/* Mobile 390px+: clean 1-column stack with zero horizontal overflow */
+@media (max-width: 600px) {
+  .community-subscribe {
+    padding: 18px 16px;
+    margin: 20px 0 22px;
+  }
+
+  .community-subscribe__title-sep {
+    display: none;
+  }
+
+  .community-subscribe__title-zh {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .community-subscribe__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .community-subscribe__btn {
+    width: 100%;
+    padding: 11px 14px;
+  }
+
+  .community-subscribe__wechat--qr {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

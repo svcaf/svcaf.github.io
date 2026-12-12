@@ -263,6 +263,17 @@ main.main:has(.di-page) {
   box-shadow: 0 6px 18px rgba(178, 34, 52, 0.09);
 }
 
+.di-card--paypal {
+  border-color: rgba(0, 94, 166, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 94, 166, 0.08);
+}
+
+@media (min-width: 721px) {
+  .di-card--wide {
+    grid-column: 1 / -1;
+  }
+}
+
 [data-theme="dark"] .di-card {
   background: var(--entry);
   border-color: #3a3d45;
@@ -271,6 +282,10 @@ main.main:has(.di-page) {
 
 [data-theme="dark"] .di-card--featured {
   border-color: rgba(217, 65, 82, 0.55);
+}
+
+[data-theme="dark"] .di-card--paypal {
+  border-color: rgba(56, 152, 236, 0.55);
 }
 
 .di-card-top {
@@ -299,6 +314,11 @@ main.main:has(.di-page) {
   color: #1B365D;
 }
 
+.di-badge--paypal {
+  background: rgba(0, 94, 166, 0.12);
+  color: #004c87;
+}
+
 .di-badge--neutral {
   background: var(--code-bg);
   color: var(--secondary);
@@ -313,6 +333,11 @@ main.main:has(.di-page) {
 [data-theme="dark"] .di-badge--navy {
   background: rgba(96, 165, 250, 0.2);
   color: #93c5fd;
+}
+
+[data-theme="dark"] .di-badge--paypal {
+  background: rgba(56, 152, 236, 0.22);
+  color: #7dd3fc;
 }
 
 .post-content .di-card-title {
@@ -527,6 +552,34 @@ main.main:has(.di-page) {
 [data-theme="dark"] .post-content .di-btn--navy:focus-visible {
   background-color: #3665a8;
   border-color: #3665a8;
+  color: #ffffff;
+}
+
+.post-content .di-btn--paypal,
+.di-btn--paypal {
+  background-color: #005ea6;
+  border-color: #005ea6;
+  color: #ffffff;
+}
+
+.post-content .di-btn--paypal:hover,
+.post-content .di-btn--paypal:focus-visible {
+  background-color: #00457c;
+  border-color: #00457c;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .post-content .di-btn--paypal {
+  background-color: #0070ba;
+  border-color: #0070ba;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .post-content .di-btn--paypal:hover,
+[data-theme="dark"] .post-content .di-btn--paypal:focus-visible {
+  background-color: #1a85cc;
+  border-color: #1a85cc;
   color: #ffffff;
 }
 

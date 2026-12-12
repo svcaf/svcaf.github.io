@@ -2,6 +2,9 @@
 title: "Photo Gallery"
 description: "A visual journey through SVCAF's community events, advocacy programs, and milestones since 2015."
 hideMeta: true
+aliases:
+  - "/pages/gallery/"
+  - "/pages/photo-gallery/"
 ---
 
 <!--

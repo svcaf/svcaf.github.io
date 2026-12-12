@@ -65,9 +65,14 @@ def run_checks(repo_dir: Path) -> tuple[list[str], list[str]]:
                 failures.append(f"{rel}: unpinned hugo-version: 'latest' (read from .hugo-version instead)")
             has_pr = bool(re.search(r"^\s*pull_request\s*:", text, re.M))
             has_sched = bool(re.search(r"^\s*schedule\s*:", text, re.M))
+            has_paths = bool(re.search(r"^\s*paths(?:-ignore)?\s*:", text, re.M))
             if has_pr and has_sched:
                 failures.append(
                     f"{rel}: mixes 'pull_request:' and 'schedule:' — GitHub 60-day inactivity auto-disable will silently break PR checks"
+                )
+            if has_pr and has_paths:
+                failures.append(
+                    f"{rel}: uses 'paths:'/'paths-ignore:' on a pull_request workflow — if required by branch protection, non-matching PRs deadlock forever ('Expected — Waiting for status to be reported')"
                 )
             if wf.name == "deploy.yml" and has_pr:
                 deploy_has_pr = True

@@ -16,6 +16,75 @@ PHOTO GALLERY POLICY (enforced by scripts/gallery-check.py):
 
 <p class="gallery-intro">Explore highlights from SVCAF's community events, advocacy work, annual galas, and youth programs across the years.</p>
 
+<div class="gallery-section" id="jacky-liang-2026">
+<h2>Remembering Jacky Liang <span style="white-space:nowrap">· 追思梁杰财</span></h2>
+<p>San Jose City Hall · December 12, 2026</p>
+<p><a href="/posts/san-jose-rally-for-jacky-liang/">Rally recap and videos · 现场报道与录像 →</a></p>
+<div class="gallery-grid">
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Before the rally, two bouquets lay beneath Jacky Liang’s portrait outside San Jose City Hall. 集会开始前，梁杰财的肖像下摆着两束花。">
+<img src="/images/san-jose-2026/flowers.jpg" loading="lazy" alt="Two bouquets beneath a portrait of Jacky Liang">
+<div class="gallery-caption-overlay">Flowers for Jacky · 献花</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Residents arrived with flags and handmade signs before the rally. 集会开始前，居民带着旗帜和手写标语来到市政厅外。">
+<img src="/images/san-jose-2026/arrival.jpg" loading="lazy" alt="People carrying signs under the arches outside City Hall">
+<div class="gallery-caption-overlay">Arriving at City Hall · 走向广场</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Bay Area residents gathered on the west plaza to remember Jacky Liang. 湾区民众在圣何塞市政厅西广场追思梁杰财。">
+<img src="/images/san-jose-2026/plaza.jpg" loading="lazy" alt="A crowd holding portraits and signs on the plaza">
+<div class="gallery-caption-overlay">City Hall Plaza · 市政厅广场</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Angel spoke of parents waiting for a message from their children on the way home. 主持人 Angel 说起父母等孩子发来报平安短信的心情。">
+<img src="/images/san-jose-2026/opening.jpg" loading="lazy" alt="Angel at the lectern in front of the City Hall steps">
+<div class="gallery-caption-overlay">Angel opens the rally · 主持人开场</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="San Jose District 7 Councilmember Bien Doan shared his experience as an immigrant. 圣何塞第七区市议员 Bien Doan 讲述自己的移民经历。">
+<img src="/images/san-jose-2026/bien-doan.jpg" loading="lazy" alt="Bien Doan addressing the gathering beside the American flag">
+<div class="gallery-caption-overlay">Councilmember Bien Doan · 市议员发言</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="San Jose Mayor Matt Mahan spoke about safety on buses and light rail. 圣何塞市长马汉谈公交车与轻轨上的乘客安全。">
+<img src="/images/san-jose-2026/lectern.jpg" loading="lazy" alt="San Jose Mayor Matt Mahan speaking at the lectern">
+<div class="gallery-caption-overlay">Mayor Matt Mahan · 马汉市长</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="SVCA President Jason Xu called for measurable improvements in public safety. 硅谷华人协会会长许志忻呼吁用具体指标衡量治安改善成效。">
+<img src="/images/san-jose-2026/jason-xu.jpg" style="object-position:50% 32%" loading="lazy" alt="Jason Xu at the lectern behind a handwritten sign for Jacky Liang">
+<div class="gallery-caption-overlay">SVCA President Jason Xu · 许志忻</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Students gathered on the steps to speak about safety and accountability. 学生们走上市政厅台阶，谈安全与责任。">
+<img src="/images/san-jose-2026/students.jpg" loading="lazy" alt="Young speakers gathered on the steps facing the plaza">
+<div class="gallery-caption-overlay">Student voices · 学生上台</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Voices rose from the steps as residents held signs calling for justice. 市政厅台阶上，民众举起标语，齐声呼喊。">
+<img src="/images/san-jose-2026/justice.jpg" loading="lazy" alt="Rally participants holding a red Justice for All sign on the steps">
+<div class="gallery-caption-overlay">Justice for All · 为公道发声</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="People across the steps raised their hands as the crowd called out together. 台阶上的人们举起手，齐声回应。">
+<img src="/images/san-jose-2026/steps.jpg" loading="lazy" alt="A view across the steps with raised hands and flags">
+<div class="gallery-caption-overlay">Across the steps · 台阶上的回应</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="A banner on the railing carried Jacky Liang’s portrait and the words “Safety for All”. 栏杆上的横幅印着梁杰财的肖像和“人人平安”的呼声。">
+<img src="/images/san-jose-2026/banner.jpg" loading="lazy" alt="Residents behind a banner bearing Jacky Liang’s portrait">
+<div class="gallery-caption-overlay">Justice for Jacky Liang · 为梁杰财发声</div>
+</div>
+
+<div class="gallery-item" tabindex="0" role="button" data-caption="Community members gathered beside the SVCAF banner as the rally drew to a close. 集会接近尾声，社区成员在硅谷华人协会基金会展架旁合影。">
+<img src="/images/san-jose-2026/svcaf.jpg" loading="lazy" alt="Community members beside the SVCAF banner">
+<div class="gallery-caption-overlay">Together at City Hall · 现场合影</div>
+</div>
+
+</div>
+</div>
+
 <div class="gallery-section">
 <h2>⚖️ SFFA &amp; Fight for Fair Admissions</h2>
 <div class="gallery-grid">

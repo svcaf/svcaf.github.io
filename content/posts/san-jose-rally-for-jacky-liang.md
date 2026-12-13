@@ -23,19 +23,19 @@ description: "12 月 12 日，湾区民众在圣何塞市政厅前悼念梁杰�
 
 *下午 3 点 05 分，从市政厅台阶望向广场。人群中，一块牌子上写着“为梁杰财讨公道，让每个人都安全”。*
 
-## 主持人 Lilly Liang 说起一条报平安的短信 {#videos}
+## 主持人 Angelie Do 说起一条报平安的短信 {#videos}
 
 “妈，我上公交车了，快到家了。”
 
-集会主持人 Lilly Liang 是房地产经纪人，常在 BAHN 做义工，也经常参加硅谷华人协会（SVCA）的各项活动。她请大家想一想，父母等着孩子发来这样一条短信，为什么还要提心吊胆？她把话题从纽约的地铁站带回圣何塞。买完菜提着袋子上公交车的老人、半夜下班的护士、独自锁上店门的商户，都要走这段回家的路。
+越南裔主持人 Angelie Do 请大家想一想，父母等着孩子发来这样一条短信，为什么还要提心吊胆？她把话题从纽约的地铁站带回圣何塞。买完菜提着袋子上公交车的老人、半夜下班的护士、独自锁上店门的商户，都要走这段回家的路。
 
-![集会主持人 Lilly Liang 在圣何塞市政厅前致辞](/images/san-jose-2026/opening.jpg)
+![集会主持人 Angelie Do 在圣何塞市政厅前致辞](/images/san-jose-2026/opening.jpg)
 
-*下午 3 点 14 分，Lilly Liang 带领广场上的民众呼喊梁杰财的名字。*
+*下午 3 点 14 分，Angelie Do 带领广场上的民众呼喊梁杰财的名字。*
 
-{{< youtube id="C0lf7jDodn0" title="Lilly Liang 开场发言与现场回应 · Opening remarks" loading="lazy" >}}
+{{< youtube id="C0lf7jDodn0" title="Angelie Do 开场发言与现场回应 · Opening remarks" loading="lazy" >}}
 
-[Lilly Liang 开场发言 · 5:17](https://www.youtube.com/watch?v=C0lf7jDodn0) · [从 4:20 听现场回应](https://www.youtube.com/watch?v=C0lf7jDodn0&t=260s)
+[Angelie Do 开场发言 · 5:17](https://www.youtube.com/watch?v=C0lf7jDodn0) · [从 4:20 听现场回应](https://www.youtube.com/watch?v=C0lf7jDodn0&t=260s)
 
 ## 第七区市议员 Bien Doan 讲述自己的移民经历 {#doan}
 
@@ -123,7 +123,7 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 *下午 4 点 49 分，社区成员在硅谷华人协会基金会展架旁合影。*
 
-开场时，Lilly Liang 说起父母等着孩子发回家的短信。一个小时后，Fiona 说起了等不到父亲回家的孩子。
+开场时，Angelie Do 说起父母等着孩子发回家的短信。一个小时后，Fiona 说起了等不到父亲回家的孩子。
 
 顺着 Mason 的追问，居民可以向交通管理部门提出几个具体问题。乘客遇险时，谁负责接报？从接报到有人赶到现场，通常需要多久？乘客在哪里能查到这些记录？
 
@@ -133,7 +133,7 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 On December 12, 2026, Bay Area residents gathered outside San Jose City Hall to remember Jacky Liang, a New York chef who died after an attack on his way home from work.
 
-Lilly Liang, a real estate agent, emceed the rally. She regularly volunteers with BAHN and often takes part in SVCA events. In her [opening remarks](#videos), she spoke of parents waiting for a text from a child on the way home. District 7 Councilmember Bien Doan spoke about the discrimination he experienced as an immigrant. [San Jose Mayor Matt Mahan](#mayor), elected to chair the VTA Board in 2027, pledged to work on safety aboard local buses and light rail.
+Angelie Do, who is of Vietnamese descent, emceed the rally. In her [opening remarks](#videos), she spoke of parents waiting for a text from a child on the way home. District 7 Councilmember Bien Doan spoke about the discrimination he experienced as an immigrant. [San Jose Mayor Matt Mahan](#mayor), elected to chair the VTA Board in 2027, pledged to work on safety aboard local buses and light rail.
 
 [Jason Xu](#jason), president of the Silicon Valley Chinese Association, called for measurable public safety improvements. [Fiona Yan and Mason](#students) spoke about accountability and what it would take to trust that everyone can get home safely.
 

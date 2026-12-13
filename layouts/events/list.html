@@ -1,7 +1,19 @@
 {{- define "main" }}
 {{- $data := hugo.Data.events -}}
-{{- $upcoming := $data.upcoming | default (slice) -}}
+{{- $upcoming := slice -}}
 {{- $past := $data.past | default (slice) -}}
+{{- /* Compare the calendar's fixed-width UTC timestamps at build time. */ -}}
+{{- $utcNow := now.UTC.Format "20060102T150405Z" -}}
+{{- range $data.upcoming -}}
+  {{- if and .end_utc (le .end_utc $utcNow) -}}
+    {{- /* Suppress invitation copy and registration links until a recap is supplied. */ -}}
+    {{- $archived := merge . (dict "summary_en" "This event has ended." "summary_zh" "本次活动已结束。") -}}
+    {{- $past = $past | append $archived -}}
+  {{- else -}}
+    {{- $upcoming = $upcoming | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $past = sort $past "date" "desc" -}}
 {{- $ytChannel := $data.youtube_channel | default "https://www.youtube.com/@svca6924" -}}
 {{- $ai4Playlist := $data.ai4legislation_playlist | default "" -}}
 {{- $aiCount := len (where $past "category" "ai-tech") -}}
@@ -16,8 +28,13 @@
     <p class="ev-eyebrow">Community Calendar &amp; Video Archive · 社区活动与讲座视频库</p>
     <h1 class="ev-hero-title">{{ .Title }}</h1>
     <p class="ev-hero-desc">
+      {{ if $upcoming }}
       Join SVCAF's upcoming rallies, civic forums, and AI workshops—or catch up anytime with our 2024–2026 seminar recordings, slide decks, and bilingual recaps.
       <span class="ev-hero-desc-zh">欢迎参加 SVCAF 近期社区活动、公共政策论坛与 AI 实战讲座，并随时回看历届讲座录像、演示文稿与双语总结。</span>
+      {{ else }}
+      Explore past rallies, community forums and seminars through photos, recordings and recaps.
+      <span class="ev-hero-desc-zh">浏览历次集会、社区论坛和讲座的照片、录像与报道。</span>
+      {{ end }}
     </p>
     <nav class="ev-hero-actions" aria-label="Events hub quick navigation">
       <a class="ev-btn ev-btn--crimson" href="#upcoming-events">Upcoming Events ({{ len $upcoming }}) ↓</a>
@@ -33,7 +50,7 @@
     <div class="ev-section-header">
       <p class="ev-section-kicker">Section 1 · 近期活动预告</p>
       <h2 id="upcoming-heading" class="ev-section-title">Upcoming Events / 即将举行的活动</h2>
-      <p class="ev-section-lead">All times are shown in Pacific Time (PT). Save events directly to Google Calendar or download an <code>.ics</code> file for Apple Calendar and Outlook.</p>
+      {{ if $upcoming }}<p class="ev-section-lead">All times are shown in Pacific Time (PT). Save events directly to Google Calendar or download an <code>.ics</code> file for Apple Calendar and Outlook.</p>{{ end }}
     </div>
 
     {{- if gt (len $upcoming) 0 }}
@@ -182,7 +199,7 @@
 
         <p class="ev-past-date">{{ .date_display }}</p>
         <h3 class="ev-card-title">
-          <a href="{{ .recap_url }}">{{ .title }}</a>
+          {{ if .recap_url }}<a href="{{ .recap_url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
         </h3>
         {{- with .title_zh }}
         <p class="ev-card-title-zh">{{ . }}</p>

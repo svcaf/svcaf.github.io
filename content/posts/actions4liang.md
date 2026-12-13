@@ -4,12 +4,14 @@ date: 2026-12-08T09:52:25-08:00
 author: "Bu He"
 tags: ['advocacy', 'community-action', 'anti-discrimination']
 slug: actions4liang
-description: "参加12月12日San Jose集会，并通过请愿、投诉与留言，为梁杰财伸张正义，推动公共安全与青少年司法改革。"
+description: "圣何塞集会已结束，回顾现场照片与视频，或通过请愿、投诉与留言，为梁杰财伸张正义，推动公共安全与青少年司法改革。"
 categories: ["SVCAF"]
 cover:
   image: "/wp-content/uploads/2026/12/Liang-1.png"
   alt: "梁杰财纪念图片"
 ---
+
+> **12 月 13 日更新**　圣何塞集会已结束。[查看现场报道、照片与五段录像](/posts/san-jose-rally-for-jacky-liang/)。下文保留活动资料和后续行动清单。
 
 ![梁杰财纪念图片](/wp-content/uploads/2026/12/Liang-1.png)
 
@@ -21,7 +23,9 @@ cover:
 
 问题的根源在哪里，究竟怎样去解决？我们拒绝官员的作秀，我们要严惩犯罪，我们要真正的行动，我们要切中根源的解决方案！ 行动起来，用我们的努力去推动变革！
 
-**1. 参加12月12日由硅谷华人协会SVCA在San Jose协同组织的集会，喊出我们的声音**！
+**1. 12 月 12 日圣何塞集会（已结束）**
+
+硅谷华人协会（SVCA）参与组织了这场集会。
 
 时间：12/12/2026，周六， **3-5pm**
 
@@ -39,13 +43,16 @@ cover:
 - **Tough on Crime！**
 - **Remember Jacky! Reform Juvenile Laws！**
 
-San Jose集会微信群，请扫码加入：
+<details><summary>活动存档 · 原集会微信群二维码与湾区海报</summary>
+
 
 ![San Jose集会微信群二维码](/wp-content/uploads/2026/12/4.png)
 
-当日，湾区其它地点的集会信息见flyer。
+当日湾区其他集会地点见海报。
 
 ![12月12日湾区各地集会时间和地点海报](/wp-content/uploads/2026/12/Liang-2-1.png)
+
+</details>
 
 **同时，我们强烈建议你采取以下四个行动！在手机上就可以完成！**
 

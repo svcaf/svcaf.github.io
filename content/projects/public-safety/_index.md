@@ -34,9 +34,9 @@ weight: 10
 
 This Special Project examines the verifiable operational failure behind the tragedy: **once serious violent and gun-related warning signs appeared, what concrete interventions were triggered across NYC and New York State agencies, and who verified they actually occurred?**
 
-> **需要立即参与集会、联署、司法投诉或向检方/市长/州长留言？** 请同时查看我们的紧急行动页面：[集会及行动清单：为梁杰财，也为我们自己，行动起来！](/posts/actions4liang/)
+> [圣何塞集会现场报道与五段录像](/posts/san-jose-rally-for-jacky-liang/) · [请愿、投诉与留言清单](/posts/actions4liang/)
 >
-> **Looking for immediate rally details, petitions, and judicial complaint steps?** Visit the [Immediate Rally & Action Checklist](/posts/actions4liang/).
+> [San Jose rally photos and videos](/posts/san-jose-rally-for-jacky-liang/) · [Petitions and action checklist](/posts/actions4liang/)
 
 ---
 

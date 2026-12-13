@@ -1,10 +1,10 @@
 # Configurable Homepage Spotlight / Urgent Action Banner
 # Toggle `enabled: true` or `enabled: false` without editing any HTML templates.
 enabled: true
-badge: "Urgent Action · 紧急行动"
-title: "Justice for Jacky Liang — Dec 12 San Jose Rally & Action Checklist"
-summary: "Join SVCA & SVCAF at San Jose City Hall (Sat, Dec 12, 3–5 PM) and take action via petitions, public comment, and our bilingual Public Safety Special Project for juvenile justice and transit safety reform."
-cta_label: "Rally Details & Action Checklist →"
-cta_url: "/posts/actions4liang/"
+badge: "Community Recap · 集会回顾"
+title: "Remembering Jacky Liang in San Jose · 圣何塞集会追思梁杰财"
+summary: "Watch the opening remarks, San Jose Mayor Matt Mahan, SVCA President Jason Xu and students Fiona Yan and Mason at the December 12 rally."
+cta_label: "Photos & Videos · 现场图文与视频 →"
+cta_url: "/posts/san-jose-rally-for-jacky-liang/"
 secondary_label: "Public Safety Special Project · 公共安全专题 →"
 secondary_url: "/projects/public-safety/"

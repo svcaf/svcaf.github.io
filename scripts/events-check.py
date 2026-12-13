@@ -125,14 +125,14 @@ def check_rendered_events_page(pub: Path, failures: list[str]) -> None:
     if "Upcoming Events" not in html:
         failures.append("events/index.html missing 'Upcoming Events' section")
     upcoming_cards = re.findall(r'class=(?:["\'][^"\']*\b)?ev-upcoming-card\b', html)
-    if len(upcoming_cards) < 1:
-        failures.append("events/index.html missing at least 1 upcoming event card (.ev-upcoming-card)")
-    if "San Jose City Hall" not in html or "/posts/actions4liang/" not in html:
-        failures.append("events/index.html missing Dec 12 San Jose City Hall Rally details or /posts/actions4liang/ link")
-    if "https://calendar.google.com/calendar/render?action=TEMPLATE" not in html:
-        failures.append("events/index.html missing Google Calendar template link")
-    if "ev-ics-btn" not in html or "BEGIN:VCALENDAR" not in html or "BEGIN:VEVENT" not in html:
-        failures.append("events/index.html missing client-side .ics download button or VCALENDAR generator")
+    empty = "ev-empty-state" in html
+    if empty == bool(upcoming_cards):
+        failures.append("Expected either upcoming event cards or the empty schedule message")
+    if upcoming_cards:
+        if "https://calendar.google.com/calendar/render?action=TEMPLATE" not in html:
+            failures.append("events/index.html missing Google Calendar template link")
+        if "ev-ics-btn" not in html or "BEGIN:VCALENDAR" not in html or "BEGIN:VEVENT" not in html:
+            failures.append("events/index.html missing client-side .ics download button or VCALENDAR generator")
 
     # Section 2: Past Seminars, Forums & Video Library
     for filter_label in ("All", "AI &amp; Tech Seminars", "Civic &amp; Education Forums", "Community Events"):
@@ -146,6 +146,21 @@ def check_rendered_events_page(pub: Path, failures: list[str]) -> None:
     past_cards = re.findall(r'class=(?:["\'][^"\']*\b)?ev-past-card\b', html)
     if len(past_cards) < 8:
         failures.append(f"events/index.html expected >= 8 past seminar/event cards (.ev-past-card), found {len(past_cards)}")
+
+    rally = "/posts/san-jose-rally-for-jacky-liang/"
+    archive = html.partition('ev-past-grid')[2]
+    if "San Jose City Hall" not in archive or rally + "#videos" not in archive:
+        failures.append("Missing San Jose rally location or video link in the event archive")
+    recap = pub / rally.strip("/") / "index.html"
+    if not recap.is_file():
+        failures.append(f"Missing rally recap at {rally}")
+    else:
+        article = load_text(recap)
+        if not re.search(r'\bid=["\']?videos\b', article):
+            failures.append("Missing #videos target on rally recap")
+        for clip in ("NRkceFOMCAc", "efCr9xkKl7U", "H8GzV3uth1U", "C0lf7jDodn0", "XB_MUEpf-wA"):
+            if f"/embed/{clip}" not in article or f"watch?v={clip}" not in article:
+                failures.append(f"Missing YouTube embed or fallback link for {clip}")
 
     # Verified YouTube recordings + SVCAF YouTube channel
     if "https://www.youtube.com/@svca6924" not in html:

@@ -18,7 +18,8 @@ Knowledge without action changes nothing. SVCAF mobilizes the community to vote,
   <p>Following the killing of chef Jacky Jie Cai Liang in New York, SVCAF launched a 7-part bilingual policy investigation examining subway emergency response, juvenile justice accountability, judicial discretion, victim compensation, and structural family policy — paired with a phased reform roadmap and ready-to-use civic outreach templates.</p>
   <div class="rl-actions">
     <a class="rl-btn rl-btn--teal" href="/projects/public-safety/">Explore Public Safety Special Project →</a>
-    <a class="rl-btn rl-btn--secondary" href="/posts/actions4liang/">Immediate Rally &amp; Action Checklist</a>
+    <a class="rl-btn rl-btn--secondary" href="/posts/san-jose-rally-for-jacky-liang/#videos">San Jose Rally Videos</a>
+    <a class="rl-btn rl-btn--secondary" href="/posts/actions4liang/">Community Action Checklist</a>
   </div>
 </div>
 

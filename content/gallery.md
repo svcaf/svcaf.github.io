@@ -37,9 +37,9 @@ PHOTO GALLERY POLICY (enforced by scripts/gallery-check.py):
 <div class="gallery-caption-overlay">City Hall Plaza · 市政厅广场</div>
 </div>
 
-<div class="gallery-item" tabindex="0" role="button" data-caption="Lilly Liang spoke of parents waiting for a message from their children on the way home. 主持人 Lilly Liang 说起父母等孩子发来报平安短信的心情。">
-<img src="/images/san-jose-2026/opening.jpg" loading="lazy" alt="Lilly Liang at the lectern in front of the City Hall steps">
-<div class="gallery-caption-overlay">Lilly Liang opens the rally · 主持人开场</div>
+<div class="gallery-item" tabindex="0" role="button" data-caption="Angelie Do spoke of parents waiting for a message from their children on the way home. 主持人 Angelie Do 说起父母等孩子发来报平安短信的心情。">
+<img src="/images/san-jose-2026/opening.jpg" loading="lazy" alt="Angelie Do at the lectern in front of the City Hall steps">
+<div class="gallery-caption-overlay">Angelie Do opens the rally · 主持人开场</div>
 </div>
 
 <div class="gallery-item" tabindex="0" role="button" data-caption="San Jose District 7 Councilmember Bien Doan shared his experience as an immigrant. 圣何塞第七区市议员 Bien Doan 讲述自己的移民经历。">

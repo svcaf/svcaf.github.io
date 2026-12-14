@@ -158,7 +158,7 @@ def check_rendered_events_page(pub: Path, failures: list[str]) -> None:
         article = load_text(recap)
         if not re.search(r'\bid=["\']?videos\b', article):
             failures.append("Missing #videos target on rally recap")
-        for clip in ("NRkceFOMCAc", "4F1z1T4ge3s", "H8GzV3uth1U", "C0lf7jDodn0", "XB_MUEpf-wA"):
+        for clip in ("5uskjvGGyf0", "4F1z1T4ge3s", "H8GzV3uth1U", "C0lf7jDodn0", "XB_MUEpf-wA"):
             if f"/embed/{clip}" not in article or f"watch?v={clip}" not in article:
                 failures.append(f"Missing YouTube embed or fallback link for {clip}")
 

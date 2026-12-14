@@ -95,9 +95,9 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 让 Fiona 震惊的是，涉案少年的年龄与她相仿。她问，既然此前已经出现过危险信号，当时有人采取了哪些措施，防止其他人受伤？她希望年轻人得到教育和引导，也要为自己的暴力行为承担责任。
 
-{{< youtube id="NRkceFOMCAc" title="14 岁的 Fiona Yan 谈平安回家 · Fiona Yan" loading="lazy" >}}
+{{< youtube id="5uskjvGGyf0" title="14 岁的 Fiona Yan 谈平安回家 · Fiona Yan" loading="lazy" >}}
 
-[Fiona Yan 发言 · 2:01](https://www.youtube.com/watch?v=NRkceFOMCAc)
+[Fiona Yan 发言（高清版）· 2:01](https://www.youtube.com/watch?v=5uskjvGGyf0)
 
 ### Mason，16 岁，洛斯加托斯高中学生
 
@@ -109,9 +109,9 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 *下午 4 点 10 分，Mason 向台下的民众发言。*
 
-{{< youtube id="efCr9xkKl7U" title="洛斯加托斯高中学生 Mason 发言 · Los Gatos High School" loading="lazy" >}}
+{{< youtube id="4F1z1T4ge3s" title="洛斯加托斯高中学生 Mason 发言 · Los Gatos High School" loading="lazy" >}}
 
-[Mason 发言 · 3:30](https://www.youtube.com/watch?v=efCr9xkKl7U) · [从 1:10 听他的追问](https://www.youtube.com/watch?v=efCr9xkKl7U&t=70s)
+[Mason 发言（高清版）· 3:30](https://www.youtube.com/watch?v=4F1z1T4ge3s) · [从 1:10 听他的追问](https://www.youtube.com/watch?v=4F1z1T4ge3s&t=70s)
 
 ## 广场上的回应
 

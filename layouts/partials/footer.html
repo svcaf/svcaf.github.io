@@ -87,7 +87,7 @@
             {{- $repoURL := "https://github.com/svcaf/svcaf.github.io" -}}
             {{- $buildSha := os.Getenv "HUGO_BUILD_SHA" -}}
             {{- $commitTimeRaw := os.Getenv "HUGO_BUILD_COMMIT_TIME" -}}
-            <span class="svcaf-footer-build">
+            <span class="svcaf-footer-build" id="site-version">
                 <a href="{{ $repoURL }}" target="_blank" rel="noopener noreferrer">GitHub</a>
                 {{- if $buildSha -}}
                     {{- $shortSha := substr $buildSha 0 7 -}}
@@ -95,12 +95,12 @@
                     <a href="{{ printf "%s/commit/%s" $repoURL $buildSha }}" target="_blank" rel="noopener noreferrer" title="Commit {{ $buildSha }}"><code>{{ $shortSha }}</code></a>
                 {{- end -}}
                 {{- " · " -}}
-                {{- if $commitTimeRaw -}}
-                    {{- $t := time.AsTime $commitTimeRaw -}}
-                    <time datetime="{{ $t.UTC.Format "2006-01-02T15:04:05Z" }}">{{ $t.UTC.Format "2006-01-02 15:04 UTC" }}</time>
-                {{- else -}}
-                    <time datetime="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}">{{ now.UTC.Format "2006-01-02 15:04 UTC" }}</time>
+                {{- $t := now -}}
+                {{- with $commitTimeRaw -}}
+                    {{- $t = time.AsTime . -}}
                 {{- end -}}
+                {{- $pacific := time.In "America/Los_Angeles" $t -}}
+                <time datetime="{{ $t.UTC.Format "2006-01-02T15:04:05Z" }}">{{ $pacific.Format "Jan 2, 2006 · 3:04 PM MST" }}</time>
             </span>
         </div>
     </div>

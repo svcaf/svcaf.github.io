@@ -11,8 +11,10 @@ import glob
 import os
 import re
 import sys
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).parent.parent
 DEFAULT_PUBLIC = BASE_DIR / "public"
@@ -219,7 +221,7 @@ def check_footer_on_page(pub: Path, rel_path: str, failures: list[str], full_che
         if script_token not in html:
             failures.append(f"{rel_path}: missing expected footer control/script hook '{script_token}'")
 
-    # Issue #38: Footer GitHub repo link + commit SHA link + commit UTC timestamp
+    # Issue #38: Footer GitHub repo link + commit SHA link + Pacific commit time
     repo_url = "https://github.com/svcaf/svcaf.github.io"
     if not any(lnk["href"].rstrip("/") == repo_url for lnk in parser.links):
         failures.append(f"{rel_path}: <footer> missing GitHub repository link ({repo_url})")
@@ -230,13 +232,17 @@ def check_footer_on_page(pub: Path, rel_path: str, failures: list[str], full_che
         failures.append(f"{rel_path}: <footer> missing .svcaf-footer-build metadata container")
 
     time_m = re.search(
-        r"<time\b[^>]*datetime=[\"']?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)[\"']?[^>]*>(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC)</time>",
+        r"<time\b[^>]*datetime=[\"']?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)[\"']?[^>]*>([^<]*)</time>",
         footer_html,
     )
     if not time_m:
-        failures.append(
-            f"{rel_path}: <footer> missing <time datetime='YYYY-MM-DDTHH:MM:SSZ'>YYYY-MM-DD HH:MM UTC</time> build/commit timestamp"
-        )
+        failures.append(f"{rel_path}: missing footer timestamp with UTC datetime attribute")
+    else:
+        instant = datetime.fromisoformat(time_m[1].replace("Z", "+00:00"))
+        local = instant.astimezone(ZoneInfo("America/Los_Angeles"))
+        expected = f"{local:%b} {local.day}, {local.year} · {local.hour % 12 or 12}:{local:%M %p %Z}"
+        if time_m[2] != expected:
+            failures.append(f"{rel_path}: expected Pacific time {expected!r}, got {time_m[2]!r}")
 
     build_sha = os.environ.get("HUGO_BUILD_SHA", "").strip()
     if build_sha:

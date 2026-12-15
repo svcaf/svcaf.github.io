@@ -11,6 +11,8 @@ cover:
   alt: "梁杰财纪念图片"
 ---
 
+> **12 月 14 日更新**　[查看最新八项个人联署、ACSC 机构公开信和检方邮箱](/posts/justice-for-jacky-liang/)。
+
 > **12 月 13 日更新**　圣何塞集会已结束。[查看现场报道、照片与五段录像](/posts/san-jose-rally-for-jacky-liang/)。下文保留活动资料和后续行动清单。
 
 ![梁杰财纪念图片](/wp-content/uploads/2026/12/Liang-1.png)

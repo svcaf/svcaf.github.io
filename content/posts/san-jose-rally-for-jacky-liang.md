@@ -129,6 +129,8 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 [公共安全专题](/projects/public-safety/)梳理了相关部门的职责和公开资料。[行动清单](/posts/actions4liang/)列出了请愿、投诉和向有关部门留言的渠道。
 
+**[查看并下载摄影师 Eric Valverde 拍摄的部分集会照片](https://photos.app.goo.gl/vywsjYodZy6MA8Kz6)** · Google Photos
+
 ## Remembering Jacky Liang in San Jose {#english}
 
 On December 12, 2026, Bay Area residents gathered outside San Jose City Hall to remember Jacky Liang, a New York chef who died after an attack on his way home from work.
@@ -138,3 +140,5 @@ Angelie Do, who is of Vietnamese descent, emceed the rally. In her [opening rema
 [Jason Xu](#jason), president of the Silicon Valley Chinese Association, called for measurable public safety improvements. [Fiona Yan and Mason](#students) spoke about accountability and what it would take to trust that everyone can get home safely.
 
 现场录像来自 [SVCAF YouTube 频道](https://www.youtube.com/@svca6924)。另见 [The NewsRen 现场报道](https://www.thenewsren.com/assets/story-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain)。
+
+**[View and download a selection of rally photos by photographer Eric Valverde](https://photos.app.goo.gl/vywsjYodZy6MA8Kz6)** · Google Photos

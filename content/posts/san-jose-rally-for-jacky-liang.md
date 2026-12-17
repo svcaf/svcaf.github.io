@@ -79,6 +79,8 @@ Doan 回忆，自己初到美国时，曾因为是亚裔被人吐口水、殴打
 
 [许志忻发言 · 5:53](https://www.youtube.com/watch?v=XB_MUEpf-wA)
 
+**[许志忻会长发言全文（中文译文 · English transcript）](/posts/jason-xu-san-jose-rally-speech/)**
+
 ## 下午 4 点过后，话筒交到学生手里 {#students}
 
 ![青少年在市政厅台阶上等候发言，身后是举着标语的居民](/images/san-jose-2026/students.jpg)

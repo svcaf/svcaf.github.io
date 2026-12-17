@@ -11,13 +11,15 @@ cover:
 description: "12 月 12 日，湾区民众在圣何塞市政厅前悼念梁杰财。市长马汉谈公交安全，硅谷华人协会会长许志忻呼吁公开治安指标，学生 Fiona Yan 和 Mason 追问如何预防下一场悲剧。"
 ---
 
-[开场](#videos) · [市议员](#doan) · [市长](#mayor) · [许志忻](#jason) · [学生发言](#students) · [English](#english)
+[开场](#videos) · [市议员](#doan) · [市长](#mayor) · [许志忻](#jason) · [社区声音](#voices) · [学生发言](#students) · [媒体报道 · Press](#coverage) · [English](#english)
 
 12 月 12 日下午 2 点 36 分，离集会开始还有二十多分钟。圣何塞市政厅前，梁杰财的黑白肖像已经立在花坛里。照片下方放着两束花，一束白色，一束黄色。
 
 ![市政厅前，梁杰财的黑白肖像下摆着两束鲜花](/images/san-jose-2026/flowers.jpg)
 
-11 月 25 日晚，纽约华裔厨师梁杰财（Jacky Liang）下班回家途中在布鲁克林地铁站遇袭，12 月 4 日伤重离世。12 月 12 日，硅谷华人协会（SVCA）、圣何塞第七区市议员 Bien Doan 和多个湾区社区团体在市政厅西广场共同举办了这场纪念集会。
+11 月 25 日晚，纽约华裔厨师梁杰财（Jacky Liang）下班回家途中在布鲁克林地铁站遇袭，12 月 4 日伤重离世。12 月 12 日下午 3 点至 5 点，硅谷华人协会（SVCA）、圣何塞第七区市议员 Bien Doan、Americans 4 Hindus、Bay Area Indians 等在市政厅西广场共同举办了这场纪念集会。
+
+据[《金山纪元》现场报道](https://sf.epochtimes.com/gb/2026/12/13/69116.html)，集会在美国国歌声中开始。人们为梁杰财和其他暴力犯罪受害者默哀。[NBC Bay Area 的报道](https://www.youtube.com/watch?v=GpfHgBSpbWo)提到，从广场到上方的坡道，都站满了前来悼念的人。
 
 ![从市政厅台阶望向广场，民众举起印有梁杰财肖像的标语](/images/san-jose-2026/plaza.jpg)
 
@@ -81,6 +83,14 @@ Doan 回忆，自己初到美国时，曾因为是亚裔被人吐口水、殴打
 
 **[许志忻会长发言全文（中文译文 · English transcript）](/posts/jason-xu-san-jose-rally-speech/)**
 
+## 怎样知道社区真的更安全了？ {#voices}
+
+据[天和新闻 The NewsRen 的现场采访](https://thenewsren.com/assets/story-zh-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain)，圣克拉拉市议员 **Kevin Park** 希望大家日后再聚时，能说出究竟有哪些事情改变了。圣克拉拉县参事 **Betty Duong** 则追问，如果统计数据把不同亚裔社区合在一起，怎么知道哪些人正在遭受暴力侵害？
+
+前库比蒂诺市长 **赵良方（Liang Chao）** 把问题带回学校和家庭。她说，孩子除了学好功课，还要学会体谅别人、尊重生命、为自己的行为负责。给青少年改过的机会，也要顾及受害者的处境。
+
+[《金山纪元》报道](https://sf.epochtimes.com/gb/2026/12/13/69116.html)，主办方提出的具体建议包括加强公交巡逻、改善照明，以及在青少年出现暴力倾向时及早介入。[硅谷华人协会基金会副会长兼理事](/about/board-of-directors/) **唐玉鸿（Jeff Tang）** 在接受采访时说，现场有华裔、印度裔、越南裔、伊朗裔和犹太裔居民，大家都希望看到司法公正。
+
 ## 下午 4 点过后，话筒交到学生手里 {#students}
 
 ![青少年在市政厅台阶上等候发言，身后是举着标语的居民](/images/san-jose-2026/students.jpg)
@@ -117,6 +127,8 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 ## 广场上的回应
 
+集会后半程，呼声从广场传到了街边。据[天和新闻报道](https://thenewsren.com/assets/story-zh-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain)，一些参加者走到路旁，向过往车辆挥动标语，为梁杰财呼喊。经过的司机鸣笛回应。
+
 ![市政厅台阶上，人群举起 Justice for All 标语，齐声呼喊](/images/san-jose-2026/justice.jpg)
 
 *下午 4 点 34 分，市政厅台阶上的人群举起标语。*
@@ -135,12 +147,21 @@ Fiona Yan 说，梁先生再也回不了家了。一个 11 岁的男孩失去了
 
 ## Remembering Jacky Liang in San Jose {#english}
 
-On December 12, 2026, Bay Area residents gathered outside San Jose City Hall to remember Jacky Liang, a New York chef who died after an attack on his way home from work.
+From 3 to 5 p.m. on December 12, 2026, Bay Area residents gathered on the west plaza of San Jose City Hall to remember Jacky Liang, a New York chef who died after an attack on his way home from work. The Silicon Valley Chinese Association, Councilmember Bien Doan, Americans 4 Hindus and Bay Area Indians were among the co-hosts. After the national anthem, the crowd observed a moment of silence for Liang and other victims of violence.
 
 Angelie Do, who is of Vietnamese descent, emceed the rally. In her [opening remarks](#videos), she spoke of parents waiting for a text from a child on the way home. District 7 Councilmember Bien Doan spoke about the discrimination he experienced as an immigrant. [San Jose Mayor Matt Mahan](#mayor), elected to chair the VTA Board in 2027, pledged to work on safety aboard local buses and light rail.
 
 [Jason Xu](#jason), president of the Silicon Valley Chinese Association, called for measurable public safety improvements. [Fiona Yan and Mason](#students) spoke about accountability and what it would take to trust that everyone can get home safely.
 
-现场录像来自 [SVCAF YouTube 频道](https://www.youtube.com/@svca6924)。另见 [The NewsRen 现场报道](https://www.thenewsren.com/assets/story-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain)。
+[The NewsRen](https://www.thenewsren.com/assets/story-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain) reported that Santa Clara County Supervisor Betty Duong called for data that would show how violence affects different Asian American communities. Former Cupertino Mayor Liang Chao urged schools and families to teach empathy and responsibility. Later, people took their signs to the curb, where passing drivers honked in response.
+
+现场录像来自 [SVCAF YouTube 频道](https://www.youtube.com/@svca6924)。
 
 **[View and download a selection of rally photos by photographer Eric Valverde](https://photos.app.goo.gl/vywsjYodZy6MA8Kz6)** · Google Photos
+
+## 媒体报道 · Press coverage {#coverage}
+
+- **天和新闻 The NewsRen** · 多族裔居民和民选官员的现场发言与采访。[中文报道](https://thenewsren.com/assets/story-zh-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain) · [English report](https://www.thenewsren.com/assets/story-san-jose-rally-multiethnic-crowd-we-will-not-let-his-death-be-in-vain)
+- **金山纪元** · [圣何塞现场图文、青少年发言与主办方的改革建议](https://sf.epochtimes.com/gb/2026/12/13/69116.html)
+- **NBC Bay Area** · [湾区悼念活动视频，含圣何塞市政厅现场 · Bay Area video report](https://www.youtube.com/watch?v=GpfHgBSpbWo)
+- **Bay City News / Local News Matters** · [圣何塞及湾区多地的悼念活动 · Regional coverage by Thomas Hughes](https://localnewsmatters.org/2026/12/12/thousands-across-bay-area-honor-slain-father-on-national-jacky-liang-day/)

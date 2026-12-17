@@ -12,3 +12,5 @@ type: page
 Please view details in the attached PDF file below:
 
 - [Download Harvard Amicus Brief — SVCA Foundation (PDF)](/wp-content/uploads/2021/04/Harvard_Amicusbrief_SVCAFoundation.pdf)
+
+**后续文件 · Follow-up** — [2022 年哈佛与北卡大学案法庭之友意见书 | 2022 merits brief in the Harvard and UNC cases](/posts/sffa-harvard-unc-amicus-brief-2022/)

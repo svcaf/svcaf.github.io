@@ -15,6 +15,11 @@ cover:
 
 2026 年 12 月 12 日，硅谷华人协会（SVCA）会长许志忻在圣何塞市政厅前的集会上用英语发言，悼念梁杰财（Jacky Liang）。下文按现场录像整理，略去调试话筒时重复的自我介绍，修正少量口误和语法，保留现场问答。点击时间可回听原声。
 
+![许志忻举起右手，邀请现场民众一起回应 · Jason Xu raises his hand as he invites the crowd to join in](/images/san-jose-2026/jason-xu-speaking.jpg)
+
+*“我们要什么？”“改变！” 许志忻带领现场民众齐声回应。画面截自发言录像。*<br>
+*“What do we want?” “Change!” Jason Xu leads the crowd in a chant. Still from the rally video.*
+
 ## 中文译文 {#chinese}
 
 [**00:00**](https://www.youtube.com/watch?v=XB_MUEpf-wA&t=0s)
@@ -120,6 +125,11 @@ cover:
 San José City Hall · December 12, 2026 · Rally in memory of Jacky Liang
 
 *Lightly edited from the recording for grammar and false starts. The repeated introduction during the microphone adjustment has been omitted. The time links open the video.*
+
+![许志忻在圣何塞市政厅讲台前，台下摆着梁杰财的肖像和鲜花 · Jason Xu at the lectern behind portraits of Jacky Liang and flowers](/images/san-jose-2026/jason-xu.jpg)
+
+*许志忻发言前，讲台下摆着梁杰财的肖像、鲜花和手写标语。*<br>
+*Moments before Jason Xu speaks, portraits of Jacky Liang, flowers and handwritten signs stand at the foot of the lectern.*
 
 [**00:00**](https://www.youtube.com/watch?v=XB_MUEpf-wA&t=0s)
 

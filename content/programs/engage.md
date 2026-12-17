@@ -33,14 +33,15 @@ SVCAF continues to monitor and advocate for race-neutral, merit-based college ad
 ## Past Efforts
 
 ### SFFA v. Harvard & UNC — Fighting for Fair Admissions
-SVCAF was an early and consistent supporter of *Students for Fair Admissions*, co-hosting forums, raising funds, mobilizing volunteers, and filing an *amicus curiae* brief before the U.S. Supreme Court.
+SVCAF was an early and consistent supporter of *Students for Fair Admissions*, co-hosting forums, raising funds, mobilizing volunteers, and filing two *amicus curiae* briefs before the U.S. Supreme Court.
 
 <div class="rl-spotlight">
   <span class="rl-badge">U.S. Supreme Court Filing · 最高法院法庭之友意见书</span>
-  <div class="rl-spotlight-title">SVCAF U.S. Supreme Court Amicus Brief in SFFA v. Harvard</div>
-  <p>Co-filed with The Louis D. Brandeis Center for Human Rights Under Law in support of Petitioner, urging the U.S. Supreme Court to review Harvard's admissions practices and end race-based discrimination against Asian American applicants.</p>
+  <div class="rl-spotlight-title">SVCAF Amicus Briefs in SFFA v. Harvard and UNC</div>
+  <p>SVCAF and the Louis D. Brandeis Center for Human Rights Under Law asked the Court to hear the Harvard case in 2021. In 2022 they filed a second brief supporting SFFA on the merits in both cases.</p>
   <div class="rl-actions">
-    <a class="rl-btn" href="/pages/harvard-amicus-brief-filed-by-svcaf/">Read &amp; Download the Amicus Brief →</a>
+    <a class="rl-btn" href="/pages/harvard-amicus-brief-filed-by-svcaf/">2021 · Harvard petition →</a>
+    <a class="rl-btn" href="/posts/sffa-harvard-unc-amicus-brief-2022/">2022 · Harvard &amp; UNC merits brief →</a>
   </div>
 </div>
 

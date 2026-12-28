@@ -203,6 +203,54 @@ hideMeta: true
       <li>Name recognition at major events</li>
     </ul>
   </div>
+
+  <div class="sponsorship-card sponsorship-card--emerald">
+    <div class="sponsorship-card-header">
+      <span class="sponsorship-tier-badge sponsorship-tier-badge--emerald">Major Sponsor · 重要赞助</span>
+      <div class="sponsorship-tier">Emerald · 翡翠</div>
+      <div class="sponsorship-subtitle">Community Champion · 社区卫士</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill sponsorship-price-pill--emerald">Annual: $5,000</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>All Diamond benefits (free or discounted event admission, lifetime annual gala admission, and name recognition at major events)</li>
+      <li><strong>WeChat Community Groups:</strong> Periodic sponsor recognition &amp; brand showcase in SVCAF WeChat community groups<br><span class="di-note-zh">在 SVCAF 微信社群定期进行赞助商鸣谢与品牌展示</span></li>
+      <li><strong>WeChat Official Account Articles:</strong> Sponsor logo and brief brand acknowledgment featured in SVCAF WeChat Official Account articles<br><span class="di-note-zh">在 SVCAF 微信公众号文章中展示赞助商标识与品牌鸣谢</span></li>
+      <li>Name, logo, and website link recognition on <code>svcaf.org</code> and major event materials</li>
+    </ul>
+  </div>
+
+  <div class="sponsorship-card sponsorship-card--founders">
+    <div class="sponsorship-card-header">
+      <span class="sponsorship-tier-badge sponsorship-tier-badge--founders">Premier Tier · 最高荣誉</span>
+      <div class="sponsorship-tier">Founders' Circle · 创始贤达</div>
+      <div class="sponsorship-subtitle">Community Visionary · 社区远见者</div>
+    </div>
+    <div class="sponsorship-pricing">
+      <span class="sponsorship-price-pill sponsorship-price-pill--founders">Annual: $10,000</span>
+    </div>
+    <ul class="sponsorship-benefits">
+      <li>All Emerald benefits (lifetime annual gala admission, event access, and annual website &amp; event recognition)</li>
+      <li><strong>Priority WeChat Community Groups:</strong> Priority, recurring sponsor recognition &amp; brand showcase across SVCAF WeChat community groups<br><span class="di-note-zh">在 SVCAF 微信社群享有优先且持续的赞助商鸣谢与品牌展示</span></li>
+      <li><strong>Featured WeChat Official Account Articles:</strong> Prominent sponsor banner recognition in SVCAF WeChat Official Account articles plus dedicated sponsor spotlight acknowledgment<br><span class="di-note-zh">在赞助年度内于微信公众号文章醒目展示赞助商标识并致谢，并含专篇赞助商介绍</span></li>
+      <li>Premier stage &amp; program acknowledgment at the Annual Gala and direct coordination with SVCAF leadership</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sponsorship-footnote" role="note" aria-label="IRS 501(c)(3) Sponsor Acknowledgment Policy">
+  <div class="sponsorship-footnote-copy">
+    <p>
+      <strong>Sponsor Acknowledgment Policy:</strong> SVCAF provides neutral sponsor acknowledgments (organization or family name, logo, neutral description, and website/contact link on <code>svcaf.org</code>, event materials, and WeChat channels) without commercial promotions, endorsements, or inducements to purchase. Tax treatment under IRC &sect;&nbsp;513(i) depends on the sponsorship arrangement and the fair market value of any additional benefits.
+    </p>
+    <p class="di-note-zh">
+      <strong>美国 501(c)(3) 赞助鸣谢说明：</strong>SVCAF 仅提供客观的赞助商鸣谢（名称、标识、客观简介及官网/联系方式），不含商业促销、产品背书或购买引导。赞助款项是否符合《美国国内税收法》第 513(i) 条的规定，取决于具体赞助安排及其他权益的公允市场价值。
+    </p>
+  </div>
+  <div class="sponsorship-footnote-actions">
+    <a class="di-btn di-btn--navy" href="mailto:info@svcaf.org?subject=SVCAF%20Sponsorship%20Inquiry&body=Hello%20SVCAF%20Team%2C%0A%0AI%20am%20interested%20in%20supporting%20SVCAF%20as%20an%20annual%20sponsor%3A%0A%0A-%20Name%20%2F%20Organization%3A%20%0A-%20Sponsorship%20Level%20(Emerald%20%245%2C000%20%2F%20Founders%27%20Circle%20%2410%2C000%20%2F%20Other)%3A%20%0A-%20Website%20or%20Brand%20Summary%20(optional)%3A%20%0A-%20Contact%20Phone%20or%20WeChat%20(optional)%3A%20%0A%0ALooking%20forward%20to%20connecting!">Inquire About Sponsorship · 咨询赞助合作</a>
+  </div>
 </div>
 
 <section class="di-crosslink" aria-label="Volunteer and Contact">

@@ -742,6 +742,143 @@ main.main:has(.di-page) {
 }
 
 /* --------------------------------------------------------------------------
+   6b. Top Sponsorship Tier Highlights (Emerald & Founders' Circle) & IRS Footnote
+   Compound selectors ensure specificity beats mobile-responsive.css (which
+   concatenates alphabetically after donate-and-involved.css).
+   -------------------------------------------------------------------------- */
+.sponsorship-card.sponsorship-card--emerald {
+  border-color: var(--svcaf-teal-border, rgba(15, 118, 110, 0.28));
+  border-top: 4px solid var(--svcaf-teal, #0F766E);
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.045) 0%, var(--entry) 38%);
+}
+
+[data-theme="dark"] .sponsorship-card.sponsorship-card--emerald {
+  border-color: var(--svcaf-teal-border, rgba(45, 212, 191, 0.34));
+  border-top: 4px solid var(--svcaf-teal, #2DD4BF);
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.09) 0%, var(--entry) 40%);
+}
+
+.sponsorship-card.sponsorship-card--founders {
+  border-color: rgba(30, 58, 95, 0.32);
+  border-top: 4px solid var(--svcaf-navy, #1E3A5F);
+  background: linear-gradient(180deg, rgba(30, 58, 95, 0.055) 0%, var(--entry) 38%);
+  box-shadow: 0 4px 16px rgba(30, 58, 95, 0.08);
+}
+
+[data-theme="dark"] .sponsorship-card.sponsorship-card--founders {
+  border-color: rgba(125, 211, 252, 0.34);
+  border-top: 4px solid var(--svcaf-navy, #7DD3FC);
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.1) 0%, var(--entry) 40%);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+.sponsorship-tier-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sponsorship-tier-badge--emerald {
+  color: var(--svcaf-teal-text, #0F5E58);
+  background: var(--svcaf-teal-tint, #E6F4F1);
+  border: 1px solid var(--svcaf-teal-border, rgba(15, 118, 110, 0.26));
+}
+
+[data-theme="dark"] .sponsorship-tier-badge--emerald {
+  color: var(--svcaf-teal-text, #5EEAD4);
+  background: var(--svcaf-teal-tint, rgba(45, 212, 191, 0.16));
+  border-color: var(--svcaf-teal-border, rgba(45, 212, 191, 0.34));
+}
+
+.sponsorship-tier-badge--founders {
+  color: var(--svcaf-navy, #1E3A5F);
+  background: rgba(30, 58, 95, 0.1);
+  border: 1px solid rgba(30, 58, 95, 0.24);
+}
+
+[data-theme="dark"] .sponsorship-tier-badge--founders {
+  color: var(--svcaf-navy, #7DD3FC);
+  background: rgba(125, 211, 252, 0.15);
+  border-color: rgba(125, 211, 252, 0.34);
+}
+
+.sponsorship-price-pill.sponsorship-price-pill--emerald {
+  color: var(--svcaf-teal-text, #0F5E58);
+  background: var(--svcaf-teal-tint, #E6F4F1);
+  border-color: var(--svcaf-teal-border, rgba(15, 118, 110, 0.28));
+}
+
+[data-theme="dark"] .sponsorship-price-pill.sponsorship-price-pill--emerald {
+  color: var(--svcaf-teal-text, #5EEAD4);
+  background: var(--svcaf-teal-tint, rgba(45, 212, 191, 0.16));
+  border-color: var(--svcaf-teal-border, rgba(45, 212, 191, 0.34));
+}
+
+.sponsorship-price-pill.sponsorship-price-pill--founders {
+  color: var(--svcaf-navy, #1E3A5F);
+  background: rgba(30, 58, 95, 0.1);
+  border-color: rgba(30, 58, 95, 0.26);
+}
+
+[data-theme="dark"] .sponsorship-price-pill.sponsorship-price-pill--founders {
+  color: var(--svcaf-navy, #7DD3FC);
+  background: rgba(125, 211, 252, 0.15);
+  border-color: rgba(125, 211, 252, 0.34);
+}
+
+.sponsorship-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 20px;
+  margin: -0.5rem 0 1.75rem;
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid var(--svcaf-teal-border, rgba(15, 118, 110, 0.24));
+  border-left: 4px solid var(--svcaf-teal, #0F766E);
+  background: var(--svcaf-surface-cool, #F4F7FA);
+}
+
+[data-theme="dark"] .sponsorship-footnote {
+  background: var(--entry);
+  border-color: var(--svcaf-teal-border, rgba(45, 212, 191, 0.32));
+  border-left-color: var(--svcaf-teal, #2DD4BF);
+}
+
+.sponsorship-footnote-copy {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.post-content .sponsorship-footnote-copy p {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.post-content .sponsorship-footnote-copy code {
+  color: var(--content);
+}
+
+.post-content .sponsorship-footnote-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.sponsorship-footnote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
    7. Mobile Responsiveness (<= 680px & <= 520px, zero overflow at 390px)
    -------------------------------------------------------------------------- */
 @media (max-width: 680px) {
@@ -756,7 +893,8 @@ main.main:has(.di-page) {
   .di-trust-banner,
   .di-signup-box,
   .di-crosslink,
-  .di-card {
+  .di-card,
+  .sponsorship-footnote {
     padding: 16px;
   }
 }
@@ -765,7 +903,8 @@ main.main:has(.di-page) {
   .di-hero-actions,
   .di-card-actions,
   .di-signup-actions,
-  .di-crosslink-actions {
+  .di-crosslink-actions,
+  .sponsorship-footnote-actions {
     flex-direction: column;
     width: 100%;
   }

@@ -8,6 +8,7 @@ Usage: python3 scripts/mobile-ux-check.py [--dir public/]
 
 import argparse
 import glob
+import html as html_lib
 import re
 import sys
 from pathlib import Path
@@ -72,9 +73,19 @@ def run_checks(pub: Path) -> list[str]:
     # 3. Donate page uses responsive sponsorship cards instead of wide 4-col table
     if "sponsorship-grid" not in donate_html or "sponsorship-card" not in donate_html:
         failures.append("Donate page missing responsive .sponsorship-grid / .sponsorship-card markup")
-    for tier in ("Silver", "Gold", "Platinum", "Diamond"):
-        if tier not in donate_html:
-            failures.append(f"Donate page missing sponsorship tier: {tier}")
+    tier_headings = [
+        re.sub(r"\s+", " ", html_lib.unescape(m.group(1)).replace("\u2019", "'")).strip()
+        for m in re.finditer(
+            r'<div[^>]*class=(?:"[^"]*\bsponsorship-tier\b[^"]*"|\'[^\']*\bsponsorship-tier\b[^\']*\'|sponsorship-tier(?=[\s>]))[^>]*>(.*?)</div>',
+            donate_html,
+            re.S,
+        )
+    ]
+    if len(tier_headings) != 6:
+        failures.append(f"Donate page expected 6 .sponsorship-tier cards, found {len(tier_headings)}")
+    for tier in ("Silver", "Gold", "Platinum", "Diamond", "Emerald", "Founders' Circle"):
+        if not any(h.startswith(tier) for h in tier_headings):
+            failures.append(f"Donate page missing sponsorship tier card: {tier}")
 
     # 4. Touch-friendly carousel (swipe + reduced motion + >=44px controls)
     carousel_script_match = re.search(r"<script>[^<]*heroCarousel.*?</script>", home_html, re.S)

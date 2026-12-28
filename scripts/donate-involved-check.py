@@ -7,7 +7,8 @@ Issue #5 acceptance criteria:
   1. Modernized /donate/ page (hideMeta, 501(c)(3) + EIN 47-3798752 trust banner,
      Zelle 0% fee + pre-filled receipt mailto, Corporate Employer Matching with
      Benevity/YourCause/CyberGrants + valid matching guide link, Check by Mail,
-     Online/Wire/Stock/DAF note, all 4 sponsorship cards preserved, link to /get-involved/)
+     Online/Wire/Stock/DAF note, all 6 sponsorship cards including Emerald ($5,000) &
+     Founders' Circle ($10,000) with IRS-friendly WeChat sponsor recognition, link to /get-involved/)
   2. Dedicated /get-involved/ page (hideMeta, bilingual intro, 4 volunteer role cards,
      pre-filled volunteer signup mailto CTA, verified Discord 9eNxw3HYYJ, X/YouTube/Facebook
      links, cross-links to /donate/ and /projects/public-safety/)
@@ -24,6 +25,7 @@ Usage: python3 scripts/donate-involved-check.py [--dir public/]
 import argparse
 import functools
 import glob
+import html as html_lib
 import http.server
 import re
 import socketserver
@@ -31,8 +33,9 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 BASE_DIR = Path(__file__).parent.parent
 DEFAULT_PUBLIC = BASE_DIR / "public"
@@ -51,6 +54,113 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 class _ReuseTCPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
+
+
+class _SponsorshipParser(HTMLParser):
+    """Parse .sponsorship-card items and .sponsorship-footnote cleanly via HTML DOM."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.cards: list[dict[str, object]] = []
+        self.footnote_text: list[str] = []
+        self.footnote_hrefs: list[str] = []
+        self._stack: list[tuple[str, set[str]]] = []
+        self._cur_card: dict[str, object] | None = None
+        self._in_card_depth = 0
+        self._in_tier = False
+        self._in_subtitle = False
+        self._in_pill = False
+        self._in_li = False
+        self._cur_li: list[str] = []
+        self._cur_pill: list[str] = []
+        self._in_footnote_depth = 0
+
+    @staticmethod
+    def _normalize(text: str) -> str:
+        return re.sub(r"\s+", " ", text.replace("\u2019", "'")).strip()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = dict(attrs)
+        classes = set((attr_map.get("class") or "").split())
+        self._stack.append((tag, classes))
+
+        if "sponsorship-card" in classes and self._cur_card is None:
+            self._cur_card = {
+                "classes": classes,
+                "tier": "",
+                "subtitle": "",
+                "prices": [],
+                "benefits": [],
+            }
+            self._in_card_depth = len(self._stack)
+        elif self._cur_card is not None:
+            if "sponsorship-tier" in classes:
+                self._in_tier = True
+            elif "sponsorship-subtitle" in classes:
+                self._in_subtitle = True
+            elif "sponsorship-price-pill" in classes:
+                self._in_pill = True
+                self._cur_pill = []
+            elif tag == "li":
+                self._in_li = True
+                self._cur_li = []
+
+        if "sponsorship-footnote" in classes and self._in_footnote_depth == 0:
+            self._in_footnote_depth = len(self._stack)
+        if self._in_footnote_depth > 0 and tag == "a" and attr_map.get("href"):
+            self.footnote_hrefs.append(attr_map["href"])
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._stack:
+            return
+        # Pop matching tag cleanly (handles void elements omitted from endtag)
+        while self._stack:
+            popped_tag, classes = self._stack.pop()
+            if self._cur_card is not None:
+                if "sponsorship-tier" in classes:
+                    self._in_tier = False
+                if "sponsorship-subtitle" in classes:
+                    self._in_subtitle = False
+                if "sponsorship-price-pill" in classes and self._in_pill:
+                    self._in_pill = False
+                    val = self._normalize("".join(self._cur_pill))
+                    if val:
+                        self._cur_card["prices"].append(val)
+                if popped_tag == "li" and self._in_li:
+                    self._in_li = False
+                    val = self._normalize("".join(self._cur_li))
+                    if val:
+                        self._cur_card["benefits"].append(val)
+                if len(self._stack) < self._in_card_depth:
+                    self._cur_card["tier"] = self._normalize(str(self._cur_card["tier"]))
+                    self._cur_card["subtitle"] = self._normalize(str(self._cur_card["subtitle"]))
+                    self.cards.append(self._cur_card)
+                    self._cur_card = None
+                    self._in_card_depth = 0
+            if self._in_footnote_depth > 0 and len(self._stack) < self._in_footnote_depth:
+                self._in_footnote_depth = 0
+            if popped_tag == tag:
+                break
+
+    def handle_data(self, data: str) -> None:
+        if self._cur_card is not None:
+            if self._in_tier:
+                self._cur_card["tier"] = str(self._cur_card["tier"]) + data
+            elif self._in_subtitle:
+                self._cur_card["subtitle"] = str(self._cur_card["subtitle"]) + data
+            elif self._in_pill:
+                self._cur_pill.append(data)
+            elif self._in_li:
+                self._cur_li.append(data)
+        if self._in_footnote_depth > 0:
+            self.footnote_text.append(data)
+
+
+def parse_sponsorship_section(html: str) -> _SponsorshipParser:
+    parser = _SponsorshipParser()
+    parser.feed(html)
+    parser.close()
+    return parser
 
 
 def load_text(path: Path) -> str:
@@ -242,20 +352,124 @@ def run_checks(pub: Path) -> list[str]:
         if not re.search(kw, donate_html, re.I):
             failures.append(f"/donate/: online/major gifts callout missing '{kw}' mention")
 
-    # Sponsorship cards preserved (4 cards)
+    # Sponsorship cards (6 cards parsed via DOM by .sponsorship-tier heading)
     if "sponsorship-grid" not in donate_html:
         failures.append("/donate/: missing .sponsorship-grid container")
-    card_count = len(
-        re.findall(
-            r'class=(?:"[^"]*\bsponsorship-card(?!-)[^"]*"|\'[^\']*\bsponsorship-card(?!-)[^\']*\'|sponsorship-card(?=[\s>]))',
-            donate_html,
+    parsed_sp = parse_sponsorship_section(donate_html)
+    if len(parsed_sp.cards) != 6:
+        failures.append(
+            f"/donate/: expected 6 .sponsorship-card items, found {len(parsed_sp.cards)}"
         )
-    )
-    if card_count != 4:
-        failures.append(f"/donate/: expected 4 .sponsorship-card items, found {card_count}")
-    for tier in ("Silver", "Gold", "Platinum", "Diamond"):
-        if tier not in donate_html:
-            failures.append(f"/donate/: missing sponsorship tier '{tier}'")
+
+    def find_card_by_tier(prefix: str) -> dict[str, object] | None:
+        for card in parsed_sp.cards:
+            if str(card["tier"]).startswith(prefix):
+                return card
+        return None
+
+    for expected_tier in ("Silver", "Gold", "Platinum", "Diamond", "Emerald", "Founders' Circle"):
+        if find_card_by_tier(expected_tier) is None:
+            failures.append(f"/donate/: missing sponsorship tier card '{expected_tier}'")
+
+    # Validate Emerald ($5,000) and Founders' Circle ($10,000) independently by tier heading
+    rigid_quota_re = re.compile(r"\b\d+\s*(?:x|×|times?)\s*/?\s*(?:month|year|quarter)\b", re.I)
+    for tier_name, req_sub, req_zh_tier, req_price, req_class, extra_kw in (
+        (
+            "Emerald",
+            "Community Champion",
+            "翡翠",
+            "Annual: $5,000",
+            "sponsorship-card--emerald",
+            "Periodic sponsor recognition",
+        ),
+        (
+            "Founders' Circle",
+            "Community Visionary",
+            "创始贤达",
+            "Annual: $10,000",
+            "sponsorship-card--founders",
+            "dedicated sponsor spotlight",
+        ),
+    ):
+        card = find_card_by_tier(tier_name)
+        if card is None:
+            continue
+        if req_class not in card["classes"]:
+            failures.append(f"/donate/: {tier_name} card missing modifier class '{req_class}'")
+        if req_zh_tier not in str(card["tier"]):
+            failures.append(f"/donate/: {tier_name} tier heading missing Chinese label '{req_zh_tier}'")
+        if req_sub not in str(card["subtitle"]):
+            failures.append(f"/donate/: {tier_name} card missing subtitle '{req_sub}'")
+        if card["prices"] != [req_price]:
+            failures.append(
+                f"/donate/: {tier_name} card expected exact pricing [{req_price!r}], got {card['prices']!r}"
+            )
+        benefits_list: list[str] = card["benefits"]  # type: ignore[assignment]
+        benefits_joined = " ".join(benefits_list)
+        if not any(
+            re.search(r"WeChat\s+(?:community\s+)?groups?", b, re.I) and "SVCAF 微信社群" in b
+            for b in benefits_list
+        ):
+            failures.append(
+                f"/donate/: {tier_name} card missing bilingual WeChat community group recognition benefit"
+            )
+        if not any(
+            re.search(r"WeChat\s+(?:Official\s+Account\s+)?articles?", b, re.I) and "微信公众号文章" in b
+            for b in benefits_list
+        ):
+            failures.append(
+                f"/donate/: {tier_name} card missing bilingual WeChat Official Account article recognition benefit"
+            )
+        if extra_kw.lower() not in benefits_joined.lower():
+            failures.append(f"/donate/: {tier_name} card missing expected benefit phrase '{extra_kw}'")
+        if rigid_quota_re.search(benefits_joined):
+            failures.append(f"/donate/: {tier_name} card contains rigid numerical frequency quota")
+        if re.search(r"\badvertisement|\badvertising|(?<!不含)广告", benefits_joined, re.I):
+            failures.append(
+                f"/donate/: {tier_name} card uses commercial advertisement wording (use IRS-friendly acknowledgment wording)"
+            )
+
+    # IRS 501(c)(3)-friendly sponsor acknowledgment footnote & pre-filled inquiry CTA
+    footnote_txt = re.sub(r"\s+", " ", "".join(parsed_sp.footnote_text)).strip()
+    if not footnote_txt:
+        failures.append("/donate/: missing .sponsorship-footnote element or text")
+    else:
+        for req_phrase in (
+            "513(i)",
+            "neutral sponsor acknowledgments",
+            "fair market value",
+            "客观的赞助商鸣谢",
+            "公允市场价值",
+        ):
+            if req_phrase.lower() not in footnote_txt.lower():
+                failures.append(f"/donate/: .sponsorship-footnote missing '{req_phrase}'")
+        if re.search(r"\badvertisement|\badvertising|(?<!不含)广告", footnote_txt, re.I):
+            failures.append("/donate/: .sponsorship-footnote uses commercial advertisement wording")
+
+    inquiry_hrefs = [
+        html_lib.unescape(h) for h in parsed_sp.footnote_hrefs if h.startswith("mailto:info@svcaf.org")
+    ]
+    if not inquiry_hrefs:
+        failures.append("/donate/: missing mailto:info@svcaf.org sponsorship inquiry CTA in .sponsorship-footnote")
+    else:
+        qs = parse_qs(urlparse(inquiry_hrefs[0]).query)
+        subj = (qs.get("subject") or [""])[0]
+        body_param = (qs.get("body") or [""])[0]
+        if subj != "SVCAF Sponsorship Inquiry":
+            failures.append(f"/donate/: unexpected sponsorship inquiry subject {subj!r}")
+        if "Emerald" not in body_param or "Founders' Circle" not in body_param:
+            failures.append("/donate/: sponsorship inquiry mailto body missing Emerald / Founders' Circle options")
+
+    for css_sel in (
+        ".sponsorship-card.sponsorship-card--emerald",
+        ".sponsorship-card.sponsorship-card--founders",
+        ".sponsorship-price-pill.sponsorship-price-pill--emerald",
+        ".sponsorship-price-pill.sponsorship-price-pill--founders",
+        ".sponsorship-footnote",
+        ".sponsorship-footnote-copy code",
+    ):
+        if css_sel not in built_css:
+            failures.append(f"Built CSS missing required selector '{css_sel}'")
 
     # Cross-link to /get-involved/
     if not any(h.endswith("/get-involved/") for h in donate_hrefs):

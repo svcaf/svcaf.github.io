@@ -12,11 +12,15 @@
     color: #ccf5ed;
 }
 
-.jackys-signature span {
+.post-content .jackys-signature a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    box-shadow: none;
+    width: fit-content;
+    max-width: 100%;
     display: block;
     margin: 0.55em 0;
     font-size: clamp(0.84rem, 4.25vw, 0.95em);
     overflow-wrap: anywhere;
-    -webkit-user-select: all;
-    user-select: all;
 }

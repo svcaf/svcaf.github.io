@@ -12,8 +12,8 @@ showToc: false
 
 <div class="jackys-signature">
 <strong>请签署公开信，支持 Jacky’s Law！个人和团体均可联署。</strong>
-<span>https://www.sjdistrict7.org/jackys-law</span>
-复制上方网址，在浏览器中打开，向下滑到联署表即可填写。
+<a href="https://www.sjdistrict7.org/jackys-law" target="_blank" rel="noopener noreferrer">https://www.sjdistrict7.org/jackys-law</a>
+点击上方网址，在新页面向下滑动即可填写联署表。
 </div>
 
 ## 一、支持 Jacky’s Law，1 月 4 日再到市政厅见面

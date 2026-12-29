@@ -10,7 +10,11 @@ showToc: false
 
 梁杰财（Jacky Liang）是一位父亲，也是一名厨师。他在纽约布鲁克林的地铁站遭到殴打，因伤去世。有人为他的家人捐款，有人走上街头。12 月 12 日，许多湾区居民来到[圣何塞市政厅前的追思集会](/posts/san-jose-rally-for-jacky-liang/)。集会结束了，大家还在问，接下来我们能做什么？
 
-**请先[签署支持 Jacky’s Law 的公开信](https://www.sjdistrict7.org/jackys-law)。个人和团体都可以参加。** 打开圣何塞市议会第七区网页，向下滑到联署表即可填写。
+<div class="jackys-signature">
+<strong>请签署公开信，支持 Jacky’s Law！个人和团体均可联署。</strong>
+<span>https://www.sjdistrict7.org/jackys-law</span>
+复制上方网址，在浏览器中打开，向下滑到联署表即可填写。
+</div>
 
 ## 一、支持 Jacky’s Law，1 月 4 日再到市政厅见面
 

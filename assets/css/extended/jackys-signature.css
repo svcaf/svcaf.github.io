@@ -1,0 +1,22 @@
+.post-content .jackys-signature {
+    margin: 1.25em 0;
+    padding: 1em;
+    border-inline-start: 4px solid var(--svcaf-teal);
+    border-radius: 8px;
+    background: #ccf5ed;
+    color: #103b39;
+}
+
+[data-theme="dark"] .post-content .jackys-signature {
+    background: #104744;
+    color: #ccf5ed;
+}
+
+.jackys-signature span {
+    display: block;
+    margin: 0.55em 0;
+    font-size: clamp(0.84rem, 4.25vw, 0.95em);
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
+}

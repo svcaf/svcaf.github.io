@@ -7,7 +7,7 @@ ephemeral local server) for:
   1. All /about/* pages built & serving HTTP 200 (including new /about/privacy/).
   2. 501(c)(3) trust badge & EIN 47-3798752 on /about/ and /about/bylaws-and-policies/.
   3. Clean bilingual sections & 10+ Year Impact Timeline (2015-2026) on /about/.
-  4. Officers (2025-2026) & 8 Board of Directors with consistent "Cheney Gao"
+  4. Officers (2025-2026) & 9 Board of Directors with consistent "Cheney Gao"
      spelling (zero "Cheny Gao" anywhere under /about/*) and officer role notes.
   5. Governance & Transparency Hub: ProPublica Nonprofit Explorer + IRS TEOS
      links, PDF download cards, Annual & Gala Reports Archive, and Privacy link.
@@ -178,6 +178,7 @@ def check_board(pub: Path, failures: list[str]) -> None:
         "Bu He",
         "Jeff Tang",
         "Quan He",
+        "Tony Guan",
         "Tony Xu",
         "Cheney Gao",
         "Jenny Yuan",

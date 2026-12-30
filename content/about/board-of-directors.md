@@ -1,7 +1,7 @@
 ---
 title: "Board of Directors"
 description: "Meet the Silicon Valley Chinese Association Foundation (SVCAF) Board of Directors and 2025–2026 elected officers."
-summary: "Meet the eight members of the SVCAF Board of Directors, including the five elected 2025–2026 officers, and learn how to contact the board."
+summary: "Meet the nine members of the SVCAF Board of Directors, including the five elected 2025–2026 officers, and learn how to contact the board."
 date: 2026-01-01T00:00:00
 slug: board-of-directors
 type: page
@@ -43,6 +43,10 @@ The Silicon Valley Chinese Association Foundation (SVCAF) is governed by an all-
   <div class="about-person-card">
     <span class="about-person-role">Board Member</span>
     <span class="about-person-name">Quan He</span>
+  </div>
+  <div class="about-person-card">
+    <span class="about-person-role">Board Member</span>
+    <span class="about-person-name">Tony Guan</span>
   </div>
   <div class="about-person-card">
     <span class="about-person-role">Board Member</span>
